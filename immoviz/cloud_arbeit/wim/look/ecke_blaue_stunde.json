@@ -1,0 +1,57 @@
+{
+ "vorher": {
+  "mittel_lab": [
+   37.99,
+   8.48,
+   -9.24
+  ],
+  "streuung_lab": [
+   16.31,
+   4.37,
+   27.77
+  ]
+ },
+ "nachher": {
+  "mittel_lab": [
+   31.16,
+   5.5,
+   -2.04
+  ],
+  "streuung_lab": [
+   15.94,
+   4.19,
+   20.82
+  ]
+ },
+ "leitbild": {
+  "mittel_lab": [
+   30.13,
+   4.38,
+   6.37
+  ],
+  "streuung_lab": [
+   16.39,
+   4.59,
+   15.05
+  ],
+  "anzahl": 1
+ },
+ "parameter": {
+  "staerke": 0.7,
+  "histogramm": 0.5,
+  "vignette": 0.12,
+  "glow": 0.08,
+  "korn": 0.008,
+  "maske": false
+ },
+ "abstand_mittel_zum_leitbild": {
+  "vorher": 17.95,
+  "nachher": 8.55
+ },
+ "bild": "immoviz/projects/wimmergasse-20/renders/higgsfield/ecke_blaue_stunde_r10_final.jpg",
+ "ergebnis": "/tmp/claude-0/wim/look/ecke_blaue_stunde.jpg",
+ "leitbilder": [
+  "ecke_blaue_stunde_r7_final.jpg"
+ ],
+ "pruefbild": "/tmp/claude-0/wim/look/ecke_blaue_stunde_pruefung.jpg"
+}

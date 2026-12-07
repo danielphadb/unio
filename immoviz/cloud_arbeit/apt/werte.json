@@ -1,0 +1,140 @@
+{
+ "apt06_v1_bad": {
+  "variante": "a",
+  "massstab": 1.0053,
+  "schiebung_prozent": 0.22,
+  "kanten_prozent": 21.94
+ },
+ "apt06_v1_bett": {
+  "variante": "a",
+  "massstab": 1.0019,
+  "schiebung_prozent": 0.0,
+  "kanten_prozent": 30.75
+ },
+ "apt06_v1_bett_abend": {
+  "variante": "b",
+  "massstab": 0.9969,
+  "schiebung_prozent": 0.0,
+  "kanten_prozent": 33.61
+ },
+ "apt06_v1_bett_diagonal": {
+  "variante": "a",
+  "massstab": 0.9969,
+  "schiebung_prozent": 0.0,
+  "kanten_prozent": 34.81
+ },
+ "apt06_v1_eingang_tiefe": {
+  "variante": "a",
+  "massstab": 1.0017,
+  "schiebung_prozent": 0.08,
+  "kanten_prozent": 17.79
+ },
+ "apt06_v1_essplatz": {
+  "variante": "a",
+  "massstab": 1.0019,
+  "schiebung_prozent": 0.0,
+  "kanten_prozent": 22.3
+ },
+ "apt06_v1_fenster_gegenlicht": {
+  "variante": "a",
+  "massstab": 0.998,
+  "schiebung_prozent": 0.06,
+  "kanten_prozent": 27.44
+ },
+ "apt06_v1_gesamt": {
+  "variante": "a",
+  "massstab": 1.0067,
+  "schiebung_prozent": 0.23,
+  "kanten_prozent": 6.74
+ },
+ "apt06_v1_gesamt_abend": {
+  "variante": "b",
+  "massstab": 1.0042,
+  "schiebung_prozent": 0.06,
+  "kanten_prozent": 13.62
+ },
+ "apt06_v1_gesamt_morgen": {
+  "variante": "a",
+  "massstab": 1.0009,
+  "schiebung_prozent": 0.08,
+  "kanten_prozent": 5.78
+ },
+ "apt06_v1_kueche": {
+  "variante": "a",
+  "massstab": 0.9996,
+  "schiebung_prozent": 0.05,
+  "kanten_prozent": 25.41
+ },
+ "apt06_v2_bad": {
+  "variante": "a",
+  "massstab": 1.0043,
+  "schiebung_prozent": 0.27,
+  "kanten_prozent": 17.24
+ },
+ "apt06_v2_bett": {
+  "variante": "a",
+  "massstab": 1.0019,
+  "schiebung_prozent": 0.0,
+  "kanten_prozent": 22.89
+ },
+ "apt06_v2_bett_abend": {
+  "variante": "b",
+  "massstab": 0.9929,
+  "schiebung_prozent": 0.46,
+  "kanten_prozent": 26.85
+ },
+ "apt06_v2_bett_diagonal": {
+  "variante": "a",
+  "massstab": 1.0109,
+  "schiebung_prozent": 0.45,
+  "kanten_prozent": 30.82
+ },
+ "apt06_v2_eingang_tiefe": {
+  "variante": "a",
+  "massstab": 1.0019,
+  "schiebung_prozent": 0.0,
+  "kanten_prozent": 7.33
+ },
+ "apt06_v2_essplatz": {
+  "variante": "a",
+  "massstab": 1.0267,
+  "schiebung_prozent": 0.79,
+  "kanten_prozent": 51.49
+ },
+ "apt06_v2_fenster_gegenlicht": {
+  "variante": "a",
+  "massstab": 0.9999,
+  "schiebung_prozent": 0.0,
+  "kanten_prozent": 21.22
+ },
+ "apt06_v2_gesamt": {
+  "variante": "a",
+  "massstab": 1.0041,
+  "schiebung_prozent": 0.05,
+  "kanten_prozent": 4.18
+ },
+ "apt06_v2_gesamt_abend": {
+  "variante": "b",
+  "massstab": 1.0065,
+  "schiebung_prozent": 0.07,
+  "kanten_prozent": 15.64
+ },
+ "apt06_v2_gesamt_morgen": {
+  "variante": "b",
+  "massstab": 1.0006,
+  "schiebung_prozent": 0.01,
+  "kanten_prozent": 5.11
+ },
+ "apt06_v2_kueche": {
+  "variante": "a",
+  "massstab": 0.999,
+  "schiebung_prozent": 0.05,
+  "kanten_prozent": 18.31
+ },
+ "apt06_v2_kueche_fliesen": {
+  "variante": "a",
+  "massstab": 1.0039,
+  "schiebung_prozent": 0.18,
+  "kanten_prozent": 18.0
+ }
+}

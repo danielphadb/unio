@@ -1,0 +1,310 @@
+{
+ "render": "immoviz/projects/noma-shg13/renders/look_r10b/noma-shg13_top4_terrasse_garten_spaetsommer_final.png",
+ "ki": "/tmp/claude-0/look/t4b_flux.png",
+ "ebenen": "immoviz/projects/noma-shg13/renders/look_r10b/top4_terrasse_garten_spaetsommer_ebenen",
+ "schutz_klassen": [
+  "gebaeude_objekt",
+  "fenster_glas",
+  "fenster_rahmen",
+  "gelaender",
+  "leuchten",
+  "strassenmoebel",
+  "autos",
+  "nachbarn",
+  "innenraum",
+  "ausstattung",
+  "boden"
+ ],
+ "anteil_geschuetzt_prozent": 36.58,
+ "ausrichtung": {
+  "modell": "homographie",
+  "massstab_ki_zu_render": 1.0071,
+  "schiebung_prozent": 0.38,
+  "ecc_korrelation": 0.9065,
+  "kantenabstand_median_px": 0.0,
+  "kantenabstand_mittel_px": 0.63,
+  "hinweis": "Abstand der Render-Kanten zur naechsten KI-Kante im Schutzbereich, Analysebreite 1500 px",
+  "fein": {
+   "verfahren": "DIS-Fluss, kantengewichtet geglaettet",
+   "sigma_px": 6.0,
+   "verschiebung_4k_px": {
+    "median": 0.71,
+    "p90": 4.02,
+    "max": 9.86
+   }
+  }
+ },
+ "schutzbereich": {
+  "farbabweichung_dE_vorher": 13.15,
+  "farbabweichung_dE_nachher": 12.36,
+  "kanten_vorher": {
+   "f1": 0.912,
+   "vollstaendig": 0.981,
+   "praezision": 0.852
+  },
+  "kanten_nachher": {
+   "f1": 0.9753,
+   "vollstaendig": 0.9925,
+   "praezision": 0.9588
+  },
+  "kantenabstand_mittel_px_vorher": 0.48,
+  "kantenabstand_mittel_px_nachher": 0.39,
+  "gradienten_korrelation_vorher": 0.895,
+  "gradienten_korrelation_nachher": 0.9459,
+  "hinweis": "kanten: praezision = Anteil starker Kanten des Bildes nahe einer Render-Kante (nichts Neues), vollstaendig = Anteil starker Render-Kanten im Bild (nichts fehlt), Toleranz 1 px. Nachher nahe 1 = Geometrie aus dem Render. dE nachher ist die gewollte Farbangleichung"
+ },
+ "klassen": {
+  "fenster_glas": {
+   "anteil_prozent": 16.06,
+   "kanten_vorher": {
+    "f1": 0.7308,
+    "vollstaendig": 0.7973,
+    "praezision": 0.6745
+   },
+   "kanten_nachher": {
+    "f1": 0.9559,
+    "vollstaendig": 0.9524,
+    "praezision": 0.9594
+   }
+  },
+  "fenster_rahmen": {
+   "anteil_prozent": 10.21,
+   "kanten_vorher": {
+    "f1": 0.8068,
+    "vollstaendig": 0.8631,
+    "praezision": 0.7574
+   },
+   "kanten_nachher": {
+    "f1": 0.8229,
+    "vollstaendig": 0.8942,
+    "praezision": 0.7621
+   }
+  },
+  "gelaender": {
+   "anteil_prozent": 0.47,
+   "kanten_vorher": {
+    "f1": 0.9605,
+    "vollstaendig": 0.9728,
+    "praezision": 0.9485
+   },
+   "kanten_nachher": {
+    "f1": 0.9716,
+    "vollstaendig": 0.9828,
+    "praezision": 0.9606
+   }
+  },
+  "leuchten": {
+   "anteil_prozent": 0.01,
+   "kanten_vorher": {
+    "f1": 1.0,
+    "vollstaendig": 1.0,
+    "praezision": 1.0
+   },
+   "kanten_nachher": {
+    "f1": 1.0,
+    "vollstaendig": 1.0,
+    "praezision": 1.0
+   }
+  },
+  "gebaeude_objekt": {
+   "anteil_prozent": 38.49,
+   "kanten_vorher": {
+    "f1": 0.9456,
+    "vollstaendig": 0.98,
+    "praezision": 0.9134
+   },
+   "kanten_nachher": {
+    "f1": 0.9675,
+    "vollstaendig": 0.9865,
+    "praezision": 0.9493
+   }
+  }
+ },
+ "hintergrund": {
+  "verwendet": true,
+  "anteil_prozent": 1.7,
+  "hinweis": "Pixel hinter Platzhaltern (und ungeschuetzten Autos) aus dem zweiten Durchgang"
+ },
+ "laub": {
+  "pixel": 0,
+  "parameter": {
+   "saum_anteil": 0.012,
+   "seed_dE": 25.0,
+   "min_dE": 10.0,
+   "maha": 3.0,
+   "struktur": 2.5,
+   "krone_anteil": 0.008
+  },
+  "hinweis": "KI-Laub vor der Fassade (Blender-Baum plus Saum), bleibt KI; Rest dort Render"
+ },
+ "vordergrund": {
+  "aktiv": false,
+  "anteil_prozent": 0.0,
+  "flecken": [],
+  "verworfen": [],
+  "parameter": {
+   "schwelle": 14.0,
+   "schwelle_glas": 26.0,
+   "oeffnen_px": 4,
+   "boden_min_px": 60,
+   "max_hoehe_m": 2.4,
+   "vor_fassade_m": 0.4,
+   "statistik_ausreisser": 20.0,
+   "platzhalter_rand": [
+    1.0,
+    0.25,
+    0.08
+   ],
+   "platzhalter_min_px": 20
+  },
+  "hinweis": "KI-Pixel vor der geschuetzten Flaeche, die als Person/Auto am Boden gelten und nicht zurueckgesetzt werden (gruen im Pruefbild)"
+ },
+ "modus": "ki_basis",
+ "ergebnis": "/tmp/claude-0/look/t4b_flux_kibasis.jpg",
+ "toleranz": {
+  "parameter": {
+   "kantenabstand_px": 3.0,
+   "f1_min": 0.75,
+   "toleranz_px": 3.0,
+   "versatz_px": 3.0,
+   "suche_px": 3,
+   "ncc_min": 0.3,
+   "versatz_gewinn": 0.05,
+   "versatz_isotropie": 0.15,
+   "min_kanten": 30,
+   "flach_praezision": 0.65,
+   "flach_kanten": 60,
+   "kachel_px": 256,
+   "fenster_max_kacheln": 4,
+   "min_flaeche_px": 400,
+   "fenster_min_px": 150,
+   "gesims_seitenverhaeltnis": 4.0,
+   "gesims_max_hoehe_px": 90,
+   "dach_winkel_grad": 50.0,
+   "glas_schwerpunkt_px": 3.0,
+   "glas_flaeche": [
+    0.75,
+    1.33
+   ],
+   "sprossen_kontrast_dE": 10.0,
+   "sprossen_lage_px": 2.5,
+   "innen_dL": 22.0,
+   "innen_anteil": 0.3,
+   "lampe_dL": 30.0,
+   "lampe_anteil": 0.04,
+   "reihe_anteil": 0.5,
+   "reihe_min": 3,
+   "gueltig_min": 0.9,
+   "naht_fein_px": 2.0,
+   "naht_flaeche_px": 16.0,
+   "fein_sigma_px": 6.0,
+   "fein_max_px": 10.0,
+   "fein_arbeit": 0.5
+  },
+  "komponenten": 1066,
+  "je_typ": {
+   "fensterfront": {
+    "anzahl": 40,
+    "behalten": 29,
+    "zurueck": 11,
+    "nur_glas_zurueck": 0,
+    "flaeche_prozent_schutz": 28.19,
+    "flaeche_zurueck_prozent_schutz": 7.46,
+    "gruende": {
+     "kantenabstand": 3,
+     "kanten_f1": 5,
+     "ohne_ki_deckung": 1,
+     "versatz": 4,
+     "erfundene_kanten": 3
+    }
+   },
+   "gelaenderfeld": {
+    "anzahl": 89,
+    "behalten": 79,
+    "zurueck": 10,
+    "nur_glas_zurueck": 0,
+    "flaeche_prozent_schutz": 0.5,
+    "flaeche_zurueck_prozent_schutz": 0.02,
+    "gruende": {
+     "versatz": 10
+    }
+   },
+   "leuchte": {
+    "anzahl": 4,
+    "behalten": 4,
+    "zurueck": 0,
+    "nur_glas_zurueck": 0,
+    "flaeche_prozent_schutz": 0.02,
+    "flaeche_zurueck_prozent_schutz": 0.0,
+    "gruende": {}
+   },
+   "fassadenfeld": {
+    "anzahl": 611,
+    "behalten": 499,
+    "zurueck": 112,
+    "nur_glas_zurueck": 0,
+    "flaeche_prozent_schutz": 50.93,
+    "flaeche_zurueck_prozent_schutz": 4.37,
+    "gruende": {
+     "kanten_f1": 32,
+     "kantenabstand": 11,
+     "ohne_ki_deckung": 23,
+     "versatz": 38,
+     "erfundene_kanten": 32
+    }
+   },
+   "dachflaeche": {
+    "anzahl": 283,
+    "behalten": 227,
+    "zurueck": 56,
+    "nur_glas_zurueck": 0,
+    "flaeche_prozent_schutz": 19.47,
+    "flaeche_zurueck_prozent_schutz": 5.24,
+    "gruende": {
+     "ohne_ki_deckung": 6,
+     "erfundene_kanten": 11,
+     "versatz": 18,
+     "kantenabstand": 10,
+     "kanten_f1": 18
+    }
+   },
+   "gesims": {
+    "anzahl": 39,
+    "behalten": 35,
+    "zurueck": 4,
+    "nur_glas_zurueck": 0,
+    "flaeche_prozent_schutz": 0.89,
+    "flaeche_zurueck_prozent_schutz": 0.05,
+    "gruende": {
+     "versatz": 2,
+     "kanten_f1": 1,
+     "ohne_ki_deckung": 2
+    }
+   }
+  },
+  "gruende": {
+   "kantenabstand": 24,
+   "kanten_f1": 56,
+   "ohne_ki_deckung": 32,
+   "versatz": 72,
+   "erfundene_kanten": 46
+  },
+  "fensterreihen": {
+   "anzahl": 0,
+   "ganz_zurueck": 0,
+   "liste": []
+  },
+  "ki_behalten_prozent_schutz": 80.52,
+  "zurueck_prozent_schutz": 19.48,
+  "hinweis": "Anteile auf die Flaeche des Schutzbereichs (ohne KI-Vordergrund und Laub) bezogen; Pixelwerte in 4k-Pixeln (3840 px Breite)",
+  "streng_klassen": [
+   "fenster_glas",
+   "innenraum",
+   "nachbarn"
+  ],
+  "streng_prozent_bild": 26.2,
+  "komponenten_json": "/tmp/claude-0/look/t4b_flux_kibasis_komponenten.json"
+ },
+ "pruefbild_komponenten": "/tmp/claude-0/look/t4b_flux_kibasis_komponenten.jpg",
+ "pruefbild": "/tmp/claude-0/look/t4b_flux_kibasis_pruefung.jpg"
+}

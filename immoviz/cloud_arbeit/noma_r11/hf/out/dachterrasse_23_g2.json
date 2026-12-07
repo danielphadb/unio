@@ -1,0 +1,149 @@
+{
+ "render": "immoviz/projects/noma-shg13/renders/r11g_dach/noma-shg13_dachterrasse_23_golden_hour_final.jpg",
+ "ki": "/tmp/claude-0/noma_r11/hf/ki/dachterrasse_23_g2.png",
+ "ebenen": "immoviz/projects/noma-shg13/renders/r11g_dach/dachterrasse_23_golden_hour_ebenen",
+ "schutz_klassen": [
+  "gebaeude_objekt",
+  "fenster_glas",
+  "fenster_rahmen",
+  "gelaender",
+  "leuchten",
+  "strassenmoebel",
+  "autos",
+  "nachbarn",
+  "innenraum",
+  "ausstattung",
+  "boden"
+ ],
+ "anteil_geschuetzt_prozent": 0.0,
+ "ausrichtung": {
+  "modell": "homographie",
+  "massstab_ki_zu_render": 1.0102,
+  "schiebung_prozent": 0.35,
+  "ecc_korrelation": 0.5358,
+  "kantenabstand_median_px": 1.0,
+  "kantenabstand_mittel_px": 2.59,
+  "hinweis": "Abstand der Render-Kanten zur naechsten KI-Kante im Schutzbereich, Analysebreite 1600 px",
+  "fein": {
+   "verfahren": "DIS-Fluss, kantengewichtet geglaettet",
+   "sigma_px": 6.0,
+   "verschiebung_4k_px": {
+    "median": 0.38,
+    "p90": 8.2,
+    "max": 15.94
+   },
+   "angewendet": false
+  }
+ },
+ "schutzbereich": {
+  "farbabweichung_dE_vorher": 22.22,
+  "farbabweichung_dE_nachher": 22.22,
+  "kanten_vorher": {
+   "f1": 0.6458,
+   "vollstaendig": 0.8362,
+   "praezision": 0.5259
+  },
+  "kanten_nachher": {
+   "f1": 0.6458,
+   "vollstaendig": 0.8362,
+   "praezision": 0.5259
+  },
+  "kantenabstand_mittel_px_vorher": 3.24,
+  "kantenabstand_mittel_px_nachher": 3.24,
+  "gradienten_korrelation_vorher": 0.442,
+  "gradienten_korrelation_nachher": 0.442,
+  "hinweis": "kanten: praezision = Anteil starker Kanten des Bildes nahe einer Render-Kante (nichts Neues), vollstaendig = Anteil starker Render-Kanten im Bild (nichts fehlt), Toleranz 1 px. Nachher nahe 1 = Geometrie aus dem Render. dE nachher ist die gewollte Farbangleichung"
+ },
+ "klassen": {
+  "gelaender": {
+   "anteil_prozent": 4.45,
+   "kanten_vorher": {
+    "f1": 0.8013,
+    "vollstaendig": 0.7923,
+    "praezision": 0.8104
+   },
+   "kanten_nachher": {
+    "f1": 0.8013,
+    "vollstaendig": 0.7923,
+    "praezision": 0.8104
+   }
+  },
+  "leuchten": {
+   "anteil_prozent": 0.19,
+   "kanten_vorher": {
+    "f1": 0.8426,
+    "vollstaendig": 0.7752,
+    "praezision": 0.9227
+   },
+   "kanten_nachher": {
+    "f1": 0.8426,
+    "vollstaendig": 0.7752,
+    "praezision": 0.9227
+   }
+  },
+  "gebaeude_objekt": {
+   "anteil_prozent": 11.31,
+   "kanten_vorher": {
+    "f1": 0.6145,
+    "vollstaendig": 0.77,
+    "praezision": 0.5113
+   },
+   "kanten_nachher": {
+    "f1": 0.6145,
+    "vollstaendig": 0.77,
+    "praezision": 0.5113
+   }
+  }
+ },
+ "hintergrund": {
+  "verwendet": false,
+  "anteil_prozent": 0.0,
+  "hinweis": "Pixel hinter Platzhaltern (und ungeschuetzten Autos) aus dem zweiten Durchgang"
+ },
+ "laub": {
+  "pixel": 0,
+  "parameter": {
+   "saum_anteil": 0.012,
+   "seed_dE": 25.0,
+   "min_dE": 10.0,
+   "maha": 3.0,
+   "struktur": 2.5,
+   "krone_anteil": 0.008
+  },
+  "hinweis": "KI-Laub vor der Fassade (Blender-Baum plus Saum), bleibt KI; Rest dort Render"
+ },
+ "vordergrund": {
+  "aktiv": false,
+  "anteil_prozent": 0.0,
+  "flecken": [],
+  "verworfen": [],
+  "parameter": {
+   "schwelle": 14.0,
+   "schwelle_glas": 26.0,
+   "oeffnen_px": 4,
+   "boden_min_px": 60,
+   "max_hoehe_m": 2.4,
+   "vor_fassade_m": 0.4,
+   "statistik_ausreisser": 20.0,
+   "platzhalter_rand": [
+    1.0,
+    0.25,
+    0.08
+   ],
+   "platzhalter_min_px": 20
+  },
+  "hinweis": "KI-Pixel vor der geschuetzten Flaeche, die als Person/Auto am Boden gelten und nicht zurueckgesetzt werden (gruen im Pruefbild)"
+ },
+ "modus": "ki_verzogen",
+ "ergebnis_raster": "KI-Bild 3504 x 2336 (Pixel unveraendert ausser Glas/Innenraum)",
+ "ergebnis": "/tmp/claude-0/noma_r11/hf/out/dachterrasse_23_g2.jpg",
+ "pruefbild": "/tmp/claude-0/noma_r11/hf/out/dachterrasse_23_g2_pruefung.jpg",
+ "pruefbild_kanten": "/tmp/claude-0/noma_r11/hf/out/dachterrasse_23_g2_kanten.jpg",
+ "abweichung": {
+  "grenze_4k_px": 6.0,
+  "anteil_architekturkanten_prozent": 8.7,
+  "p90_4k_px": 5.1,
+  "hinweis": "Render-Kanten an der Architektur (Gebaeude, Rahmen, Gelaender, Nachbarn, Glas): Anteil ohne KI-Kante innerhalb der Grenze (4k-Pixel)"
+ },
+ "pruefbild_abweichung": "/tmp/claude-0/noma_r11/hf/out/dachterrasse_23_g2_abweichung.jpg"
+}

@@ -1,0 +1,57 @@
+{
+ "vorher": {
+  "mittel_lab": [
+   60.75,
+   3.9,
+   6.37
+  ],
+  "streuung_lab": [
+   25.61,
+   5.02,
+   15.49
+  ]
+ },
+ "nachher": {
+  "mittel_lab": [
+   56.79,
+   3.1,
+   6.87
+  ],
+  "streuung_lab": [
+   24.67,
+   3.88,
+   11.5
+  ]
+ },
+ "leitbild": {
+  "mittel_lab": [
+   57.47,
+   2.89,
+   7.25
+  ],
+  "streuung_lab": [
+   25.32,
+   3.48,
+   9.74
+  ],
+  "anzahl": 1
+ },
+ "parameter": {
+  "staerke": 0.7,
+  "histogramm": 0.5,
+  "vignette": 0.12,
+  "glow": 0.08,
+  "korn": 0.008,
+  "maske": false
+ },
+ "abstand_mittel_zum_leitbild": {
+  "vorher": 3.54,
+  "nachher": 0.81
+ },
+ "bild": "immoviz/projects/wimmergasse-20/renders/higgsfield/ecke_erhoeht_golden_hour_r10_final.jpg",
+ "ergebnis": "/tmp/claude-0/wim/look/ecke_erhoeht_golden_hour.jpg",
+ "leitbilder": [
+  "ecke_erhoeht_golden_hour_r7_final.jpg"
+ ],
+ "pruefbild": "/tmp/claude-0/wim/look/ecke_erhoeht_golden_hour_pruefung.jpg"
+}

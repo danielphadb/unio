@@ -1,0 +1,122 @@
+{
+ "render": "immoviz/projects/noma-shg13/renders/r10_apartments/apt06_v1_bett_diagonal_final.jpg",
+ "ki": "/tmp/claude-0/apt/ki/apt06_v1_bett_diagonal_a.png",
+ "ebenen": "immoviz/projects/noma-shg13/renders/r10_apartments/apt06_v1_bett_diagonal_spaetsommer_ebenen",
+ "schutz_klassen": [
+  "gebaeude_objekt",
+  "fenster_rahmen",
+  "gelaender",
+  "leuchten",
+  "strassenmoebel",
+  "autos",
+  "nachbarn",
+  "innenraum",
+  "ausstattung",
+  "boden"
+ ],
+ "anteil_geschuetzt_prozent": 0.0,
+ "ausrichtung": {
+  "modell": "aehnlich",
+  "massstab_ki_zu_render": 0.9969,
+  "schiebung_prozent": 0.0,
+  "ecc_korrelation": 0.1978,
+  "kantenabstand_median_px": 2.0,
+  "kantenabstand_mittel_px": 4.64,
+  "hinweis": "Abstand der Render-Kanten zur naechsten KI-Kante im Schutzbereich, Analysebreite 1600 px",
+  "fein": {
+   "verfahren": "DIS-Fluss, kantengewichtet geglaettet",
+   "sigma_px": 6.0,
+   "verschiebung_4k_px": {
+    "median": 0.0,
+    "p90": 0.95,
+    "max": 15.74
+   },
+   "angewendet": false
+  }
+ },
+ "schutzbereich": {
+  "farbabweichung_dE_vorher": 25.86,
+  "farbabweichung_dE_nachher": 25.86,
+  "kanten_vorher": {
+   "f1": 0.156,
+   "vollstaendig": 0.5069,
+   "praezision": 0.0922
+  },
+  "kanten_nachher": {
+   "f1": 0.156,
+   "vollstaendig": 0.5069,
+   "praezision": 0.0922
+  },
+  "kantenabstand_mittel_px_vorher": 5.19,
+  "kantenabstand_mittel_px_nachher": 5.19,
+  "gradienten_korrelation_vorher": 0.2637,
+  "gradienten_korrelation_nachher": 0.2637,
+  "hinweis": "kanten: praezision = Anteil starker Kanten des Bildes nahe einer Render-Kante (nichts Neues), vollstaendig = Anteil starker Render-Kanten im Bild (nichts fehlt), Toleranz 1 px. Nachher nahe 1 = Geometrie aus dem Render. dE nachher ist die gewollte Farbangleichung"
+ },
+ "klassen": {
+  "gebaeude_objekt": {
+   "anteil_prozent": 90.84,
+   "kanten_vorher": {
+    "f1": 0.1611,
+    "vollstaendig": 0.5071,
+    "praezision": 0.0958
+   },
+   "kanten_nachher": {
+    "f1": 0.1611,
+    "vollstaendig": 0.5071,
+    "praezision": 0.0958
+   }
+  }
+ },
+ "hintergrund": {
+  "verwendet": false,
+  "anteil_prozent": 0.0,
+  "hinweis": "Pixel hinter Platzhaltern (und ungeschuetzten Autos) aus dem zweiten Durchgang"
+ },
+ "laub": {
+  "pixel": 0,
+  "parameter": {
+   "saum_anteil": 0.012,
+   "seed_dE": 25.0,
+   "min_dE": 10.0,
+   "maha": 3.0,
+   "struktur": 2.5,
+   "krone_anteil": 0.008
+  },
+  "hinweis": "KI-Laub vor der Fassade (Blender-Baum plus Saum), bleibt KI; Rest dort Render"
+ },
+ "vordergrund": {
+  "aktiv": false,
+  "anteil_prozent": 0.0,
+  "flecken": [],
+  "verworfen": [],
+  "parameter": {
+   "schwelle": 14.0,
+   "schwelle_glas": 26.0,
+   "oeffnen_px": 4,
+   "boden_min_px": 60,
+   "max_hoehe_m": 2.4,
+   "vor_fassade_m": 0.4,
+   "statistik_ausreisser": 20.0,
+   "platzhalter_rand": [
+    1.0,
+    0.25,
+    0.08
+   ],
+   "platzhalter_min_px": 20
+  },
+  "hinweis": "KI-Pixel vor der geschuetzten Flaeche, die als Person/Auto am Boden gelten und nicht zurueckgesetzt werden (gruen im Pruefbild)"
+ },
+ "modus": "ki_verzogen",
+ "ergebnis_raster": "KI-Bild 3504 x 2336 (Pixel unveraendert ausser Glas/Innenraum)",
+ "ergebnis": "/tmp/claude-0/apt/out/apt06_v1_bett_diagonal_a.jpg",
+ "pruefbild": "/tmp/claude-0/apt/out/apt06_v1_bett_diagonal_a_pruefung.jpg",
+ "pruefbild_kanten": "/tmp/claude-0/apt/out/apt06_v1_bett_diagonal_a_kanten.jpg",
+ "abweichung": {
+  "grenze_4k_px": 6.0,
+  "anteil_architekturkanten_prozent": 34.81,
+  "p90_4k_px": 26.83,
+  "hinweis": "Render-Kanten an der Architektur (Gebaeude, Rahmen, Gelaender, Nachbarn, Glas): Anteil ohne KI-Kante innerhalb der Grenze (4k-Pixel)"
+ },
+ "pruefbild_abweichung": "/tmp/claude-0/apt/out/apt06_v1_bett_diagonal_a_abweichung.jpg"
+}

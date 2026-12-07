@@ -1,0 +1,57 @@
+{
+ "vorher": {
+  "mittel_lab": [
+   56.08,
+   5.78,
+   13.19
+  ],
+  "streuung_lab": [
+   20.7,
+   3.28,
+   8.38
+  ]
+ },
+ "nachher": {
+  "mittel_lab": [
+   51.84,
+   5.01,
+   13.79
+  ],
+  "streuung_lab": [
+   18.75,
+   3.19,
+   7.81
+  ]
+ },
+ "leitbild": {
+  "mittel_lab": [
+   53.25,
+   4.93,
+   14.23
+  ],
+  "streuung_lab": [
+   18.77,
+   3.27,
+   7.74
+  ],
+  "anzahl": 1
+ },
+ "parameter": {
+  "staerke": 0.7,
+  "histogramm": 0.5,
+  "vignette": 0.12,
+  "glow": 0.08,
+  "korn": 0.008,
+  "maske": false
+ },
+ "abstand_mittel_zum_leitbild": {
+  "vorher": 3.13,
+  "nachher": 1.48
+ },
+ "bild": "immoviz/projects/wimmergasse-20/renders/higgsfield/eg_lokal_golden_hour_r10_final.jpg",
+ "ergebnis": "/tmp/claude-0/wim/look/eg_lokal_golden_hour.jpg",
+ "leitbilder": [
+  "eg_lokal_golden_hour_r7_final.jpg"
+ ],
+ "pruefbild": "/tmp/claude-0/wim/look/eg_lokal_golden_hour_pruefung.jpg"
+}

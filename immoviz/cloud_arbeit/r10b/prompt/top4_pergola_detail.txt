@@ -1,0 +1,22 @@
+Photorealistic edit of image 1, a physically based 3D render. This is a pixel-aligned retouch, not a new photo: the output must overlay image 1 exactly. Same camera position, same lens, same framing and crop, same horizon, every edge of walls, openings, the lift-and-slide door frame, railings, pergola, trellis, furniture, planters and neighbouring buildings at exactly the same pixel position. Do not zoom out, do not widen the view, do not move, add or resize any object. Only change surfaces, light and plant detail.
+
+Courtyard pavilion of a new residential building in Vienna: smooth light sage green-grey render facade (Baumit 1026) on every exterior wall of the pavilion, slim anthracite frames, small bronze wall lights, dark anthracite metal bar railings only where image 1 shows them, light grey porcelain tiles on the terrace.
+
+Close view into the pergola corner of Top 4: teak dining table for four with rope-woven chairs under the pergola, the trellis with climbing plants growing from the troughs, the olive tree at the railing; neighbouring houses exactly as in image 1.
+
+PLANTING: refine only. The climbing plants growing from the troughs up the wooden trellis get glossy, varied leaves with natural depth and a few small white flowers; the potted olive tree gets silvery-green foliage and a gnarled trunk; the shrubs in the troughs get fresh, dense foliage. Same positions, same outlines, no new plants.
+
+FURNITURE AND TEXTILES: keep every piece exactly as in image 1. Fabrics may gain natural texture and soft folds (cushions, upholstery, outdoor rug), nothing else changes.
+
+Late summer afternoon, low warm sun from the west-south-west, soft long shadows, dappled leaf shadows, slight haze and gentle backlight glow on leaves, pale warm sky with a few soft clouds, warm neutral grade, no saturated blue, shadows neutral never blue.
+
+Full-frame camera, vertical lines perfectly straight, natural colours, no HDR look, magazine quality. No people. No additional windows, doors, ladders, railings, pergolas, planters, furniture or decoration. The room behind the glass keeps exactly its size, walls and furniture from image 1. No text, no watermark, no logos.
+
+IMMOVIZ RULES:
+- GEOMETRY LOCK: image 1 is the binding geometry. Every wall, opening, window, door, sliding door, roof edge and storey stays exactly where it is in image 1, with the same size and count. Do not add, remove, enlarge, merge or move any window, door, glass front, skylight, balcony, bay or floor. Closed walls in image 1 stay closed.
+- CAMERA LOCK: keep the exact framing, camera position, height and focal length of image 1. No zoom, no crop, no change of perspective.
+- No new railings, handrails, fences, glass roofs, canopies, pergolas, planters or steps that are not in image 1. Railings only where image 1 shows them.
+- TREES ARE LOCKED: keep every tree exactly at its position, height and crown size from image 1. Do not add, remove, move or shrink trees. Planting only in existing planters, beds and green roofs.
+- Neighbouring buildings keep the colours, storeys and window grid of image 1. Reference images are for mood and materials only, never for building geometry or colours of neighbours.
+- PARKING LAYOUT (fixed, checked against the aerial photo): schlachthausgasse on the building side: parallel parking along the kerb; schlachthausgasse opposite: parallel parking along the kerb. Parked cars only in these bays and in this orientation, as in image 1.
+- Keep the material colours of image 1 (they come from the colour concept). Lighting may change brightness, not the hue of walls, facades and painted surfaces.

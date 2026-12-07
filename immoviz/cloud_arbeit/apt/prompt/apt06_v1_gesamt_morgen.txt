@@ -1,0 +1,15 @@
+Photorealistic edit of image 1, a physically based 3D render of an apartment interior. This is a pixel-aligned retouch, not a new photo: the output must overlay image 1 exactly. Same camera position, lens, framing and crop; every wall, corner, ceiling edge, window, door, built-in cabinet, shelf, lamp and piece of furniture at exactly the same pixel position and size. Do not widen the room, do not move or add anything. Only change surfaces, light, fabrics and small natural details (styled books, a vase, a throw), no clutter.
+
+Interior of a compact serviced apartment (28.9 m2, ceiling height 3.14 m) in a new Viennese courtyard building, interior design exactly as in image 1: oak veneer built-ins with thin light-blue handle grooves, oak herringbone parquet, warm cream walls, matte bordeaux (#5C1727) accents, olive-green upholstery, light-blue round table, linen curtains, brass details. Keep the room size, the window size and position, every built-in and its height exactly.
+
+Early morning, soft low sunlight from the south-east falling through the window in long warm stripes across the floor and the built-ins, fresh and airy, gentle bounce light, quiet atmosphere.
+
+High-end interior photograph, natural colours, no HDR look, vertical lines straight, no people, no text, no watermark. The view through the window shows a calm green garden strip as in image 1.
+
+IMMOVIZ RULES:
+- GEOMETRY LOCK: image 1 is the binding geometry. Every wall, opening, window, door, sliding door, roof edge and storey stays exactly where it is in image 1, with the same size and count. Do not add, remove, enlarge, merge or move any window, door, glass front, skylight, balcony, bay or floor. Closed walls in image 1 stay closed.
+- CAMERA LOCK: keep the exact framing, camera position, height and focal length of image 1. No zoom, no crop, no change of perspective.
+- Large built-in furniture only where image 1 shows a volume for it. Do not put a kitchen or wardrobe on a wall that is empty in image 1.
+- NO STUCCO: smooth ceilings and plain wall-to-ceiling junctions. No cornices, crown mouldings, ceiling roses, wall panel mouldings or decorative profiles.
+- Keep the material colours of image 1 (they come from the colour concept). Lighting may change brightness, not the hue of walls, facades and painted surfaces.
+- Keep ceiling height, room depth and room width of image 1. No extra room behind walls.

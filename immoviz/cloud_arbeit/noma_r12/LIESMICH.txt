@@ -1,0 +1,9 @@
+Noma r12 Veredelung (cloud-neu), vorbereitet 25.11. 22:45
+- Prompts: python3 /tmp/claude-0/skripte/r12_prompts.py <render_dir> name... (Standard hell/weiss R5, R6, K6; Detail mit Tiefenschaerfe; Personen; TrIIIple nur wenn im Blick)
+- Ausrichtung: INNEN=r12_dg /tmp/claude-0/skripte/r12_nach.sh <variante> name...
+- Stilbild 2 fuer Top 23-2 / 26-2 (Higgsfield media ids): kueche 3475707c-3cf7-4092-9e4c-8c9c487a38c3, wohnzimmer 9a30f43d-fd9f-4cf3-be4a-6b4e45478769, dachterrasse d8c10aa9-4606-4939-935d-b18038c44c35
+- Wache: /tmp/claude-0/skripte/wache.sh (2 h), stuendlicher geplanter Task trig_011qNkY7jRBKxu53c1XaZpE9 bis 26.11. 8 Uhr
+- Quelle: renders/r12h_4k/ (Teil-Pushes: top24 7, top25 5, top26_2 9, top23_2 6, top26_2_b 3, Abend 3; bis ca. 05:00). r12_dg und r12_dg2 NICHT veredeln. Nutzer 25.11. 23:10: ALLE Bilder veredeln, auch ueber 25 (ca. 33 x 3,25 = 107 plus Wiederholungen).
+- Ablauf je Teil (ab 26.11.): media_import_url mit raw.githubusercontent.com/danielphadb/unio/claude/elegant-euler-opd1o5/immoviz/projects/noma-shg13/renders/r12h_4k/<name>_final.jpg; Prompts kompakt: python3 /tmp/claude-0/skripte/r12_kurz.py <dir> names; Laden: r12_laden.sh <v> name=stempel_jobid; Ausrichten: r12_nach.sh <v> names; Ablage renders/higgsfield/r12h/<name>_r12h_final.jpg + LIESMICH.md Tabelle. Top 24 fertig (26 Credits).
+- Lehre: Stilbild 2 verschlechtert die Deckung (Zoom). Top 23-2 ohne Bild 2 veredeln.
+- 26.11. 04:20: Runde 12h vollstaendig (33 Bilder, 139,75 Credits). Offen: Wimmergasse dachgeschoss_frei/_b (Veredelung nur nach Freigabe), r13_tapete (vom Nutzer beauftragt, sofort veredeln, 3 Bilder, Tapetenvorlage media c106f744 nur fuer Muster).

@@ -1,0 +1,170 @@
+{
+ "render": "immoviz/projects/wimmergasse-20/renders/r10_aussen/wimmergasse-20_ecke_blaue_stunde_final.jpg",
+ "ki": "/tmp/claude-0/wim/ki/ecke_blaue_stunde_a.png",
+ "ebenen": "immoviz/projects/wimmergasse-20/renders/r10_aussen/ecke_blaue_stunde_ebenen",
+ "schutz_klassen": [
+  "gebaeude_objekt",
+  "fenster_glas",
+  "fenster_rahmen",
+  "gelaender",
+  "leuchten",
+  "strassenmoebel"
+ ],
+ "anteil_geschuetzt_prozent": 2.94,
+ "ausrichtung": {
+  "modell": "homographie",
+  "massstab_ki_zu_render": 1.0021,
+  "schiebung_prozent": 0.09,
+  "ecc_korrelation": 0.5873,
+  "kantenabstand_median_px": 1.0,
+  "kantenabstand_mittel_px": 1.07,
+  "hinweis": "Abstand der Render-Kanten zur naechsten KI-Kante im Schutzbereich, Analysebreite 1600 px",
+  "fein": {
+   "verfahren": "DIS-Fluss, kantengewichtet geglaettet",
+   "sigma_px": 6.0,
+   "verschiebung_4k_px": {
+    "median": 2.87,
+    "p90": 10.43,
+    "max": 15.69
+   },
+   "angewendet": false
+  }
+ },
+ "schutzbereich": {
+  "farbabweichung_dE_vorher": 29.88,
+  "farbabweichung_dE_nachher": 28.43,
+  "kanten_vorher": {
+   "f1": 0.7647,
+   "vollstaendig": 0.8883,
+   "praezision": 0.6713
+  },
+  "kanten_nachher": {
+   "f1": 0.775,
+   "vollstaendig": 0.8859,
+   "praezision": 0.6888
+  },
+  "kantenabstand_mittel_px_vorher": 1.07,
+  "kantenabstand_mittel_px_nachher": 1.09,
+  "gradienten_korrelation_vorher": 0.4451,
+  "gradienten_korrelation_nachher": 0.4865,
+  "hinweis": "kanten: praezision = Anteil starker Kanten des Bildes nahe einer Render-Kante (nichts Neues), vollstaendig = Anteil starker Render-Kanten im Bild (nichts fehlt), Toleranz 1 px. Nachher nahe 1 = Geometrie aus dem Render. dE nachher ist die gewollte Farbangleichung"
+ },
+ "klassen": {
+  "fenster_glas": {
+   "anteil_prozent": 2.94,
+   "kanten_vorher": {
+    "f1": 0.7611,
+    "vollstaendig": 0.7771,
+    "praezision": 0.7457
+   },
+   "kanten_nachher": {
+    "f1": 0.807,
+    "vollstaendig": 0.7568,
+    "praezision": 0.8642
+   }
+  },
+  "fenster_rahmen": {
+   "anteil_prozent": 2.2,
+   "kanten_vorher": {
+    "f1": 0.8102,
+    "vollstaendig": 0.8222,
+    "praezision": 0.7985
+   },
+   "kanten_nachher": {
+    "f1": 0.8068,
+    "vollstaendig": 0.8372,
+    "praezision": 0.7786
+   }
+  },
+  "gelaender": {
+   "anteil_prozent": 1.3,
+   "kanten_vorher": {
+    "f1": 0.6003,
+    "vollstaendig": 0.7123,
+    "praezision": 0.5187
+   },
+   "kanten_nachher": {
+    "f1": 0.601,
+    "vollstaendig": 0.7311,
+    "praezision": 0.5102
+   }
+  },
+  "leuchten": {
+   "anteil_prozent": 0.56,
+   "kanten_vorher": {
+    "f1": 0.5856,
+    "vollstaendig": 0.4577,
+    "praezision": 0.8128
+   },
+   "kanten_nachher": {
+    "f1": 0.5935,
+    "vollstaendig": 0.4649,
+    "praezision": 0.8205
+   }
+  },
+  "gebaeude_objekt": {
+   "anteil_prozent": 24.05,
+   "kanten_vorher": {
+    "f1": 0.7754,
+    "vollstaendig": 0.8691,
+    "praezision": 0.6999
+   },
+   "kanten_nachher": {
+    "f1": 0.7745,
+    "vollstaendig": 0.8681,
+    "praezision": 0.6991
+   }
+  }
+ },
+ "hintergrund": {
+  "verwendet": true,
+  "anteil_prozent": 3.88,
+  "hinweis": "Pixel hinter Platzhaltern (und ungeschuetzten Autos) aus dem zweiten Durchgang"
+ },
+ "laub": {
+  "pixel": 0,
+  "parameter": {
+   "saum_anteil": 0.012,
+   "seed_dE": 25.0,
+   "min_dE": 10.0,
+   "maha": 3.0,
+   "struktur": 2.5,
+   "krone_anteil": 0.008
+  },
+  "hinweis": "KI-Laub vor der Fassade (Blender-Baum plus Saum), bleibt KI; Rest dort Render"
+ },
+ "vordergrund": {
+  "aktiv": false,
+  "anteil_prozent": 0.0,
+  "flecken": [],
+  "verworfen": [],
+  "parameter": {
+   "schwelle": 14.0,
+   "schwelle_glas": 26.0,
+   "oeffnen_px": 4,
+   "boden_min_px": 60,
+   "max_hoehe_m": 2.4,
+   "vor_fassade_m": 0.4,
+   "statistik_ausreisser": 20.0,
+   "platzhalter_rand": [
+    1.0,
+    0.25,
+    0.08
+   ],
+   "platzhalter_min_px": 20
+  },
+  "hinweis": "KI-Pixel vor der geschuetzten Flaeche, die als Person/Auto am Boden gelten und nicht zurueckgesetzt werden (gruen im Pruefbild)"
+ },
+ "modus": "ki_verzogen",
+ "ergebnis_raster": "KI-Bild 3504 x 2336 (Pixel unveraendert ausser Glas/Innenraum)",
+ "ergebnis": "/tmp/claude-0/wim/out/ecke_blaue_stunde_a.jpg",
+ "pruefbild": "/tmp/claude-0/wim/out/ecke_blaue_stunde_a_pruefung.jpg",
+ "pruefbild_kanten": "/tmp/claude-0/wim/out/ecke_blaue_stunde_a_kanten.jpg",
+ "abweichung": {
+  "grenze_4k_px": 6.0,
+  "anteil_architekturkanten_prozent": 2.22,
+  "p90_4k_px": 3.16,
+  "hinweis": "Render-Kanten an der Architektur (Gebaeude, Rahmen, Gelaender, Nachbarn, Glas): Anteil ohne KI-Kante innerhalb der Grenze (4k-Pixel)"
+ },
+ "pruefbild_abweichung": "/tmp/claude-0/wim/out/ecke_blaue_stunde_a_abweichung.jpg"
+}

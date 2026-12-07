@@ -1,0 +1,162 @@
+{
+ "render": "immoviz/projects/noma-shg13/renders/r11_innen/top24_terrasse_abend_final.jpg",
+ "ki": "/tmp/claude-0/noma_r11/hf/ki/top24_terrasse_abend_a.png",
+ "ebenen": "immoviz/projects/noma-shg13/renders/r11_innen/top24_terrasse_abend_blaue_stunde_ebenen",
+ "schutz_klassen": [
+  "gebaeude_objekt",
+  "fenster_glas",
+  "fenster_rahmen",
+  "gelaender",
+  "leuchten",
+  "strassenmoebel",
+  "autos",
+  "nachbarn",
+  "innenraum",
+  "ausstattung",
+  "boden"
+ ],
+ "anteil_geschuetzt_prozent": 18.62,
+ "ausrichtung": {
+  "modell": "homographie",
+  "massstab_ki_zu_render": 1.0012,
+  "schiebung_prozent": 0.08,
+  "ecc_korrelation": 0.6062,
+  "kantenabstand_median_px": 1.0,
+  "kantenabstand_mittel_px": 1.46,
+  "hinweis": "Abstand der Render-Kanten zur naechsten KI-Kante im Schutzbereich, Analysebreite 1600 px",
+  "fein": {
+   "verfahren": "DIS-Fluss, kantengewichtet geglaettet",
+   "sigma_px": 6.0,
+   "verschiebung_4k_px": {
+    "median": 0.0,
+    "p90": 9.1,
+    "max": 15.86
+   },
+   "angewendet": false
+  }
+ },
+ "schutzbereich": {
+  "farbabweichung_dE_vorher": 20.74,
+  "farbabweichung_dE_nachher": 19.3,
+  "kanten_vorher": {
+   "f1": 0.6408,
+   "vollstaendig": 0.8154,
+   "praezision": 0.5278
+  },
+  "kanten_nachher": {
+   "f1": 0.6718,
+   "vollstaendig": 0.8169,
+   "praezision": 0.5704
+  },
+  "kantenabstand_mittel_px_vorher": 1.8,
+  "kantenabstand_mittel_px_nachher": 1.81,
+  "gradienten_korrelation_vorher": 0.4257,
+  "gradienten_korrelation_nachher": 0.5834,
+  "hinweis": "kanten: praezision = Anteil starker Kanten des Bildes nahe einer Render-Kante (nichts Neues), vollstaendig = Anteil starker Render-Kanten im Bild (nichts fehlt), Toleranz 1 px. Nachher nahe 1 = Geometrie aus dem Render. dE nachher ist die gewollte Farbangleichung"
+ },
+ "klassen": {
+  "fenster_glas": {
+   "anteil_prozent": 18.62,
+   "kanten_vorher": {
+    "f1": 0.4729,
+    "vollstaendig": 0.7667,
+    "praezision": 0.3419
+   },
+   "kanten_nachher": {
+    "f1": 0.9372,
+    "vollstaendig": 0.9505,
+    "praezision": 0.9243
+   }
+  },
+  "fenster_rahmen": {
+   "anteil_prozent": 4.54,
+   "kanten_vorher": {
+    "f1": 0.4748,
+    "vollstaendig": 0.6273,
+    "praezision": 0.382
+   },
+   "kanten_nachher": {
+    "f1": 0.4991,
+    "vollstaendig": 0.6687,
+    "praezision": 0.3981
+   }
+  },
+  "gelaender": {
+   "anteil_prozent": 7.4,
+   "kanten_vorher": {
+    "f1": 0.8379,
+    "vollstaendig": 0.7983,
+    "praezision": 0.8817
+   },
+   "kanten_nachher": {
+    "f1": 0.8376,
+    "vollstaendig": 0.798,
+    "praezision": 0.8814
+   }
+  },
+  "gebaeude_objekt": {
+   "anteil_prozent": 37.53,
+   "kanten_vorher": {
+    "f1": 0.584,
+    "vollstaendig": 0.7011,
+    "praezision": 0.5005
+   },
+   "kanten_nachher": {
+    "f1": 0.5864,
+    "vollstaendig": 0.7038,
+    "praezision": 0.5026
+   }
+  }
+ },
+ "hintergrund": {
+  "verwendet": false,
+  "anteil_prozent": 0.0,
+  "hinweis": "Pixel hinter Platzhaltern (und ungeschuetzten Autos) aus dem zweiten Durchgang"
+ },
+ "laub": {
+  "pixel": 0,
+  "parameter": {
+   "saum_anteil": 0.012,
+   "seed_dE": 25.0,
+   "min_dE": 10.0,
+   "maha": 3.0,
+   "struktur": 2.5,
+   "krone_anteil": 0.008
+  },
+  "hinweis": "KI-Laub vor der Fassade (Blender-Baum plus Saum), bleibt KI; Rest dort Render"
+ },
+ "vordergrund": {
+  "aktiv": false,
+  "anteil_prozent": 0.0,
+  "flecken": [],
+  "verworfen": [],
+  "parameter": {
+   "schwelle": 14.0,
+   "schwelle_glas": 26.0,
+   "oeffnen_px": 4,
+   "boden_min_px": 60,
+   "max_hoehe_m": 2.4,
+   "vor_fassade_m": 0.4,
+   "statistik_ausreisser": 20.0,
+   "platzhalter_rand": [
+    1.0,
+    0.25,
+    0.08
+   ],
+   "platzhalter_min_px": 20
+  },
+  "hinweis": "KI-Pixel vor der geschuetzten Flaeche, die als Person/Auto am Boden gelten und nicht zurueckgesetzt werden (gruen im Pruefbild)"
+ },
+ "modus": "ki_verzogen",
+ "ergebnis_raster": "KI-Bild 3504 x 2336 (Pixel unveraendert ausser Glas/Innenraum)",
+ "ergebnis": "/tmp/claude-0/noma_r11/hf/out/top24_terrasse_abend_a.jpg",
+ "pruefbild": "/tmp/claude-0/noma_r11/hf/out/top24_terrasse_abend_a_pruefung.jpg",
+ "pruefbild_kanten": "/tmp/claude-0/noma_r11/hf/out/top24_terrasse_abend_a_kanten.jpg",
+ "abweichung": {
+  "grenze_4k_px": 6.0,
+  "anteil_architekturkanten_prozent": 10.5,
+  "p90_4k_px": 6.71,
+  "hinweis": "Render-Kanten an der Architektur (Gebaeude, Rahmen, Gelaender, Nachbarn, Glas): Anteil ohne KI-Kante innerhalb der Grenze (4k-Pixel)"
+ },
+ "pruefbild_abweichung": "/tmp/claude-0/noma_r11/hf/out/top24_terrasse_abend_a_abweichung.jpg"
+}

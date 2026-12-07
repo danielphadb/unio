@@ -1,0 +1,135 @@
+{
+ "render": "immoviz/projects/noma-shg13/renders/r12h_4k/top24_essplatz_ausblick_final.jpg",
+ "ki": "/tmp/claude-0/noma_r12/hf/ki/top24_essplatz_ausblick_a.png",
+ "ebenen": "immoviz/projects/noma-shg13/renders/r12h_4k/top24_essplatz_ausblick_hell_vormittag_ebenen",
+ "schutz_klassen": [
+  "gebaeude_objekt",
+  "fenster_rahmen",
+  "gelaender",
+  "leuchten",
+  "strassenmoebel",
+  "autos",
+  "nachbarn",
+  "innenraum",
+  "ausstattung",
+  "boden"
+ ],
+ "anteil_geschuetzt_prozent": 10.67,
+ "ausrichtung": {
+  "modell": "homographie",
+  "massstab_ki_zu_render": 1.0025,
+  "schiebung_prozent": 0.06,
+  "ecc_korrelation": 0.8525,
+  "kantenabstand_median_px": 1.0,
+  "kantenabstand_mittel_px": 1.02,
+  "hinweis": "Abstand der Render-Kanten zur naechsten KI-Kante im Schutzbereich, Analysebreite 1600 px",
+  "fein": {
+   "verfahren": "DIS-Fluss, kantengewichtet geglaettet",
+   "sigma_px": 6.0,
+   "verschiebung_4k_px": {
+    "median": 0.0,
+    "p90": 7.66,
+    "max": 15.82
+   },
+   "angewendet": false
+  }
+ },
+ "schutzbereich": {
+  "farbabweichung_dE_vorher": 15.22,
+  "farbabweichung_dE_nachher": 14.38,
+  "kanten_vorher": {
+   "f1": 0.6637,
+   "vollstaendig": 0.7972,
+   "praezision": 0.5685
+  },
+  "kanten_nachher": {
+   "f1": 0.7304,
+   "vollstaendig": 0.8635,
+   "praezision": 0.6328
+  },
+  "kantenabstand_mittel_px_vorher": 1.6,
+  "kantenabstand_mittel_px_nachher": 1.36,
+  "gradienten_korrelation_vorher": 0.7471,
+  "gradienten_korrelation_nachher": 0.8632,
+  "hinweis": "kanten: praezision = Anteil starker Kanten des Bildes nahe einer Render-Kante (nichts Neues), vollstaendig = Anteil starker Render-Kanten im Bild (nichts fehlt), Toleranz 1 px. Nachher nahe 1 = Geometrie aus dem Render. dE nachher ist die gewollte Farbangleichung"
+ },
+ "klassen": {
+  "fenster_rahmen": {
+   "anteil_prozent": 2.83,
+   "kanten_vorher": {
+    "f1": 0.8969,
+    "vollstaendig": 0.8916,
+    "praezision": 0.9023
+   },
+   "kanten_nachher": {
+    "f1": 0.8968,
+    "vollstaendig": 0.8915,
+    "praezision": 0.9021
+   }
+  },
+  "gebaeude_objekt": {
+   "anteil_prozent": 55.17,
+   "kanten_vorher": {
+    "f1": 0.6507,
+    "vollstaendig": 0.7457,
+    "praezision": 0.5772
+   },
+   "kanten_nachher": {
+    "f1": 0.6849,
+    "vollstaendig": 0.7972,
+    "praezision": 0.6004
+   }
+  }
+ },
+ "hintergrund": {
+  "verwendet": false,
+  "anteil_prozent": 0.0,
+  "hinweis": "Pixel hinter Platzhaltern (und ungeschuetzten Autos) aus dem zweiten Durchgang"
+ },
+ "laub": {
+  "pixel": 0,
+  "parameter": {
+   "saum_anteil": 0.012,
+   "seed_dE": 25.0,
+   "min_dE": 10.0,
+   "maha": 3.0,
+   "struktur": 2.5,
+   "krone_anteil": 0.008
+  },
+  "hinweis": "KI-Laub vor der Fassade (Blender-Baum plus Saum), bleibt KI; Rest dort Render"
+ },
+ "vordergrund": {
+  "aktiv": false,
+  "anteil_prozent": 0.0,
+  "flecken": [],
+  "verworfen": [],
+  "parameter": {
+   "schwelle": 14.0,
+   "schwelle_glas": 26.0,
+   "oeffnen_px": 4,
+   "boden_min_px": 60,
+   "max_hoehe_m": 2.4,
+   "vor_fassade_m": 0.4,
+   "statistik_ausreisser": 20.0,
+   "platzhalter_rand": [
+    1.0,
+    0.25,
+    0.08
+   ],
+   "platzhalter_min_px": 20
+  },
+  "hinweis": "KI-Pixel vor der geschuetzten Flaeche, die als Person/Auto am Boden gelten und nicht zurueckgesetzt werden (gruen im Pruefbild)"
+ },
+ "modus": "ki_verzogen",
+ "ergebnis_raster": "KI-Bild 3504 x 2336 (Pixel unveraendert ausser Glas/Innenraum)",
+ "ergebnis": "/tmp/claude-0/noma_r12/hf/out/top24_essplatz_ausblick_a.jpg",
+ "pruefbild": "/tmp/claude-0/noma_r12/hf/out/top24_essplatz_ausblick_a_pruefung.jpg",
+ "pruefbild_kanten": "/tmp/claude-0/noma_r12/hf/out/top24_essplatz_ausblick_a_kanten.jpg",
+ "abweichung": {
+  "grenze_4k_px": 6.0,
+  "anteil_architekturkanten_prozent": 6.58,
+  "p90_4k_px": 4.12,
+  "hinweis": "Render-Kanten an der Architektur (Gebaeude, Rahmen, Gelaender, Nachbarn, Glas): Anteil ohne KI-Kante innerhalb der Grenze (4k-Pixel)"
+ },
+ "pruefbild_abweichung": "/tmp/claude-0/noma_r12/hf/out/top24_essplatz_ausblick_a_abweichung.jpg"
+}

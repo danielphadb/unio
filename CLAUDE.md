@@ -27,6 +27,10 @@ Eigene Kennung aus der Tabelle in `SITZUNGEN.md` nehmen; wenn unklar, den Nutzer
   (`git log --oneline ORIG_HEAD..HEAD`), bei Änderungen an `SITZUNGEN.md` die Nachrichten lesen.
 - Nach der Aufgabe abmelden: Eintrag aus "Laufend" entfernen, Log-Eintrag oben anfügen, pushen.
 - Klein und oft committen, nie stundenlang ungepushte Arbeit liegen lassen.
+- **Nichts nur lokal lassen (Nutzer 07.12.2026):** Cloud-Container sind flüchtig. Arbeitsdateien (Skripte, Prompts,
+  Job- und Medien-IDs, Notizen, Prüfberichte) nach jedem Arbeitsschritt mit `bash immoviz/cloud_arbeit/sichern.sh`
+  ins Repo kopieren, committen und pushen; Endbilder unter `projects/*/renders/`. Neue Sitzung: zuerst
+  `immoviz/cloud_arbeit/README.md` lesen und wiederherstellen. Geheimnisse und Kundenunterlagen nie, siehe unten.
 
 ## Grundregeln (Kurzfassung, verbindlich ist `immoviz/REGELN.md`)
 

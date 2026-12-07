@@ -1,0 +1,135 @@
+{
+ "render": "immoviz/projects/noma-shg13/renders/r11c_innen/top23_2_wohnkueche_morgen_final.jpg",
+ "ki": "/tmp/claude-0/noma_r11/hf/ki/top23_2_wohnkueche_morgen_a.png",
+ "ebenen": "immoviz/projects/noma-shg13/renders/r11c_innen/top23_2_wohnkueche_morgen_morgen_ebenen",
+ "schutz_klassen": [
+  "gebaeude_objekt",
+  "fenster_rahmen",
+  "gelaender",
+  "leuchten",
+  "strassenmoebel",
+  "autos",
+  "nachbarn",
+  "innenraum",
+  "ausstattung",
+  "boden"
+ ],
+ "anteil_geschuetzt_prozent": 10.35,
+ "ausrichtung": {
+  "modell": "aehnlich",
+  "massstab_ki_zu_render": 1.0019,
+  "schiebung_prozent": 0.0,
+  "ecc_korrelation": 0.7143,
+  "kantenabstand_median_px": 1.0,
+  "kantenabstand_mittel_px": 1.66,
+  "hinweis": "Abstand der Render-Kanten zur naechsten KI-Kante im Schutzbereich, Analysebreite 1600 px",
+  "fein": {
+   "verfahren": "DIS-Fluss, kantengewichtet geglaettet",
+   "sigma_px": 6.0,
+   "verschiebung_4k_px": {
+    "median": 0.0,
+    "p90": 7.83,
+    "max": 15.76
+   },
+   "angewendet": false
+  }
+ },
+ "schutzbereich": {
+  "farbabweichung_dE_vorher": 10.4,
+  "farbabweichung_dE_nachher": 9.95,
+  "kanten_vorher": {
+   "f1": 0.4601,
+   "vollstaendig": 0.7561,
+   "praezision": 0.3306
+  },
+  "kanten_nachher": {
+   "f1": 0.4918,
+   "vollstaendig": 0.8064,
+   "praezision": 0.3538
+  },
+  "kantenabstand_mittel_px_vorher": 1.83,
+  "kantenabstand_mittel_px_nachher": 1.64,
+  "gradienten_korrelation_vorher": 0.5893,
+  "gradienten_korrelation_nachher": 0.664,
+  "hinweis": "kanten: praezision = Anteil starker Kanten des Bildes nahe einer Render-Kante (nichts Neues), vollstaendig = Anteil starker Render-Kanten im Bild (nichts fehlt), Toleranz 1 px. Nachher nahe 1 = Geometrie aus dem Render. dE nachher ist die gewollte Farbangleichung"
+ },
+ "klassen": {
+  "fenster_rahmen": {
+   "anteil_prozent": 1.29,
+   "kanten_vorher": {
+    "f1": 0.7716,
+    "vollstaendig": 0.8766,
+    "praezision": 0.6891
+   },
+   "kanten_nachher": {
+    "f1": 0.7723,
+    "vollstaendig": 0.8781,
+    "praezision": 0.6892
+   }
+  },
+  "gebaeude_objekt": {
+   "anteil_prozent": 73.68,
+   "kanten_vorher": {
+    "f1": 0.4217,
+    "vollstaendig": 0.7371,
+    "praezision": 0.2953
+   },
+   "kanten_nachher": {
+    "f1": 0.4409,
+    "vollstaendig": 0.7785,
+    "praezision": 0.3076
+   }
+  }
+ },
+ "hintergrund": {
+  "verwendet": false,
+  "anteil_prozent": 0.0,
+  "hinweis": "Pixel hinter Platzhaltern (und ungeschuetzten Autos) aus dem zweiten Durchgang"
+ },
+ "laub": {
+  "pixel": 0,
+  "parameter": {
+   "saum_anteil": 0.012,
+   "seed_dE": 25.0,
+   "min_dE": 10.0,
+   "maha": 3.0,
+   "struktur": 2.5,
+   "krone_anteil": 0.008
+  },
+  "hinweis": "KI-Laub vor der Fassade (Blender-Baum plus Saum), bleibt KI; Rest dort Render"
+ },
+ "vordergrund": {
+  "aktiv": false,
+  "anteil_prozent": 0.0,
+  "flecken": [],
+  "verworfen": [],
+  "parameter": {
+   "schwelle": 14.0,
+   "schwelle_glas": 26.0,
+   "oeffnen_px": 4,
+   "boden_min_px": 60,
+   "max_hoehe_m": 2.4,
+   "vor_fassade_m": 0.4,
+   "statistik_ausreisser": 20.0,
+   "platzhalter_rand": [
+    1.0,
+    0.25,
+    0.08
+   ],
+   "platzhalter_min_px": 20
+  },
+  "hinweis": "KI-Pixel vor der geschuetzten Flaeche, die als Person/Auto am Boden gelten und nicht zurueckgesetzt werden (gruen im Pruefbild)"
+ },
+ "modus": "ki_verzogen",
+ "ergebnis_raster": "KI-Bild 3504 x 2336 (Pixel unveraendert ausser Glas/Innenraum)",
+ "ergebnis": "/tmp/claude-0/noma_r11/hf/out/top23_2_wohnkueche_morgen_a.jpg",
+ "pruefbild": "/tmp/claude-0/noma_r11/hf/out/top23_2_wohnkueche_morgen_a_pruefung.jpg",
+ "pruefbild_kanten": "/tmp/claude-0/noma_r11/hf/out/top23_2_wohnkueche_morgen_a_kanten.jpg",
+ "abweichung": {
+  "grenze_4k_px": 6.0,
+  "anteil_architekturkanten_prozent": 13.64,
+  "p90_4k_px": 8.06,
+  "hinweis": "Render-Kanten an der Architektur (Gebaeude, Rahmen, Gelaender, Nachbarn, Glas): Anteil ohne KI-Kante innerhalb der Grenze (4k-Pixel)"
+ },
+ "pruefbild_abweichung": "/tmp/claude-0/noma_r11/hf/out/top23_2_wohnkueche_morgen_a_abweichung.jpg"
+}

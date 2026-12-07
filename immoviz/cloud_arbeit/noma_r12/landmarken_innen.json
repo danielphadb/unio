@@ -1,0 +1,2162 @@
+{
+ "anker": "169932",
+ "kameras": {
+  "dachterrasse_stadt": [
+   {
+    "name": "Karlskirche",
+    "x": 0.27,
+    "entfernung_m": 2756,
+    "hoehe": 72.0,
+    "im_modell": "160756 top 74, Prisma",
+    "form_soll": "ovale Kuppel mit Laterne, zwei Triumphsäulen, Portikus, zwei Seitentürme"
+   },
+   {
+    "name": "Rathaus",
+    "x": 0.45,
+    "entfernung_m": 4123,
+    "hoehe": 98.0,
+    "im_modell": "100825 top 58, Prisma",
+    "form_soll": "neugotischer Mittelturm mit Rathausmann"
+   },
+   {
+    "name": "Stephansdom",
+    "x": 0.49,
+    "entfernung_m": 3010,
+    "hoehe": 136.4,
+    "im_modell": "169932 top 147, fern_spitzen",
+    "form_soll": "Südturm mit Helm, hohes Steildach mit Ziegelmuster, Nordturm-Stumpf mit Haube"
+   },
+   {
+    "name": "Votivkirche",
+    "x": 0.52,
+    "entfernung_m": 4268,
+    "hoehe": 99.0,
+    "im_modell": "128619 top 81, Prisma",
+    "form_soll": "zwei neugotische Türme mit Helmen"
+   },
+   {
+    "name": "Uniqa Tower",
+    "x": 0.63,
+    "entfernung_m": 2877,
+    "hoehe": 75.0,
+    "im_modell": "137033 top 80, Prisma",
+    "form_soll": "Glasturm mit LED-Medienfassade"
+   },
+   {
+    "name": "Fernheizwerk Spittelau",
+    "x": 0.71,
+    "entfernung_m": 5697,
+    "hoehe": 126.0,
+    "im_modell": "142265 top 125, Prisma",
+    "form_soll": "Hundertwasser-Schornstein mit goldener Kugel"
+   },
+   {
+    "name": "Kahlenberg Sender",
+    "x": 0.81,
+    "entfernung_m": 10657,
+    "hoehe": 165.0,
+    "im_modell": "fehlt",
+    "form_soll": "Sendemast auf dem Kahlenberg, Wienerwald-Horizont"
+   },
+   {
+    "name": "Riesenrad",
+    "x": 0.94,
+    "entfernung_m": 2520,
+    "hoehe": 64.75,
+    "im_modell": "fehlt",
+    "form_soll": "Speichenrad 60,96 m, 15 Gondeln, Stahlpylone"
+   }
+  ],
+  "dachterrasse_hof": [
+   {
+    "name": "TrIIIple",
+    "x": 0.26,
+    "entfernung_m": 165,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.48,
+    "entfernung_m": 2769,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.53,
+    "entfernung_m": 451,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.65,
+    "entfernung_m": 1410,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   }
+  ],
+  "dachterrasse_23": [
+   {
+    "name": "Karlskirche",
+    "x": 0.27,
+    "entfernung_m": 2765,
+    "hoehe": 72.0,
+    "im_modell": "160756 top 74, Prisma",
+    "form_soll": "ovale Kuppel mit Laterne, zwei Triumphsäulen, Portikus, zwei Seitentürme"
+   },
+   {
+    "name": "Rathaus",
+    "x": 0.45,
+    "entfernung_m": 4128,
+    "hoehe": 98.0,
+    "im_modell": "100825 top 58, Prisma",
+    "form_soll": "neugotischer Mittelturm mit Rathausmann"
+   },
+   {
+    "name": "Stephansdom",
+    "x": 0.49,
+    "entfernung_m": 3015,
+    "hoehe": 136.4,
+    "im_modell": "169932 top 147, fern_spitzen",
+    "form_soll": "Südturm mit Helm, hohes Steildach mit Ziegelmuster, Nordturm-Stumpf mit Haube"
+   },
+   {
+    "name": "Votivkirche",
+    "x": 0.52,
+    "entfernung_m": 4273,
+    "hoehe": 99.0,
+    "im_modell": "128619 top 81, Prisma",
+    "form_soll": "zwei neugotische Türme mit Helmen"
+   },
+   {
+    "name": "Uniqa Tower",
+    "x": 0.63,
+    "entfernung_m": 2879,
+    "hoehe": 75.0,
+    "im_modell": "137033 top 80, Prisma",
+    "form_soll": "Glasturm mit LED-Medienfassade"
+   },
+   {
+    "name": "Fernheizwerk Spittelau",
+    "x": 0.71,
+    "entfernung_m": 5698,
+    "hoehe": 126.0,
+    "im_modell": "142265 top 125, Prisma",
+    "form_soll": "Hundertwasser-Schornstein mit goldener Kugel"
+   },
+   {
+    "name": "Kahlenberg Sender",
+    "x": 0.81,
+    "entfernung_m": 10656,
+    "hoehe": 165.0,
+    "im_modell": "fehlt",
+    "form_soll": "Sendemast auf dem Kahlenberg, Wienerwald-Horizont"
+   },
+   {
+    "name": "Riesenrad",
+    "x": 0.93,
+    "entfernung_m": 2518,
+    "hoehe": 64.75,
+    "im_modell": "fehlt",
+    "form_soll": "Speichenrad 60,96 m, 15 Gondeln, Stahlpylone"
+   }
+  ],
+  "dachterrasse_23_hof": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.89,
+    "entfernung_m": 1991,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   }
+  ],
+  "hof_uebersicht": [
+   {
+    "name": "TrIIIple",
+    "x": 0.41,
+    "entfernung_m": 169,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.78,
+    "entfernung_m": 2767,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.85,
+    "entfernung_m": 448,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   }
+  ],
+  "hof_vorlage": [
+   {
+    "name": "Karlskirche",
+    "x": 0.09,
+    "entfernung_m": 2805,
+    "hoehe": 72.0,
+    "im_modell": "160756 top 74, Prisma",
+    "form_soll": "ovale Kuppel mit Laterne, zwei Triumphsäulen, Portikus, zwei Seitentürme"
+   },
+   {
+    "name": "Rathaus",
+    "x": 0.34,
+    "entfernung_m": 4179,
+    "hoehe": 98.0,
+    "im_modell": "100825 top 58, Prisma",
+    "form_soll": "neugotischer Mittelturm mit Rathausmann"
+   },
+   {
+    "name": "Stephansdom",
+    "x": 0.39,
+    "entfernung_m": 3068,
+    "hoehe": 136.4,
+    "im_modell": "169932 top 147, fern_spitzen",
+    "form_soll": "Südturm mit Helm, hohes Steildach mit Ziegelmuster, Nordturm-Stumpf mit Haube"
+   },
+   {
+    "name": "Votivkirche",
+    "x": 0.43,
+    "entfernung_m": 4327,
+    "hoehe": 99.0,
+    "im_modell": "128619 top 81, Prisma",
+    "form_soll": "zwei neugotische Türme mit Helmen"
+   },
+   {
+    "name": "Uniqa Tower",
+    "x": 0.57,
+    "entfernung_m": 2936,
+    "hoehe": 75.0,
+    "im_modell": "137033 top 80, Prisma",
+    "form_soll": "Glasturm mit LED-Medienfassade"
+   },
+   {
+    "name": "Fernheizwerk Spittelau",
+    "x": 0.67,
+    "entfernung_m": 5756,
+    "hoehe": 126.0,
+    "im_modell": "142265 top 125, Prisma",
+    "form_soll": "Hundertwasser-Schornstein mit goldener Kugel"
+   },
+   {
+    "name": "Kahlenberg Sender",
+    "x": 0.78,
+    "entfernung_m": 10714,
+    "hoehe": 165.0,
+    "im_modell": "fehlt",
+    "form_soll": "Sendemast auf dem Kahlenberg, Wienerwald-Horizont"
+   },
+   {
+    "name": "Riesenrad",
+    "x": 0.92,
+    "entfernung_m": 2574,
+    "hoehe": 64.75,
+    "im_modell": "fehlt",
+    "form_soll": "Speichenrad 60,96 m, 15 Gondeln, Stahlpylone"
+   }
+  ],
+  "pavillons_drohne_sued": [],
+  "hof_fin": [
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.16,
+    "entfernung_m": 5685,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.24,
+    "entfernung_m": 2594,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   },
+   {
+    "name": "Karlskirche",
+    "x": 0.55,
+    "entfernung_m": 2814,
+    "hoehe": 72.0,
+    "im_modell": "160756 top 74, Prisma",
+    "form_soll": "ovale Kuppel mit Laterne, zwei Triumphsäulen, Portikus, zwei Seitentürme"
+   },
+   {
+    "name": "Rathaus",
+    "x": 0.73,
+    "entfernung_m": 4186,
+    "hoehe": 98.0,
+    "im_modell": "100825 top 58, Prisma",
+    "form_soll": "neugotischer Mittelturm mit Rathausmann"
+   },
+   {
+    "name": "Stephansdom",
+    "x": 0.77,
+    "entfernung_m": 3074,
+    "hoehe": 136.4,
+    "im_modell": "169932 top 147, fern_spitzen",
+    "form_soll": "Südturm mit Helm, hohes Steildach mit Ziegelmuster, Nordturm-Stumpf mit Haube"
+   },
+   {
+    "name": "Votivkirche",
+    "x": 0.8,
+    "entfernung_m": 4332,
+    "hoehe": 99.0,
+    "im_modell": "128619 top 81, Prisma",
+    "form_soll": "zwei neugotische Türme mit Helmen"
+   },
+   {
+    "name": "Uniqa Tower",
+    "x": 0.95,
+    "entfernung_m": 2940,
+    "hoehe": 75.0,
+    "im_modell": "137033 top 80, Prisma",
+    "form_soll": "Glasturm mit LED-Medienfassade"
+   }
+  ],
+  "hof_fin2": [
+   {
+    "name": "Karlskirche",
+    "x": 0.19,
+    "entfernung_m": 2772,
+    "hoehe": 72.0,
+    "im_modell": "160756 top 74, Prisma",
+    "form_soll": "ovale Kuppel mit Laterne, zwei Triumphsäulen, Portikus, zwei Seitentürme"
+   },
+   {
+    "name": "Rathaus",
+    "x": 0.38,
+    "entfernung_m": 4141,
+    "hoehe": 98.0,
+    "im_modell": "100825 top 58, Prisma",
+    "form_soll": "neugotischer Mittelturm mit Rathausmann"
+   },
+   {
+    "name": "Stephansdom",
+    "x": 0.42,
+    "entfernung_m": 3029,
+    "hoehe": 136.4,
+    "im_modell": "169932 top 147, fern_spitzen",
+    "form_soll": "Südturm mit Helm, hohes Steildach mit Ziegelmuster, Nordturm-Stumpf mit Haube"
+   },
+   {
+    "name": "Votivkirche",
+    "x": 0.45,
+    "entfernung_m": 4287,
+    "hoehe": 99.0,
+    "im_modell": "128619 top 81, Prisma",
+    "form_soll": "zwei neugotische Türme mit Helmen"
+   },
+   {
+    "name": "Uniqa Tower",
+    "x": 0.55,
+    "entfernung_m": 2896,
+    "hoehe": 75.0,
+    "im_modell": "137033 top 80, Prisma",
+    "form_soll": "Glasturm mit LED-Medienfassade"
+   },
+   {
+    "name": "Fernheizwerk Spittelau",
+    "x": 0.62,
+    "entfernung_m": 5717,
+    "hoehe": 126.0,
+    "im_modell": "142265 top 125, Prisma",
+    "form_soll": "Hundertwasser-Schornstein mit goldener Kugel"
+   },
+   {
+    "name": "Kahlenberg Sender",
+    "x": 0.71,
+    "entfernung_m": 10677,
+    "hoehe": 165.0,
+    "im_modell": "fehlt",
+    "form_soll": "Sendemast auf dem Kahlenberg, Wienerwald-Horizont"
+   },
+   {
+    "name": "Riesenrad",
+    "x": 0.82,
+    "entfernung_m": 2539,
+    "hoehe": 64.75,
+    "im_modell": "fehlt",
+    "form_soll": "Speichenrad 60,96 m, 15 Gondeln, Stahlpylone"
+   },
+   {
+    "name": "Millennium Tower",
+    "x": 0.88,
+    "entfernung_m": 5262,
+    "hoehe": 202.0,
+    "im_modell": "063994 top 157, Prisma",
+    "form_soll": "Glaszylinder aus zwei versetzten Kreisen, Antenne"
+   }
+  ],
+  "hof_fin4": [
+   {
+    "name": "Karlskirche",
+    "x": 0.62,
+    "entfernung_m": 2812,
+    "hoehe": 72.0,
+    "im_modell": "160756 top 74, Prisma",
+    "form_soll": "ovale Kuppel mit Laterne, zwei Triumphsäulen, Portikus, zwei Seitentürme"
+   }
+  ],
+  "foto_7836": [],
+  "top24/kueche_detail": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.46,
+    "entfernung_m": 1985,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.75,
+    "entfernung_m": 5663,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.86,
+    "entfernung_m": 2566,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   }
+  ],
+  "top24/essplatz_ausblick": [
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.1,
+    "entfernung_m": 2761,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.23,
+    "entfernung_m": 445,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.44,
+    "entfernung_m": 1406,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   }
+  ],
+  "top24/sofa_detail": [],
+  "top24/wohnzimmer": [
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.15,
+    "entfernung_m": 1407,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   },
+   {
+    "name": "Arsenalturm",
+    "x": 0.97,
+    "entfernung_m": 1987,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   }
+  ],
+  "top24/wohnzimmer_tv": [
+   {
+    "name": "TrIIIple",
+    "x": 0.49,
+    "entfernung_m": 156,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.68,
+    "entfernung_m": 2762,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.76,
+    "entfernung_m": 445,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.91,
+    "entfernung_m": 1406,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   }
+  ],
+  "top24/gegenschuss": [
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.03,
+    "entfernung_m": 2568,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   },
+   {
+    "name": "Karlskirche",
+    "x": 0.41,
+    "entfernung_m": 2764,
+    "hoehe": 72.0,
+    "im_modell": "160756 top 74, Prisma",
+    "form_soll": "ovale Kuppel mit Laterne, zwei Triumphsäulen, Portikus, zwei Seitentürme"
+   },
+   {
+    "name": "Rathaus",
+    "x": 0.56,
+    "entfernung_m": 4130,
+    "hoehe": 98.0,
+    "im_modell": "100825 top 58, Prisma",
+    "form_soll": "neugotischer Mittelturm mit Rathausmann"
+   },
+   {
+    "name": "Stephansdom",
+    "x": 0.6,
+    "entfernung_m": 3017,
+    "hoehe": 136.4,
+    "im_modell": "169932 top 147, fern_spitzen",
+    "form_soll": "Südturm mit Helm, hohes Steildach mit Ziegelmuster, Nordturm-Stumpf mit Haube"
+   },
+   {
+    "name": "Votivkirche",
+    "x": 0.63,
+    "entfernung_m": 4275,
+    "hoehe": 99.0,
+    "im_modell": "128619 top 81, Prisma",
+    "form_soll": "zwei neugotische Türme mit Helmen"
+   },
+   {
+    "name": "Uniqa Tower",
+    "x": 0.73,
+    "entfernung_m": 2882,
+    "hoehe": 75.0,
+    "im_modell": "137033 top 80, Prisma",
+    "form_soll": "Glasturm mit LED-Medienfassade"
+   },
+   {
+    "name": "Fernheizwerk Spittelau",
+    "x": 0.82,
+    "entfernung_m": 5701,
+    "hoehe": 126.0,
+    "im_modell": "142265 top 125, Prisma",
+    "form_soll": "Hundertwasser-Schornstein mit goldener Kugel"
+   },
+   {
+    "name": "Kahlenberg Sender",
+    "x": 0.94,
+    "entfernung_m": 10661,
+    "hoehe": 165.0,
+    "im_modell": "fehlt",
+    "form_soll": "Sendemast auf dem Kahlenberg, Wienerwald-Horizont"
+   }
+  ],
+  "top24/wohnzimmer_gold": [
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.15,
+    "entfernung_m": 1407,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   },
+   {
+    "name": "Arsenalturm",
+    "x": 0.97,
+    "entfernung_m": 1987,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   }
+  ],
+  "top24/wohnzimmer_abend": [
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.15,
+    "entfernung_m": 1407,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   },
+   {
+    "name": "Arsenalturm",
+    "x": 0.97,
+    "entfernung_m": 1987,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   }
+  ],
+  "top24/wohnzimmer_personen": [
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.15,
+    "entfernung_m": 1407,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   },
+   {
+    "name": "Arsenalturm",
+    "x": 0.97,
+    "entfernung_m": 1987,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   }
+  ],
+  "top24/wohnzimmer_weit": [
+   {
+    "name": "Austro Tower",
+    "x": 0.06,
+    "entfernung_m": 445,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.21,
+    "entfernung_m": 1407,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   },
+   {
+    "name": "Arsenalturm",
+    "x": 0.89,
+    "entfernung_m": 1987,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   }
+  ],
+  "top24/eingang_weit": [
+   {
+    "name": "TrIIIple",
+    "x": 0.01,
+    "entfernung_m": 154,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.27,
+    "entfernung_m": 2762,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.34,
+    "entfernung_m": 445,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.43,
+    "entfernung_m": 1407,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   }
+  ],
+  "top24/gang_tuer_hoch": [
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.13,
+    "entfernung_m": 1407,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   },
+   {
+    "name": "Arsenalturm",
+    "x": 0.8,
+    "entfernung_m": 1987,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   }
+  ],
+  "top24/sofa_kueche_hoch": [
+   {
+    "name": "Karlskirche",
+    "x": 0.15,
+    "entfernung_m": 2762,
+    "hoehe": 72.0,
+    "im_modell": "160756 top 74, Prisma",
+    "form_soll": "ovale Kuppel mit Laterne, zwei Triumphsäulen, Portikus, zwei Seitentürme"
+   },
+   {
+    "name": "Rathaus",
+    "x": 0.33,
+    "entfernung_m": 4127,
+    "hoehe": 98.0,
+    "im_modell": "100825 top 58, Prisma",
+    "form_soll": "neugotischer Mittelturm mit Rathausmann"
+   },
+   {
+    "name": "Stephansdom",
+    "x": 0.36,
+    "entfernung_m": 3014,
+    "hoehe": 136.4,
+    "im_modell": "169932 top 147, fern_spitzen",
+    "form_soll": "Südturm mit Helm, hohes Steildach mit Ziegelmuster, Nordturm-Stumpf mit Haube"
+   },
+   {
+    "name": "Votivkirche",
+    "x": 0.38,
+    "entfernung_m": 4272,
+    "hoehe": 99.0,
+    "im_modell": "128619 top 81, Prisma",
+    "form_soll": "zwei neugotische Türme mit Helmen"
+   },
+   {
+    "name": "Uniqa Tower",
+    "x": 0.47,
+    "entfernung_m": 2880,
+    "hoehe": 75.0,
+    "im_modell": "137033 top 80, Prisma",
+    "form_soll": "Glasturm mit LED-Medienfassade"
+   },
+   {
+    "name": "Fernheizwerk Spittelau",
+    "x": 0.52,
+    "entfernung_m": 5700,
+    "hoehe": 126.0,
+    "im_modell": "142265 top 125, Prisma",
+    "form_soll": "Hundertwasser-Schornstein mit goldener Kugel"
+   },
+   {
+    "name": "Kahlenberg Sender",
+    "x": 0.58,
+    "entfernung_m": 10659,
+    "hoehe": 165.0,
+    "im_modell": "fehlt",
+    "form_soll": "Sendemast auf dem Kahlenberg, Wienerwald-Horizont"
+   },
+   {
+    "name": "Riesenrad",
+    "x": 0.66,
+    "entfernung_m": 2522,
+    "hoehe": 64.75,
+    "im_modell": "fehlt",
+    "form_soll": "Speichenrad 60,96 m, 15 Gondeln, Stahlpylone"
+   },
+   {
+    "name": "Millennium Tower",
+    "x": 0.7,
+    "entfernung_m": 5245,
+    "hoehe": 202.0,
+    "im_modell": "063994 top 157, Prisma",
+    "form_soll": "Glaszylinder aus zwei versetzten Kreisen, Antenne"
+   },
+   {
+    "name": "Donauturm",
+    "x": 0.91,
+    "entfernung_m": 4983,
+    "hoehe": 252.0,
+    "im_modell": "073723 top 181, Prisma",
+    "form_soll": "Betonschaft mit Turmkorb und Antenne"
+   },
+   {
+    "name": "DC Tower 1",
+    "x": 0.96,
+    "entfernung_m": 4023,
+    "hoehe": 250.0,
+    "im_modell": "504069 top 220, Prisma",
+    "form_soll": "gefaltete schwarze Glasfassade (Plissee)"
+   }
+  ],
+  "top24/fenster_terrasse_hoch": [
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.0,
+    "entfernung_m": 2757,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.11,
+    "entfernung_m": 441,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.26,
+    "entfernung_m": 1403,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   }
+  ],
+  "top24_terrasse/hst": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.1,
+    "entfernung_m": 1986,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.28,
+    "entfernung_m": 5666,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.33,
+    "entfernung_m": 2570,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   },
+   {
+    "name": "Karlskirche",
+    "x": 0.63,
+    "entfernung_m": 2767,
+    "hoehe": 72.0,
+    "im_modell": "160756 top 74, Prisma",
+    "form_soll": "ovale Kuppel mit Laterne, zwei Triumphsäulen, Portikus, zwei Seitentürme"
+   },
+   {
+    "name": "Rathaus",
+    "x": 0.81,
+    "entfernung_m": 4132,
+    "hoehe": 98.0,
+    "im_modell": "100825 top 58, Prisma",
+    "form_soll": "neugotischer Mittelturm mit Rathausmann"
+   },
+   {
+    "name": "Stephansdom",
+    "x": 0.86,
+    "entfernung_m": 3019,
+    "hoehe": 136.4,
+    "im_modell": "169932 top 147, fern_spitzen",
+    "form_soll": "Südturm mit Helm, hohes Steildach mit Ziegelmuster, Nordturm-Stumpf mit Haube"
+   },
+   {
+    "name": "Votivkirche",
+    "x": 0.9,
+    "entfernung_m": 4277,
+    "hoehe": 99.0,
+    "im_modell": "128619 top 81, Prisma",
+    "form_soll": "zwei neugotische Türme mit Helmen"
+   }
+  ],
+  "top24_terrasse/abend": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.1,
+    "entfernung_m": 1986,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.28,
+    "entfernung_m": 5666,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.33,
+    "entfernung_m": 2570,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   },
+   {
+    "name": "Karlskirche",
+    "x": 0.63,
+    "entfernung_m": 2767,
+    "hoehe": 72.0,
+    "im_modell": "160756 top 74, Prisma",
+    "form_soll": "ovale Kuppel mit Laterne, zwei Triumphsäulen, Portikus, zwei Seitentürme"
+   },
+   {
+    "name": "Rathaus",
+    "x": 0.81,
+    "entfernung_m": 4132,
+    "hoehe": 98.0,
+    "im_modell": "100825 top 58, Prisma",
+    "form_soll": "neugotischer Mittelturm mit Rathausmann"
+   },
+   {
+    "name": "Stephansdom",
+    "x": 0.86,
+    "entfernung_m": 3019,
+    "hoehe": 136.4,
+    "im_modell": "169932 top 147, fern_spitzen",
+    "form_soll": "Südturm mit Helm, hohes Steildach mit Ziegelmuster, Nordturm-Stumpf mit Haube"
+   },
+   {
+    "name": "Votivkirche",
+    "x": 0.9,
+    "entfernung_m": 4277,
+    "hoehe": 99.0,
+    "im_modell": "128619 top 81, Prisma",
+    "form_soll": "zwei neugotische Türme mit Helmen"
+   }
+  ],
+  "top25/kueche_detail": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.34,
+    "entfernung_m": 1979,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.63,
+    "entfernung_m": 5658,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.74,
+    "entfernung_m": 2561,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   }
+  ],
+  "top25/essplatz_ausblick": [
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.21,
+    "entfernung_m": 2762,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.33,
+    "entfernung_m": 444,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.55,
+    "entfernung_m": 1404,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   }
+  ],
+  "top25/sofa_detail": [
+   {
+    "name": "TrIIIple",
+    "x": 0.94,
+    "entfernung_m": 156,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   }
+  ],
+  "top25/wohnzimmer": [
+   {
+    "name": "TrIIIple",
+    "x": 0.67,
+    "entfernung_m": 158,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.97,
+    "entfernung_m": 2762,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   }
+  ],
+  "top25/gegenschuss": [
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.02,
+    "entfernung_m": 5659,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.1,
+    "entfernung_m": 2563,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   },
+   {
+    "name": "Karlskirche",
+    "x": 0.45,
+    "entfernung_m": 2760,
+    "hoehe": 72.0,
+    "im_modell": "160756 top 74, Prisma",
+    "form_soll": "ovale Kuppel mit Laterne, zwei Triumphsäulen, Portikus, zwei Seitentürme"
+   },
+   {
+    "name": "Rathaus",
+    "x": 0.61,
+    "entfernung_m": 4127,
+    "hoehe": 98.0,
+    "im_modell": "100825 top 58, Prisma",
+    "form_soll": "neugotischer Mittelturm mit Rathausmann"
+   },
+   {
+    "name": "Stephansdom",
+    "x": 0.64,
+    "entfernung_m": 3014,
+    "hoehe": 136.4,
+    "im_modell": "169932 top 147, fern_spitzen",
+    "form_soll": "Südturm mit Helm, hohes Steildach mit Ziegelmuster, Nordturm-Stumpf mit Haube"
+   },
+   {
+    "name": "Votivkirche",
+    "x": 0.67,
+    "entfernung_m": 4273,
+    "hoehe": 99.0,
+    "im_modell": "128619 top 81, Prisma",
+    "form_soll": "zwei neugotische Türme mit Helmen"
+   },
+   {
+    "name": "Uniqa Tower",
+    "x": 0.79,
+    "entfernung_m": 2881,
+    "hoehe": 75.0,
+    "im_modell": "137033 top 80, Prisma",
+    "form_soll": "Glasturm mit LED-Medienfassade"
+   },
+   {
+    "name": "Fernheizwerk Spittelau",
+    "x": 0.89,
+    "entfernung_m": 5701,
+    "hoehe": 126.0,
+    "im_modell": "142265 top 125, Prisma",
+    "form_soll": "Hundertwasser-Schornstein mit goldener Kugel"
+   }
+  ],
+  "top25/wohnzimmer_gold": [
+   {
+    "name": "TrIIIple",
+    "x": 0.67,
+    "entfernung_m": 158,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.97,
+    "entfernung_m": 2762,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   }
+  ],
+  "top25/wohnzimmer_abend": [
+   {
+    "name": "TrIIIple",
+    "x": 0.67,
+    "entfernung_m": 158,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.97,
+    "entfernung_m": 2762,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   }
+  ],
+  "top25/wohnzimmer_personen": [
+   {
+    "name": "TrIIIple",
+    "x": 0.67,
+    "entfernung_m": 158,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.97,
+    "entfernung_m": 2762,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   }
+  ],
+  "top25/wohnzimmer_weit": [
+   {
+    "name": "TrIIIple",
+    "x": 0.65,
+    "entfernung_m": 158,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.9,
+    "entfernung_m": 2762,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   }
+  ],
+  "top25/eingang_weit": [
+   {
+    "name": "TrIIIple",
+    "x": 0.27,
+    "entfernung_m": 158,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.46,
+    "entfernung_m": 2764,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.51,
+    "entfernung_m": 446,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.6,
+    "entfernung_m": 1406,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   }
+  ],
+  "top25/essplatz": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.71,
+    "entfernung_m": 1981,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.89,
+    "entfernung_m": 5660,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.97,
+    "entfernung_m": 2563,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   }
+  ],
+  "top25_terrasse/hst": [
+   {
+    "name": "Millennium Tower",
+    "x": 0.05,
+    "entfernung_m": 5251,
+    "hoehe": 202.0,
+    "im_modell": "063994 top 157, Prisma",
+    "form_soll": "Glaszylinder aus zwei versetzten Kreisen, Antenne"
+   },
+   {
+    "name": "Donauturm",
+    "x": 0.29,
+    "entfernung_m": 4990,
+    "hoehe": 252.0,
+    "im_modell": "073723 top 181, Prisma",
+    "form_soll": "Betonschaft mit Turmkorb und Antenne"
+   },
+   {
+    "name": "DC Tower 1",
+    "x": 0.32,
+    "entfernung_m": 4031,
+    "hoehe": 250.0,
+    "im_modell": "504069 top 220, Prisma",
+    "form_soll": "gefaltete schwarze Glasfassade (Plissee)"
+   }
+  ],
+  "top25_terrasse/abend": [
+   {
+    "name": "Millennium Tower",
+    "x": 0.05,
+    "entfernung_m": 5251,
+    "hoehe": 202.0,
+    "im_modell": "063994 top 157, Prisma",
+    "form_soll": "Glaszylinder aus zwei versetzten Kreisen, Antenne"
+   },
+   {
+    "name": "Donauturm",
+    "x": 0.29,
+    "entfernung_m": 4990,
+    "hoehe": 252.0,
+    "im_modell": "073723 top 181, Prisma",
+    "form_soll": "Betonschaft mit Turmkorb und Antenne"
+   },
+   {
+    "name": "DC Tower 1",
+    "x": 0.32,
+    "entfernung_m": 4031,
+    "hoehe": 250.0,
+    "im_modell": "504069 top 220, Prisma",
+    "form_soll": "gefaltete schwarze Glasfassade (Plissee)"
+   }
+  ],
+  "top26_2/essplatz_dachfenster": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.09,
+    "entfernung_m": 1977,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.37,
+    "entfernung_m": 5656,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.46,
+    "entfernung_m": 2559,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   }
+  ],
+  "top26_2/sofa_detail": [],
+  "top26_2/wohnkueche_dachfenster": [
+   {
+    "name": "Austro Tower",
+    "x": 0.03,
+    "entfernung_m": 449,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.21,
+    "entfernung_m": 1408,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   }
+  ],
+  "top26_2/wohnkueche_terrasse": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.8,
+    "entfernung_m": 1982,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   }
+  ],
+  "top26_2/wohnkueche_morgen": [
+   {
+    "name": "Austro Tower",
+    "x": 0.03,
+    "entfernung_m": 449,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.21,
+    "entfernung_m": 1408,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   }
+  ],
+  "top26_2/wohnkueche_vorlage": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.66,
+    "entfernung_m": 1980,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.84,
+    "entfernung_m": 5658,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.91,
+    "entfernung_m": 2561,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   }
+  ],
+  "top26_2/wohnkueche_vorlage_morgen": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.66,
+    "entfernung_m": 1980,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.84,
+    "entfernung_m": 5658,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.91,
+    "entfernung_m": 2561,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   }
+  ],
+  "top26_2/wohnkueche_vorlage_abend": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.66,
+    "entfernung_m": 1980,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.84,
+    "entfernung_m": 5658,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.91,
+    "entfernung_m": 2561,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   }
+  ],
+  "top26_2/wohnkueche_vorlage_personen": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.66,
+    "entfernung_m": 1980,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.84,
+    "entfernung_m": 5658,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.91,
+    "entfernung_m": 2561,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   }
+  ],
+  "top26_2/insel_detail": [
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.13,
+    "entfernung_m": 2767,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.27,
+    "entfernung_m": 449,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.56,
+    "entfernung_m": 1408,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   }
+  ],
+  "top26_2/lounge_terrasse": [
+   {
+    "name": "TrIIIple",
+    "x": 0.5,
+    "entfernung_m": 162,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.74,
+    "entfernung_m": 2766,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.81,
+    "entfernung_m": 449,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   }
+  ],
+  "top26_2/wohnkueche_weit": [
+   {
+    "name": "TrIIIple",
+    "x": 0.59,
+    "entfernung_m": 163,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.8,
+    "entfernung_m": 2767,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.87,
+    "entfernung_m": 449,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   }
+  ],
+  "top26_2/eingang_weit": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.65,
+    "entfernung_m": 1980,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.78,
+    "entfernung_m": 5658,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.85,
+    "entfernung_m": 2561,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   }
+  ],
+  "top26_2/eingang_hoch": [
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.06,
+    "entfernung_m": 1408,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   },
+   {
+    "name": "Arsenalturm",
+    "x": 0.75,
+    "entfernung_m": 1980,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.93,
+    "entfernung_m": 5658,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   }
+  ],
+  "top26_2/tv_wand_hoch": [
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.12,
+    "entfernung_m": 1408,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   },
+   {
+    "name": "Arsenalturm",
+    "x": 0.8,
+    "entfernung_m": 1978,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   }
+  ],
+  "top26_2/lift_ecke_hoch": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.33,
+    "entfernung_m": 1980,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.45,
+    "entfernung_m": 5658,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.48,
+    "entfernung_m": 2561,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   },
+   {
+    "name": "Karlskirche",
+    "x": 0.75,
+    "entfernung_m": 2757,
+    "hoehe": 72.0,
+    "im_modell": "160756 top 74, Prisma",
+    "form_soll": "ovale Kuppel mit Laterne, zwei Triumphsäulen, Portikus, zwei Seitentürme"
+   },
+   {
+    "name": "Rathaus",
+    "x": 0.97,
+    "entfernung_m": 4123,
+    "hoehe": 98.0,
+    "im_modell": "100825 top 58, Prisma",
+    "form_soll": "neugotischer Mittelturm mit Rathausmann"
+   }
+  ],
+  "top26_2/kueche_ecke_hoch": [
+   {
+    "name": "TrIIIple",
+    "x": 0.71,
+    "entfernung_m": 164,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   }
+  ],
+  "top26_2/terrasse_tag": [
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.03,
+    "entfernung_m": 5661,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.11,
+    "entfernung_m": 2564,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   },
+   {
+    "name": "Karlskirche",
+    "x": 0.43,
+    "entfernung_m": 2761,
+    "hoehe": 72.0,
+    "im_modell": "160756 top 74, Prisma",
+    "form_soll": "ovale Kuppel mit Laterne, zwei Triumphsäulen, Portikus, zwei Seitentürme"
+   },
+   {
+    "name": "Rathaus",
+    "x": 0.57,
+    "entfernung_m": 4128,
+    "hoehe": 98.0,
+    "im_modell": "100825 top 58, Prisma",
+    "form_soll": "neugotischer Mittelturm mit Rathausmann"
+   },
+   {
+    "name": "Stephansdom",
+    "x": 0.6,
+    "entfernung_m": 3015,
+    "hoehe": 136.4,
+    "im_modell": "169932 top 147, fern_spitzen",
+    "form_soll": "Südturm mit Helm, hohes Steildach mit Ziegelmuster, Nordturm-Stumpf mit Haube"
+   },
+   {
+    "name": "Votivkirche",
+    "x": 0.63,
+    "entfernung_m": 4273,
+    "hoehe": 99.0,
+    "im_modell": "128619 top 81, Prisma",
+    "form_soll": "zwei neugotische Türme mit Helmen"
+   },
+   {
+    "name": "Uniqa Tower",
+    "x": 0.73,
+    "entfernung_m": 2881,
+    "hoehe": 75.0,
+    "im_modell": "137033 top 80, Prisma",
+    "form_soll": "Glasturm mit LED-Medienfassade"
+   },
+   {
+    "name": "Fernheizwerk Spittelau",
+    "x": 0.81,
+    "entfernung_m": 5701,
+    "hoehe": 126.0,
+    "im_modell": "142265 top 125, Prisma",
+    "form_soll": "Hundertwasser-Schornstein mit goldener Kugel"
+   },
+   {
+    "name": "Kahlenberg Sender",
+    "x": 0.91,
+    "entfernung_m": 10661,
+    "hoehe": 165.0,
+    "im_modell": "fehlt",
+    "form_soll": "Sendemast auf dem Kahlenberg, Wienerwald-Horizont"
+   }
+  ],
+  "top26_2/terrasse_abend": [
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.03,
+    "entfernung_m": 5661,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.11,
+    "entfernung_m": 2564,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   },
+   {
+    "name": "Karlskirche",
+    "x": 0.43,
+    "entfernung_m": 2761,
+    "hoehe": 72.0,
+    "im_modell": "160756 top 74, Prisma",
+    "form_soll": "ovale Kuppel mit Laterne, zwei Triumphsäulen, Portikus, zwei Seitentürme"
+   },
+   {
+    "name": "Rathaus",
+    "x": 0.57,
+    "entfernung_m": 4128,
+    "hoehe": 98.0,
+    "im_modell": "100825 top 58, Prisma",
+    "form_soll": "neugotischer Mittelturm mit Rathausmann"
+   },
+   {
+    "name": "Stephansdom",
+    "x": 0.6,
+    "entfernung_m": 3015,
+    "hoehe": 136.4,
+    "im_modell": "169932 top 147, fern_spitzen",
+    "form_soll": "Südturm mit Helm, hohes Steildach mit Ziegelmuster, Nordturm-Stumpf mit Haube"
+   },
+   {
+    "name": "Votivkirche",
+    "x": 0.63,
+    "entfernung_m": 4273,
+    "hoehe": 99.0,
+    "im_modell": "128619 top 81, Prisma",
+    "form_soll": "zwei neugotische Türme mit Helmen"
+   },
+   {
+    "name": "Uniqa Tower",
+    "x": 0.73,
+    "entfernung_m": 2881,
+    "hoehe": 75.0,
+    "im_modell": "137033 top 80, Prisma",
+    "form_soll": "Glasturm mit LED-Medienfassade"
+   },
+   {
+    "name": "Fernheizwerk Spittelau",
+    "x": 0.81,
+    "entfernung_m": 5701,
+    "hoehe": 126.0,
+    "im_modell": "142265 top 125, Prisma",
+    "form_soll": "Hundertwasser-Schornstein mit goldener Kugel"
+   },
+   {
+    "name": "Kahlenberg Sender",
+    "x": 0.91,
+    "entfernung_m": 10661,
+    "hoehe": 165.0,
+    "im_modell": "fehlt",
+    "form_soll": "Sendemast auf dem Kahlenberg, Wienerwald-Horizont"
+   }
+  ],
+  "top23_2/essplatz_detail": [
+   {
+    "name": "Donauturm",
+    "x": 0.4,
+    "entfernung_m": 4980,
+    "hoehe": 252.0,
+    "im_modell": "073723 top 181, Prisma",
+    "form_soll": "Betonschaft mit Turmkorb und Antenne"
+   },
+   {
+    "name": "DC Tower 1",
+    "x": 0.47,
+    "entfernung_m": 4021,
+    "hoehe": 250.0,
+    "im_modell": "504069 top 220, Prisma",
+    "form_soll": "gefaltete schwarze Glasfassade (Plissee)"
+   }
+  ],
+  "top23_2/sofa_detail": [],
+  "top23_2/wohnkueche_dachfenster": [
+   {
+    "name": "TrIIIple",
+    "x": 0.44,
+    "entfernung_m": 155,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.64,
+    "entfernung_m": 2763,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.72,
+    "entfernung_m": 447,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.87,
+    "entfernung_m": 1409,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   }
+  ],
+  "top23_2/wohnkueche_terrasse": [
+   {
+    "name": "TrIIIple",
+    "x": 0.58,
+    "entfernung_m": 155,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.8,
+    "entfernung_m": 2761,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.89,
+    "entfernung_m": 444,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   }
+  ],
+  "top23_2/wohnkueche_morgen": [
+   {
+    "name": "TrIIIple",
+    "x": 0.44,
+    "entfernung_m": 155,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.64,
+    "entfernung_m": 2763,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.72,
+    "entfernung_m": 447,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.87,
+    "entfernung_m": 1409,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   }
+  ],
+  "top23_2/wohnkueche_vorlage": [
+   {
+    "name": "TrIIIple",
+    "x": 0.81,
+    "entfernung_m": 157,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   }
+  ],
+  "top23_2/wohnkueche_vorlage_morgen": [
+   {
+    "name": "TrIIIple",
+    "x": 0.81,
+    "entfernung_m": 157,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   }
+  ],
+  "top23_2/wohnkueche_vorlage_abend": [
+   {
+    "name": "TrIIIple",
+    "x": 0.81,
+    "entfernung_m": 157,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   }
+  ],
+  "top23_2/wohnkueche_vorlage_personen": [
+   {
+    "name": "TrIIIple",
+    "x": 0.81,
+    "entfernung_m": 157,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   }
+  ],
+  "top23_2/insel_detail": [
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.14,
+    "entfernung_m": 2763,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.31,
+    "entfernung_m": 447,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.57,
+    "entfernung_m": 1409,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   }
+  ],
+  "top23_2/sofa_terrasse": [
+   {
+    "name": "Austro Tower",
+    "x": 0.11,
+    "entfernung_m": 447,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   },
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.26,
+    "entfernung_m": 1409,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   }
+  ],
+  "top23_2/wohnkueche_vorlage_weit": [
+   {
+    "name": "TrIIIple",
+    "x": 0.72,
+    "entfernung_m": 158,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.99,
+    "entfernung_m": 2765,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   }
+  ],
+  "top23_2/eingang_weit": [
+   {
+    "name": "Gasometer Simmering",
+    "x": 0.09,
+    "entfernung_m": 1409,
+    "hoehe": 70.0,
+    "im_modell": "216923 top 49, Prisma",
+    "form_soll": "vier Ziegelzylinder rund 65 m Durchmesser, Rundbogenfenster, flache Kuppeldächer"
+   },
+   {
+    "name": "Arsenalturm",
+    "x": 0.77,
+    "entfernung_m": 1989,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.96,
+    "entfernung_m": 5667,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   }
+  ],
+  "top26_2_b/kueche_detail": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.37,
+    "entfernung_m": 1977,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.66,
+    "entfernung_m": 5656,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.77,
+    "entfernung_m": 2559,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   }
+  ],
+  "top26_2_b/esstisch_detail": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.99,
+    "entfernung_m": 1978,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   }
+  ],
+  "top26_2_b/eingang_weit": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.66,
+    "entfernung_m": 1980,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.8,
+    "entfernung_m": 5658,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.86,
+    "entfernung_m": 2561,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   }
+  ],
+  "top26_2_b/hauptblick": [
+   {
+    "name": "TrIIIple",
+    "x": 0.59,
+    "entfernung_m": 164,
+    "hoehe": 117.2,
+    "im_modell": "Z43908 top 114, hochhaeuser.formen (TrIIIple Turm 3)",
+    "form_soll": "drei Türme, burgunderrote Fassade hinter umlaufenden Glasbalkonen, seitliche Sprünge je Höhenzone"
+   },
+   {
+    "name": "Kraftwerk Simmering",
+    "x": 0.81,
+    "entfernung_m": 2767,
+    "hoehe": null,
+    "im_modell": "103838 top 34, Prisma",
+    "form_soll": "Kesselhäuser und Schornsteine, Anzahl und Höhe nach Street View"
+   },
+   {
+    "name": "Austro Tower",
+    "x": 0.89,
+    "entfernung_m": 449,
+    "hoehe": 135.0,
+    "im_modell": "B76421 top 110, Prisma",
+    "form_soll": "blaugraue Glasfassade, Spitze verjüngt"
+   }
+  ],
+  "top26_2_b/sofa_kueche": [
+   {
+    "name": "Arsenalturm",
+    "x": 0.65,
+    "entfernung_m": 1978,
+    "hoehe": 155.0,
+    "im_modell": "189723 top 174, Prisma",
+    "form_soll": "Stahlbetonschaft, Betriebsgeschosse oben, Antenne"
+   },
+   {
+    "name": "Wienerberg Twin Towers",
+    "x": 0.79,
+    "entfernung_m": 5656,
+    "hoehe": 138.0,
+    "im_modell": "219843 top 162, Prisma",
+    "form_soll": "zwei Glastürme, im Grundriss keilförmig"
+   },
+   {
+    "name": "Hauptbahnhof ICON",
+    "x": 0.85,
+    "entfernung_m": 2559,
+    "hoehe": 88.0,
+    "im_modell": "B97995 top 101, Prisma",
+    "form_soll": "drei Büroriegel, Bahnhofsdach mit Rautenmuster"
+   }
+  ]
+ }
+}

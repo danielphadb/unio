@@ -196,6 +196,8 @@ Straße) ruht. Keine Begehung der Noma-Straßen nötig.
 
 Pfade relativ zum Repo bzw. zum Scratchpad dieser Cloud-Sitzung. "Quelle" sagt, woher cloud-neu sie bekommt.
 
+Arbeitsdateien der Cloud (Skripte, Prompts, Job-IDs) liegen seit 07.12.2026 im Repo unter `immoviz/cloud_arbeit/`.
+
 ### Projektunterlagen (vom Nutzer hochladen oder aus Drive holen)
 | Pfad | Größe | Inhalt | Quelle |
 |---|---|---|---|
@@ -208,6 +210,8 @@ Pfade relativ zum Repo bzw. zum Scratchpad dieser Cloud-Sitzung. "Quelle" sagt, 
 | Wimmergasse weitere Unterlagen (Mappen 10.04., 24.04., 30.04., Nutzwertgutachten, Farbkonzept, Produktkatalog, Verkaufsplan Top 07) | nur über Drive abgerufen | siehe `projects/wimmergasse-20/quellen/README.md` | Shared Drive VPH |
 | `projects/wimmergasse-20/mood/interior/` | 2,8 MB, 19 Bilder | Interior-Referenzen | Drive-Ordner "interior" (Nutzer, 14.11.) |
 | Scratchpad `wimmer/referenz/` | 3,1 MB, 25 Bilder | Außenreferenzen (Auswahl aus 76) | Drive-Referenzordner, ID in `mood_analyse.md` |
+| Scratchpad `noma_interior_ref/` | 1,9 MB, 5 Bilder | Penthaus-Interior-Visualisierungen (Wohnzimmer, Küche, Dinner, Dachblick, Dachterrasse), Vorlage für Runde 12 | Drive-Ordner "Penthouse" des Nutzers (25.11.) |
+| `/tmp/claude-0/noma_plan/ein.pdf` | 32 MB | Einreichplan Noma | Drive Noma |
 
 ### Interne Referenzen Dritter (nur Abgleich, nie Vermarktung)
 | Pfad | Größe | Inhalt | Quelle |

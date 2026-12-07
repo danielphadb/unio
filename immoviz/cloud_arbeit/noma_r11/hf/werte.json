@@ -1,0 +1,80 @@
+{
+ "top24_wohnzimmer": {
+  "massstab_ki_zu_render": 1.0019,
+  "verschiebung_prozent": 0.0,
+  "kantenabweichung_prozent": 11.94,
+  "p90_4k_px": 7.0
+ },
+ "top24_wohnzimmer_tv": {
+  "massstab_ki_zu_render": 0.9943,
+  "verschiebung_prozent": 0.24,
+  "kantenabweichung_prozent": 9.99,
+  "p90_4k_px": 6.0
+ },
+ "top24_terrasse_hst": {
+  "massstab_ki_zu_render": 1.0105,
+  "verschiebung_prozent": 0.32,
+  "kantenabweichung_prozent": 5.75,
+  "p90_4k_px": 4.0
+ },
+ "top24_terrasse_abend": {
+  "massstab_ki_zu_render": 1.0012,
+  "verschiebung_prozent": 0.08,
+  "kantenabweichung_prozent": 10.5,
+  "p90_4k_px": 6.71
+ },
+ "top25_wohnzimmer": {
+  "massstab_ki_zu_render": 0.9978,
+  "verschiebung_prozent": 0.09,
+  "kantenabweichung_prozent": 4.02,
+  "p90_4k_px": 4.12
+ },
+ "top25_essplatz": {
+  "massstab_ki_zu_render": 0.9987,
+  "verschiebung_prozent": 0.12,
+  "kantenabweichung_prozent": 11.89,
+  "p90_4k_px": 7.0
+ },
+ "top25_terrasse_hst": {
+  "massstab_ki_zu_render": 1.0024,
+  "verschiebung_prozent": 0.08,
+  "kantenabweichung_prozent": 2.81,
+  "p90_4k_px": 3.61
+ },
+ "top25_terrasse_abend": {
+  "massstab_ki_zu_render": 1.0009,
+  "verschiebung_prozent": 0.07,
+  "kantenabweichung_prozent": 6.8,
+  "p90_4k_px": 5.0
+ },
+ "dachterrasse_stadt": {
+  "massstab_ki_zu_render": 1.0075,
+  "verschiebung_prozent": 0.18,
+  "kantenabweichung_prozent": 3.17,
+  "p90_4k_px": 3.16
+ },
+ "dachterrasse_stadt_blaue_stunde": {
+  "massstab_ki_zu_render": 1.0138,
+  "verschiebung_prozent": 0.31,
+  "kantenabweichung_prozent": 0.29,
+  "p90_4k_px": 3.0
+ },
+ "dachterrasse_hof": {
+  "massstab_ki_zu_render": 0.9945,
+  "verschiebung_prozent": 0.23,
+  "kantenabweichung_prozent": 6.85,
+  "p90_4k_px": 5.0
+ },
+ "dachterrasse_23": {
+  "massstab_ki_zu_render": 0.9873,
+  "verschiebung_prozent": 0.53,
+  "kantenabweichung_prozent": 2.38,
+  "p90_4k_px": 3.61
+ },
+ "dachterrasse_23_hof": {
+  "massstab_ki_zu_render": 1.0019,
+  "verschiebung_prozent": 0.0,
+  "kantenabweichung_prozent": 5.37,
+  "p90_4k_px": 5.0
+ }
+}

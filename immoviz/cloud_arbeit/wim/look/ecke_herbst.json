@@ -1,0 +1,57 @@
+{
+ "vorher": {
+  "mittel_lab": [
+   63.89,
+   3.38,
+   1.95
+  ],
+  "streuung_lab": [
+   22.6,
+   5.07,
+   17.26
+  ]
+ },
+ "nachher": {
+  "mittel_lab": [
+   60.76,
+   3.5,
+   5.26
+  ],
+  "streuung_lab": [
+   22.51,
+   4.82,
+   14.22
+  ]
+ },
+ "leitbild": {
+  "mittel_lab": [
+   61.52,
+   3.66,
+   6.72
+  ],
+  "streuung_lab": [
+   23.22,
+   4.86,
+   13.53
+  ],
+  "anzahl": 1
+ },
+ "parameter": {
+  "staerke": 0.7,
+  "histogramm": 0.5,
+  "vignette": 0.12,
+  "glow": 0.08,
+  "korn": 0.008,
+  "maske": false
+ },
+ "abstand_mittel_zum_leitbild": {
+  "vorher": 5.33,
+  "nachher": 1.65
+ },
+ "bild": "immoviz/projects/wimmergasse-20/renders/higgsfield/ecke_herbst_r10_final.jpg",
+ "ergebnis": "/tmp/claude-0/wim/look/ecke_herbst.jpg",
+ "leitbilder": [
+  "ecke_herbst_r7_final.jpg"
+ ],
+ "pruefbild": "/tmp/claude-0/wim/look/ecke_herbst_pruefung.jpg"
+}

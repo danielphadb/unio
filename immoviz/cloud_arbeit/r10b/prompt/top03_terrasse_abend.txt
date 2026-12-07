@@ -1,0 +1,21 @@
+Photorealistic edit of image 1, a physically based 3D render. This is a pixel-aligned retouch, not a new photo: the output must overlay image 1 exactly. Same camera position, same lens, same framing and crop, same horizon, every edge of walls, openings, the lift-and-slide door frame, railings, pergola, trellis, furniture, planters and neighbouring buildings at exactly the same pixel position. Do not zoom out, do not widen the view, do not move, add or resize any object. Only change surfaces, light and plant detail.
+
+Courtyard pavilion of a new residential building in Vienna: smooth light sage green-grey render facade (Baumit 1026) on every exterior wall of the pavilion, slim anthracite frames, small bronze wall lights, dark anthracite metal bar railings only where image 1 shows them, light grey porcelain tiles on the terrace.
+
+Same view as the daytime image of the Top 3 terrace at blue hour: interior lights on behind the glass, wall lights on, the living room of Top 3 exactly as in image 1.
+
+PLANTING: refine only. The climbing plants growing from the troughs up the wooden trellis get glossy, varied leaves with natural depth and a few small white flowers; the potted olive tree gets silvery-green foliage and a gnarled trunk; the shrubs in the troughs get fresh, dense foliage. Same positions, same outlines, no new plants.
+
+FURNITURE AND TEXTILES: keep every piece exactly as in image 1. Fabrics may gain natural texture and soft folds (cushions, upholstery, outdoor rug), nothing else changes.
+
+Blue hour shortly after sunset, deep soft blue-grey sky, warm interior light glowing through the glass, the bronze wall lights switched on with soft cones on the facade, calm and elegant, no harsh contrast.
+
+Full-frame camera, vertical lines perfectly straight, natural colours, no HDR look, magazine quality. No people. No additional windows, doors, ladders, railings, pergolas, planters, furniture or decoration. The room behind the glass keeps exactly its size, walls and furniture from image 1. No text, no watermark, no logos.
+
+IMMOVIZ RULES:
+- GEOMETRY LOCK: image 1 is the binding geometry. Every wall, opening, window, door, sliding door, roof edge and storey stays exactly where it is in image 1, with the same size and count. Do not add, remove, enlarge, merge or move any window, door, glass front, skylight, balcony, bay or floor. Closed walls in image 1 stay closed.
+- CAMERA LOCK: keep the exact framing, camera position, height and focal length of image 1. No zoom, no crop, no change of perspective.
+- FURNITURE PLAN (fixed): Terrasse: links Pergola mit Sofa (angeschnitten) und zwei Sessel, rechts Hebeschiebetuer offen; innen hinter der Tuer Kueche an der Nordwand (rechts), Esstisch und Sofa wie Platzhalter. Large items (kitchen, tall cabinets, island, wardrobe, bed, sideboard) stay exactly at the walls and positions of image 1; nothing large stands free in the room unless image 1 shows it.
+- NO STUCCO: smooth ceilings and plain wall-to-ceiling junctions. No cornices, crown mouldings, ceiling roses, wall panel mouldings or decorative profiles.
+- Keep the material colours of image 1 (they come from the colour concept). Lighting may change brightness, not the hue of walls, facades and painted surfaces.
+- Keep ceiling height, room depth and room width of image 1. No extra room behind walls.

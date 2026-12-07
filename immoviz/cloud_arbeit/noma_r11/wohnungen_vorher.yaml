@@ -1,0 +1,1105 @@
+# immoviz Stufe 6: Innenraeume NOMA Schlachthausgasse 13 (Top 3, Top 4, Top 26-2)
+# Top 3 und Top 4: Waende aus den Verkaufsplaenen [VP] (Vektor-PDF, 300 dpi, dunkelgruene Wandfuellung).
+#   Massstab ueber die Pavillonmasse kalibriert: 11,95 m = 2355 px, 6,62 m = 1306 px -> 0,005072 m/px (rund 1:60).
+#   Die Massleiste 0 bis 5 m auf dem Blatt entspricht in Wahrheit rund 6 m und wird NICHT verwendet.
+#   Lage: Plan steht 6,44 Grad gedreht zum Lokalsystem (drehung_grad), Planecke = Suedwestecke aussen (ursprung_lokal),
+#   aus [EIN S. 9] (1.OG Schlachthausgasse, 1:100, Pavillon Top 3 angeschnitten) und [VP Top 3] (Abstand Top 4 = 16,04 m).
+# Top 26-2: kein verwertbarer Massstab im Verkaufsplan, daher von Hand (ManualApartment) aus [EIN S. 13] (2.DG, 1:100),
+#   Koordinaten lokal (x entlang Schlachthausgasse, y Richtung Strasse), Raumhoehen aus den RH-Linien des Plans.
+# Fensterhoehen Pavillons: Bruestung 0,90 (PH laut VP), Sturz 2,40 ueber FOK (160/150 laut [EIN S. 15]).
+
+plaene:
+  vp_top3: &vp_top3
+    pdf: quellen/VP_Top03.pdf
+    cache: vp_top03
+    page: 1
+    dpi: 300
+    m_per_px: 0.005072
+    cell_px: 3                       # Rasterzelle 1,5 cm
+    corner_px: [1589, 2410]          # Suedwestecke aussen (Plan unten links)
+    wand_farbe: "#4E604C"            # Wandfuellung im Verkaufsplan
+    wand_toleranz: 30
+    drehung_grad: 6.44
+    ursprung_lokal: [5.058, -22.272]
+  vp_top4: &vp_top4
+    pdf: quellen/VP_Top04.pdf
+    cache: vp_top04
+    page: 1
+    dpi: 300
+    m_per_px: 0.005072
+    cell_px: 3
+    corner_px: [1636, 2410]
+    wand_farbe: "#4E604C"
+    wand_toleranz: 30
+    drehung_grad: 6.44
+    ursprung_lokal: [6.8412, -38.0717]  # Runde 7: Top 4 bei a 15,90 wie project.yaml (Runde 4, EIN S. 16); vorher 16,04 [VP Top 3], Innenhuelle lag 0,14 m neben der Fassade
+  # Runde 3: gleiche Plaene fuer Terrassenbilder mit Innenraum hinter der offenen HST (top03_terrasse, top04_terrasse).
+  # Huelle 2 cm entlang der Pavillonachse nach Westen versetzt, damit die Ostwand innen hinter der Aussenfassade liegt
+  # (sonst deckungsgleiche Flaechen, Cycles-Artefakte). Versatz -0,02 * (0,1122, -0,9937).
+  vp_top3_aussen: {<<: *vp_top3, ursprung_lokal: [5.0558, -22.2521]}
+  vp_top4_aussen: {<<: *vp_top4, ursprung_lokal: [6.8390, -38.0518]}   # Runde 7: a 15,90, 2 cm versetzt
+
+# Innenraum-Lichtstimmungen (ergaenzen project.yaml lights)
+lichter:
+  morgen: {date: "2026-08-27", time: "09:40", tz: 2, exposure: 0.2, interior: 0.0, aerosol: 2.2, season: spaetsommer}   # Runde 10 APT. 06: Morgensonne flach von Suedost durch das Suedfenster
+  spaetsommer_mittag: {date: "2026-08-27", time: "13:15", tz: 2, exposure: 0.0, interior: 0.0, aerosol: 2.0, season: spaetsommer}   # Sonne ca. 50 Grad aus Sued, fuer die Hofgauben Top 26
+
+render:
+  preview_resolution: [1200, 800]
+  resolution: [2400, 1600]
+  samples: 48
+
+wohnungen:
+  top03: &top03
+    plan: vp_top3
+    titel: Top 3, 1. OG Hof, 62,80 m2, Terrasse 20,91 m2 [VP]
+    region_px: [1380, 900, 4150, 2620]   # grosszuegig, damit Oeffnungen am Rand gefunden werden
+    slab_px: [1589, 1105, 3943, 2410]     # Boden und Decke nur innerhalb der Aussenwaende
+    huelle_px: [1597, 1113, 3935, 2402]   # Runde 10: harte Huellgrenze = slab_px 4 cm nach innen (lib/planbeleg.py prueft jeden Punkt)
+    clear_px: [[1380, 900, 1480, 2620]]   # Seitenleiste des Verkaufsplans (gleiche Farbe wie die Waende)
+    oeffnungen_px:                         # Nordwand: Lueckensuche scheitert am schmalen Vorraum dahinter
+      - {px: [1784, 1105, 2066, 1180], type: fenster}    # Bad, a 0,99 bis 2,42 (oben links im Plan)
+      - {px: [2912, 1105, 3109, 1180], type: tuer}       # Eingangstuer, a 6,71 bis 7,71
+    floor_z: 3.50                    # FOK +3,50 [EIN S. 22]
+    height: 2.51                     # DUK +6,01 [EIN S. 22]
+    window: {sill: 0.90, top: 2.40}
+    fenster_stil: modern
+    oeffnung_max_m: 2.3              # Hebeschiebetuer 2,0 m
+    bands:                           # erste passende Zone entscheidet
+      - {type: tuer, px: [2890, 1085, 3140, 1200]}       # Eingangstuer Nordwand
+      - {type: fenster, px: [1560, 1085, 3970, 1200]}    # Nordwand (Bad)
+      - {type: fenster, px: [1560, 2320, 3970, 2440]}    # Suedwand zum Nachbargarten
+      - {type: glastuer, px: [3880, 1200, 3975, 2330]}   # Ostwand Hebeschiebetuer zur Terrasse
+    objekt_ausblenden: [nb_top3]     # eigene Aussenhuelle aus, Rest (Top 4, Hoftrakt, Strassenhaus) bleibt im Ausblick
+    rand_offen: true                 # Runde 3: keine Randwand am Ausschnitt (stand 1 m vor HST und Suedfenstern im Ausblick)
+    # Runde 7 (REGELN R1): Grossmoebel laut VP als Platzhalter (Planpixel), damit Kueche, Tisch und Sofa im Bild gesperrt sind
+    einbauten:
+      - {px: [3157, 1173, 3873, 1290], z: [0.0, 0.88], mat: t34_nuss, quelle: "VP Top 3 (Moeblierung Kueche/WZ)"}      # Kuechenzeile Nordwand 3,63 m, Tiefe 0,60
+      - {px: [3157, 1173, 3873, 1295], z: [0.88, 0.92], mat: t34_terrazzo, quelle: "VP Top 3 (Moeblierung Kueche/WZ)"}    # Arbeitsplatte
+    # Runde 10: echte Moebel statt Platzhalter (lib/assets/modelle.py, Lage und Mass aus dem VP wie die einbauten)
+    moebel:
+      - {modell: sofa_cloud, px: [3679, 1850, 3855, 2322], front: -x, anlegen: true, farbe: "#D8BFB4", quelle: "VP Top 3 (Moeblierung Kueche/WZ)"}            # Sofa an der Ostwand 2,39 m
+      - {modell: couchtisch, px: [3523, 1968, 3638, 2202], front: -x, skalierung: frei, h: 0.40, quelle: "VP Top 3 (Moeblierung Kueche/WZ)"}                  # Couchtisch 0,58 x 1,19
+      - {modell: sideboard, px: [3154, 1850, 3230, 2340], front: +x, skalierung: frei, h: 0.68, anlegen: true, quelle: "VP Top 3 (Moeblierung Kueche/WZ)"}    # Sideboard an der Trennwand 2,49 m
+      - {modell: esstisch_rund, c_px: [3413, 1689], d: 0.90, h: 0.75, skalierung: frei, quelle: "VP Top 3 (Moeblierung Kueche/WZ)", stuehle: {modell: stuhl_boucle, anzahl: 4, radius: 0.62, h: 0.78, start_grad: 45, farbe: "#E9E1D6"}}   # runder Esstisch D 0,90, vier Stuehle
+      - {modell: pendelleuchte, c_px: [3413, 1689], d: 0.43, h: 0.95, haengend: true, quelle: "Ausstattung (Staging), Lage ueber dem Esstisch laut VP"}
+    light: spaetsommer
+    exposure: 0.7
+    kameras:
+      wohnkueche:     {pos_px: [3200, 2290], target_px: [3940, 1480], lens: 24, h: 1.40}    # Essplatz, Blick zu Kueche und Terrasse
+      wohnkueche_sued: {pos_px: [3820, 1250], target_px: [3330, 2400], lens: 24, h: 1.35}   # von der Kueche zum Suedfenster, Sofa
+      schlafzimmer:   {pos_px: [2240, 1740], target_px: [1950, 2400], lens: 24, h: 1.20}    # SZ 13,73 m2 zum Fenster
+      wohnkueche_ecke: {pos_px: [3185, 2300], target_px: [3860, 1230], lens: 18, h: 1.40}   # Runde 2: Suedwestecke, diagonal zu Kueche und Hebeschiebetuer
+      wohnkueche_vr:   {pos_px: [2950, 1250], target_px: [3870, 2330], lens: 18, h: 1.40}   # Runde 2: aus dem Vorraum durch die Oeffnung zu HST und Suedfenster
+      wohnkueche_aussicht: {pos_px: [3180, 2318], target_px: [3945, 1557], lens: 20, h: 1.50}  # Runde 3: Suedwestecke, Blick durch die HST auf Terrasse und Innenhof
+      wohnkueche_rueckwand: {pos_px: [3275, 2000], target_px: [3945, 1480], lens: 20, h: 1.50, exposure: 1.3, moebelplan: "links (Nordwand): Kuechenzeile Nuss mit Terrazzo-Platte ueber die ganze Wand bis in die Ecke, keine Oberschraenke; geradeaus (Ostwand): Hebeschiebetuer zur Terrasse; vorne links: runder Esstisch Nuss mit vier Boucle-Stuehlen; rechts an der Ostwand: Sofa Boucle rose, davor Couchtisch Travertin"}  # Runde 3 Vorschlag, Runde 7: vor dem Sideboard (vorher 3170/1980, im Moebel), Kueche links als Seitenwand
+      hst_aussicht: {pos_px: [3240, 1560], target_px: [3945, 1560], lens: 20, h: 1.45, exposure: 1.3, moebelplan: "links (Nordwand): Kuechenzeile Nuss mit Terrazzo-Platte; Mitte geradeaus: Hebeschiebetuer mit Blick auf Pflanztrog, Rankgitter und Pergola; rechts an der Ostwand: Sofa Boucle rose; vorne rechts angeschnitten: runder Esstisch Nuss"}   # Runde 7: von der Kueche gerade durch die HST auf Terrasse, Pergola und Rankgitter
+  top04: &top04
+    plan: vp_top4
+    titel: Top 4, 1. OG Hof, 62,80 m2, Terrasse 15,45 m2 [VP]
+    region_px: [1427, 900, 4197, 2620]
+    slab_px: [1636, 1105, 3990, 2410]
+    huelle_px: [1644, 1113, 3982, 2402]   # Runde 10: Wandsuche fand bei px ~4130 (a 28,54) ein Element auf der Terrasse und baute es als Wand 0,69 m vor der Ostfassade (weisse Wand Runde 9)
+    clear_px: [[1427, 900, 1520, 2620]]
+    oeffnungen_px:
+      - {px: [1834, 1105, 2111, 1180], type: fenster}
+      - {px: [2965, 1105, 3162, 1180], type: tuer}
+    floor_z: 3.50
+    height: 2.51
+    window: {sill: 0.90, top: 2.40}
+    fenster_stil: modern
+    oeffnung_max_m: 2.3
+    bands:
+      - {type: tuer, px: [2940, 1085, 3190, 1200]}
+      - {type: fenster, px: [1600, 1085, 4015, 1200]}
+      - {type: fenster, px: [1600, 2320, 4015, 2440]}
+      - {type: glastuer, px: [3925, 1200, 4020, 2330]}
+    objekt_ausblenden: [nb_top4]
+    rand_offen: true                 # Runde 3: keine Randwand am Ausschnitt (stand 1 m vor HST und Suedfenstern im Ausblick)
+    # Runde 7 (REGELN R1): Grossmoebel laut VP als Platzhalter (Planpixel), damit Kueche, Tisch und Sofa im Bild gesperrt sind
+    einbauten:
+      - {px: [3204, 1173, 3920, 1290], z: [0.0, 0.88], mat: t34_eiche, quelle: "VP Top 4 (Moeblierung Kueche/WZ, grundrissgleich mit Top 3, +47 px)"}      # Kuechenzeile Nordwand 3,63 m, Tiefe 0,60
+      - {px: [3204, 1173, 3920, 1295], z: [0.88, 0.92], mat: t34_marmor, quelle: "VP Top 4 (Moeblierung Kueche/WZ, grundrissgleich mit Top 3, +47 px)"}    # Arbeitsplatte
+    # Runde 10: echte Moebel statt Platzhalter (lib/assets/modelle.py, Lage und Mass aus dem VP wie die einbauten)
+    moebel:
+      - {modell: sofa_cloud, px: [3726, 1850, 3902, 2322], front: -x, anlegen: true, farbe: "#E7DFD1", quelle: "VP Top 4 (Moeblierung Kueche/WZ, grundrissgleich mit Top 3, +47 px)"}            # Sofa an der Ostwand 2,39 m
+      - {modell: couchtisch, px: [3570, 1968, 3685, 2202], front: -x, skalierung: frei, h: 0.40, quelle: "VP Top 4 (Moeblierung Kueche/WZ, grundrissgleich mit Top 3, +47 px)"}                  # Couchtisch 0,58 x 1,19
+      - {modell: sideboard, px: [3201, 1850, 3277, 2340], front: +x, skalierung: frei, h: 0.68, anlegen: true, quelle: "VP Top 4 (Moeblierung Kueche/WZ, grundrissgleich mit Top 3, +47 px)"}    # Sideboard an der Trennwand 2,49 m
+      - {modell: esstisch_rund, c_px: [3460, 1689], d: 0.90, h: 0.75, skalierung: frei, quelle: "VP Top 4 (Moeblierung Kueche/WZ, grundrissgleich mit Top 3, +47 px)", stuehle: {modell: stuhl_samt, anzahl: 4, radius: 0.62, h: 0.75, start_grad: 45, farbe: "#8E4A33"}}   # runder Esstisch D 0,90, vier Stuehle
+      - {modell: pendelleuchte, c_px: [3460, 1689], d: 0.43, h: 0.95, haengend: true, quelle: "Ausstattung (Staging), Lage ueber dem Esstisch laut VP"}
+    light: spaetsommer
+    exposure: 0.7
+    kameras:
+      wohnkueche:     {pos_px: [3250, 2290], target_px: [3985, 1480], lens: 24, h: 1.40}
+      wohnkueche_sued: {pos_px: [3865, 1250], target_px: [3380, 2400], lens: 24, h: 1.35}
+      schlafzimmer:   {pos_px: [2290, 1740], target_px: [1950, 2400], lens: 24, h: 1.20}
+      wohnkueche_ecke: {pos_px: [3232, 2300], target_px: [3907, 1230], lens: 18, h: 1.40}
+      wohnkueche_vr:   {pos_px: [2997, 1250], target_px: [3917, 2330], lens: 18, h: 1.40}
+      wohnkueche_aussicht: {pos_px: [3227, 2318], target_px: [3992, 1577], lens: 20, h: 1.50}  # Runde 3
+      wohnkueche_rueckwand: {pos_px: [3322, 2000], target_px: [3992, 1480], lens: 20, h: 1.50, moebelplan: "links (Nordwand): Kuechenzeile Eiche mit Marmorplatte gruen-grau ueber die ganze Wand bis in die Ecke, keine Oberschraenke; geradeaus (Ostwand): Hebeschiebetuer zur Terrasse; vorne links: runder Esstisch Eiche mit vier Samtstuehlen rost; rechts an der Ostwand: Sofa creme, davor Couchtisch Eiche"}  # Runde 3 Vorschlag, Runde 7: vor dem Sideboard
+      hst_aussicht: {pos_px: [3287, 1560], target_px: [3992, 1560], lens: 20, h: 1.45, moebelplan: "links (Nordwand): Kuechenzeile Eiche mit Marmorplatte; Mitte geradeaus: Hebeschiebetuer mit Blick auf Pflanztrog, Rankgitter und Pergola; rechts an der Ostwand: Sofa creme; vorne rechts angeschnitten: runder Esstisch Eiche"}   # Runde 7
+  # Runde 3: Terrassenbilder mit Innenraum hinter der offenen Hebeschiebetuer. Aussenhuelle bleibt sichtbar, nur die
+  # Innenraumkarte und das Aussenglas der Pavillons sind aus; Innenhuelle aus dem VP (2 cm versetzt, siehe plaene).
+  # Kamera auf der Terrasse in Plan-Pixeln (Hofrahmen a = (px - corner_x) * 0,005072, b = (2410 - py) * 0,005072).
+  top03_terrasse:
+    <<: *top03
+    plan: vp_top3_aussen
+    material_ersatz: {glas: glas_entspiegelt}   # Runde 10: Raum hinter der HST bei Tag lesbar
+    objekt_ausblenden: [nb_top3_innen, nb_top3_glas]
+    leuchten:   # Runde 7: Innenlicht fuer das Abendbild (Pendel ueber dem Esstisch, Kueche, Stehleuchte), tagsueber vernachlaessigbar
+      - {pos: [3413, 1689, 1.85], w: 90}
+      - {pos: [3520, 1330, 2.20], w: 60}
+      - {pos: [3600, 2250, 1.50], w: 60}
+    kameras:
+      hst: {pos_px: [4606, 1345], target_px: [3945, 1897], lens: 18, h: 1.50, exposure: 0.0, moebelplan: "Terrasse: links Pergola mit Sofa (angeschnitten) und zwei Sessel, rechts Hebeschiebetuer offen; innen hinter der Tuer Kueche an der Nordwand (rechts), Esstisch und Sofa wie Platzhalter"}   # Runde 7: Ecke NO (a 15,3 / b 5,4), vorher SO (4684/2144), dort steht jetzt das Sofa
+      abend: {pos_px: [4606, 1345], target_px: [3945, 1897], lens: 18, h: 1.50, light: blaue_stunde, exposure: 1.8, moebelplan: "Terrasse: links Pergola mit Sofa (angeschnitten) und zwei Sessel, rechts Hebeschiebetuer offen; innen hinter der Tuer Kueche an der Nordwand (rechts), Esstisch und Sofa wie Platzhalter"}   # Runde 7: Abendbild, Leuchten an
+  top04_terrasse:
+    <<: *top04
+    plan: vp_top4_aussen
+    material_ersatz: {glas: glas_entspiegelt}   # Runde 10: Raum hinter der HST bei Tag lesbar
+    objekt_ausblenden: [nb_top4_innen, nb_top4_glas]
+    leuchten:   # Runde 7: Innenlicht fuer das Abendbild
+      - {pos: [3460, 1689, 1.85], w: 90}
+      - {pos: [3567, 1330, 2.20], w: 60}
+      - {pos: [3647, 2250, 1.50], w: 60}
+    kameras:
+      hst: {pos_px: [4505, 1335], target_px: [3992, 1937], lens: 18, h: 1.50, exposure: 0.0, moebelplan: "Terrasse: links Esstisch fuer vier unter der Pergola, rechts Hebeschiebetuer offen; innen hinter der Tuer Kueche an der Nordwand (rechts), Esstisch und Sofa wie Platzhalter"}   # Runde 7: Ecke NO (a 30,45 / b 5,45), vorher a 30,6 / b 1,5 (jetzt Stuhl und Trog)
+      abend: {pos_px: [4505, 1335], target_px: [3992, 1937], lens: 18, h: 1.50, light: blaue_stunde, exposure: 1.8, moebelplan: "Terrasse: links Esstisch fuer vier unter der Pergola, rechts Hebeschiebetuer offen; innen hinter der Tuer Kueche an der Nordwand (rechts), Esstisch und Sofa wie Platzhalter"}   # Runde 7: Abendbild
+
+  top26_2:
+    plan: manuell
+    titel: Top 26-2, 2. DG, Wohnkueche 46,47 m2 unter der Hofschraege, Terrasse 6,08 m2 im Dacheinschnitt [EIN S. 13]
+    # Runde 7: an das Dach nach Runde 6 angepasst (vorher Gaubengruppe mit drei Fenstertueren 0,94 x 2,52 hinter der BFL, Runde 1).
+    # EIN S. 13/14/26: Hofseite 45 Grad, drei Dachflaechenfenster 0,94 x 2,52 (x 1,96 bis 5,02), Kniestock an der Dachdaemmung
+    # y -12,42, RH-Linien 1,50 / 2,10 / 2,50 bei y -11,78 / -11,19 / -10,77 (Neigung 45 Grad), Dacheinschnitt x 7,07 bis 10,12
+    # mit HST 260/230 in der Wand y -12,66 bis -12,97, Treppe 17 Stg. aufs Dach x 5,63 bis 7,07 (eingehaust, ANN).
+    floor_z: 21.82                   # FOK 2. DG +21,82 [EIN S. 13, S. 23]
+    height: 2.80                     # Flachteil 2,80 [ANN, RH 2,50 liegt noch in der Schraege]
+    fenster_stil: modern
+    slab_rect: [0.40, -12.97, 10.35, -7.50]
+    walls:
+      - {rect: [0.40, -12.60, 0.55, -7.50], quelle: "EIN S. 13 (2. DG, Vektor/Raster 300 dpi im Projektsystem), S. 14, S. 26"}                    # Feuermauer Suedwest (Kuechenzeile)
+      - rect: [0.55, -7.72, 7.75, -7.60]                     # Wand zu Bad, WC und Zimmer
+        quelle: "EIN S. 13 (Innenwand, Tuer 80/200; Lage aus Runde 1)"
+        openings: [{span: [1.15, 2.05], z: [0.0, 2.10], type: tuer}]
+      - rect: [7.75, -10.75, 7.87, -7.60]                    # Wand zum Gang
+        quelle: "EIN S. 13 (Innenwand, Tuer 80/200; Lage aus Runde 1)"
+        openings: [{span: [-9.70, -8.80], z: [0.0, 2.10], type: tuer}]
+      - rect: [8.00, -10.65, 10.05, -8.55]                   # Liftschacht
+      - {rect: [10.20, -12.97, 10.35, -10.65], quelle: "EIN S. 13 (2. DG, Vektor/Raster 300 dpi im Projektsystem), S. 14, S. 26"}                 # Trennwand zu Top 23
+      - {rect: [0.55, -12.60, 5.63, -12.42], h: 0.86, quelle: "EIN S. 13 (2. DG, Vektor/Raster 300 dpi im Projektsystem), S. 14, S. 26"}          # Kniestock unter der Hofschraege (Daemmung innen, OK = Schraege)
+      - {rect: [5.63, -12.60, 7.07, -10.90], quelle: "EIN S. 13 (2. DG, Vektor/Raster 300 dpi im Projektsystem), S. 14, S. 26"}                   # Einhausung der Treppe aufs Dach [ANN Lage aus S. 13]
+      - rect: [7.07, -12.97, 10.20, -12.66]                  # Wand zum Dacheinschnitt mit HST 260/230 FPH 0,00
+        quelle: "EIN S. 13 (260/230), S. 26 (Glas vektoriell)"
+        openings: [{span: [7.45, 10.05], z: [0.0, 2.30], type: glastuer}]
+    slopes:                                                  # Hofschraege 45 Grad aus den RH-Linien [EIN S. 13]
+      - x: [0.55, 5.63]
+        from: [-12.42, 22.68]
+        to: [-10.48, 24.62]
+        quelle: "EIN S. 13 (RH 1,50/2,10/2,50), S. 14/26 (Dachflaechenfenster 94/252)"
+        roof_windows:
+          - {x: [1.96, 2.94], t: [0.02, 0.80]}
+          - {x: [3.00, 3.98], t: [0.02, 0.80]}
+          - {x: [4.04, 5.02], t: [0.02, 0.80]}
+    # Grossmoebel als Platzhalter laut EIN S. 13 (Moeblierung): Zeile an der Feuermauer, Insel mit Kochfeld, runder Tisch, Sofa
+    einbauten:
+      - {rect: [0.55, -10.26, 1.15, -7.98], z: [0.0, 0.92], mat: t34_eiche, quelle: "EIN S. 13 (2. DG, Vektor/Raster 300 dpi im Projektsystem), S. 14, S. 26"}
+      - {rect: [2.07, -10.01, 3.05, -8.23], z: [0.0, 0.92], mat: t34_marmor, quelle: "EIN S. 13 (2. DG, Vektor/Raster 300 dpi im Projektsystem), S. 14, S. 26"}
+      - {rect: [4.28, -10.13, 6.65, -9.24], z: [0.0, 0.42], mat: t34_sofa_creme, quelle: "EIN S. 13 (2. DG, Vektor/Raster 300 dpi im Projektsystem), S. 14, S. 26"}
+      - {rect: [4.28, -9.44, 6.65, -9.24], z: [0.42, 0.80], mat: t34_sofa_creme, quelle: "EIN S. 13 (2. DG, Vektor/Raster 300 dpi im Projektsystem), S. 14, S. 26"}
+    zylinder:
+      - {c: [3.47, -11.32], r: 0.6, z: [0.0, 0.75], mat: t34_eiche, seg: 32, quelle: "EIN S. 13 (2. DG, Vektor/Raster 300 dpi im Projektsystem), S. 14, S. 26"}
+    objekt_ausblenden: [nb_shg_dach_innen, nb_shg_dach_hof]   # Runde 7: Dach nach Plan bleibt sichtbar (Terrasse, Dachfenster), aus: Innenkarten und die aeusseren Hofschraegen (sonst kein Licht durch die Dachflaechenfenster)
+    light: spaetsommer_mittag
+    exposure: 1.6
+    kameras:
+      wohnkueche_dachfenster: {pos: [7.2, -9.0], target: [2.5, -12.0], lens: 20, h: 1.45}   # Runde 7: neben dem Sofa, Dachflaechenfenster links, Kueche rechts
+      wohnkueche_terrasse: {pos: [1.6, -8.0], target: [8.7, -12.8], lens: 20, h: 1.40}     # Runde 7: Gegenblick zu HST und Terrasse im Dacheinschnitt
+
+  # Eigene Koordinaten aus dem Moeblierungsplan 1:50 [INT S. 3]: X = von der Wand zum Strassenhaus nach rechts (0 bis 5,03),
+  # Y = von der Fensterwand (Gartenstreifen Sued) Richtung Gang (0 bis 5,936). Lage: Hofrahmen a = -10,70 bis -5,67,
+  # b = 0,35 bis 6,29 (erstes Apartment der Suedreihe, Tuer "01" laut [EIN S. 8]); drehung_grad und ursprung_lokal
+  # setzen die Huelle in das Projektsystem (Ausblick auf Gartenstreifen, Zaun und Hofbau Schlachthausgasse 11).
+  # Raumhoehe 3,38 m: FOK +-0,00, Rohdeckenunterkante +3,38 (Deckensprung auf +3,57 unter dem Strassenhaus nicht
+  # modelliert), keine abgehaengte Decke (Betonkernaktivierung laut [BAB-A 3.10]). Fenster 1,70 m breit [INT S. 3],
+  # Parapet 0,90 (FPH 0,90 laut [EIN S. 8]). Einbauten und Moebel nach [INT S. 3, 12 bis 16].
+  # Runde 4 (Kunde 15.11.: Kueche zu klein, kein Stuck, Rot falsch, Ecke Bett/Gang): Hoehen der Wandeinbauten ueber das
+  # Verhaeltnis zur Raumhoehe aus den Ansichten S. 13 bis 16, ergonomische Hoehen nach Standard; kein Stuck, nur
+  # schlichte Vorhangvoute mit LED an der Fensterwand [S. 12 D, S. 14]; Trennwand als Wand mit Viertelkreis-Rundung.
+  # Kueche Variante 1 nach [INT S. 13, Stand 07.10.] und Derenko-Skizze S. 3: Hochschrank am Fensterende, Zeile 3 x 600.
+  apt01:
+    plan: manuell
+    titel: Noma Apartment Top 1, EG Hoftrakt, 28,84 m2, Interior Derenko [EIN S. 8, INT]
+    floor_z: 0.30                         # Rechenhoehe: Gelaendemodell liegt hier ueber +-0,00 (sonst verdeckt es den Boden); relativ unveraendert
+    height: 3.38
+    fenster_stil: modern
+    drehung_grad: -83.56                  # Hofrahmen
+    ursprung_lokal: [4.2057, -11.6003]    # Hofrahmen a = -10,70, b = 0,35 (Innenecke Fensterwand/Strassenhausseite)
+    slab_rect: [-0.25, -0.35, 5.28, 6.19]
+    walls:
+      - rect: [-0.25, -0.35, 5.28, 0.0]                      # Fensterwand zum Gartenstreifen
+        openings: [{span: [3.03, 4.73], z: [0.90, 2.40], type: fenster}]   # Hoehe 1,50 laut EIN S. 8 (FPH 0,90), Breite 1,70 laut INT S. 3
+      - rect: [-0.25, 0.0, 0.0, 5.936]                       # Wand zum Strassenhaus
+      - rect: [5.03, 0.0, 5.28, 5.936]                       # Wand zu APT. 02
+      - rect: [-0.25, 5.936, 5.28, 6.186]                    # Gangwand mit Eingangstuer 90 x 200 [BAB-A 3.4]
+        openings: [{span: [3.33, 4.23], z: [0.0, 2.05], type: tuer}]
+      - rect: [0.0, 4.036, 2.99, 4.136]                      # Badwand, Richtung Eingang verlaengert bis Beginn der Rundung (Trennwand) [INT S. 3]
+      - rect: [3.17, 3.30, 3.27, 3.856]                      # Runde 4: Trennwand-Arm Richtung Fenster, 10 cm, raumhoch, Ende y 3,30 [INT S. 3, S. 16]
+      - rect: [2.515, 4.136, 2.615, 5.936]                   # Badwand Ost mit Badtuer 80 x 200
+        openings: [{span: [4.236, 5.036], z: [0.0, 2.0], type: tuer}]
+    boegen:
+      - {c: [2.99, 3.856], r: [0.18, 0.28], winkel: [0, 90], z: [0, 3.38], mat: innen_wand}   # Runde 4: Trennwand-Rundung als Viertelkreis, R innen 0,18 / aussen 0,28 [INT S. 3]
+      - {c: [2.99, 3.856], r: [0.134, 0.18], winkel: [0, 90], z: [0, 1.47], mat: eiche_derenko}   # Eichenverkleidung laeuft um die Rundung [INT S. 12: LED-Linie D]
+      - {c: [2.99, 3.856], r: [0.13, 0.18], winkel: [0, 90], z: [1.47, 1.49], mat: led}
+    zylinder:
+      - {c: [4.96, 2.538], r: 0.015, z: [0.9, 1.2], mat: messing}   # Armatur Messing [INT S. 13]
+      - {c: [3.82, 0.916], r: 0.45, z: [0.72, 0.75], mat: hellblau}   # runder Tisch hellblau, Platte 0,75 [INT S. 13/14]
+      - {c: [3.82, 0.916], r: 0.17, z: [0, 0.72], mat: hellblau}
+      - {c: [3.98, 0.8], r: 0.165, z: [1.62, 1.68], mat: bordeaux_lack}   # Pendel bordeaux, Krempe 0,33, Unterkante 1.62 [INT S. 12 B, S. 13/14]
+      - {c: [3.98, 0.8], r: 0.055, z: [1.68, 1.88], mat: bordeaux_lack}
+      - {c: [3.7, 0.95], r: 0.165, z: [1.85, 1.91], mat: bordeaux_lack}
+      - {c: [3.7, 0.95], r: 0.055, z: [1.91, 2.11], mat: bordeaux_lack}
+      - {c: [3.85, 1.1], r: 0.165, z: [2, 2.06], mat: bordeaux_lack}
+      - {c: [3.85, 1.1], r: 0.055, z: [2.06, 2.26], mat: bordeaux_lack}
+      - {c: [1.85, 5.68], r: 0.2, z: [0.88, 1.02], mat: keramik_weiss}   # Aufsatzbecken
+      - {c: [2.72, 3.75], r: 0.18, z: [0, 0.45], mat: bordeaux_lack}   # Runde 4: Nachttisch-Hocker bordeaux rechts [INT S. 15/16]
+    einbauten:
+      - {rect: [0, 0, 5.03, 5.936], z: [0.004, 0.012], mat: boden_parkett}   # Bodenbelag ueber dem Gelaende (FOK +-0,00 = Gelaende)
+      # Tueren: Eingang Eiche gestemmt [INT S. 16], Badtuer bordeaux [INT S. 10]
+      - {rect: [3.38, 5.976, 4.18, 6.016], z: [0, 2.03], mat: tuer_eiche}
+      - {rect: [2.545, 4.28, 2.585, 4.99], z: [0, 1.98], mat: bordeaux_lack}
+      # Runde 4: kein Stuck (Kunde). Nur schlichte Vorhangvoute an der Fensterwand, glatte Blende 14 cm, LED zum Vorhang [INT S. 12 D, S. 14]
+      - {rect: [0, 0.18, 5.03, 0.2], z: [3.24, 3.379], mat: creme_decke}
+      - {rect: [0.02, 0.02, 5.01, 0.05], z: [3.34, 3.36], mat: led_schwach}
+      # Bettwand: Eichenverkleidung bis 1.47 mit Lichtleiste (S. 15/16), Polster oliv ueber die ganze Wand (S. 16), Leuchten C
+      - {rect: [0, 3.99, 2.99, 4.036], z: [0, 1.47], mat: eiche_derenko}   # Runde 4: Oberkante 1,47 statt 1,25 [INT S. 15/16]
+      - {rect: [0, 3.986, 2.99, 4], z: [1.47, 1.49], mat: led}
+      - {rect: [3.124, 3.3, 3.17, 3.856], z: [0, 1.47], mat: eiche_derenko}   # Verkleidung am Trennwand-Arm [INT S. 12]
+      - {rect: [3.12, 3.3, 3.134, 3.856], z: [1.47, 1.49], mat: led}
+      - {rect: [0, 1.67, 0.046, 3.99], z: [0, 1.47], mat: eiche_derenko}   # Seitenwand ab y 1,67 [INT S. 15]
+      - {rect: [0.036, 1.67, 0.05, 3.99], z: [1.47, 1.49], mat: led}
+      - {rect: [0.05, 3.95, 2.95, 3.99], z: [0.45, 1.07], mat: oliv_polster}   # Runde 4: Polster ueber die Bettwand, Oberkante 1,07 [INT S. 16]
+      - {rect: [0.65, 1.88, 2.45, 3.95], z: [0, 0.32], mat: bett_stoff}   # Bett 1,80 x 2,07 [INT S. 3]
+      - {rect: [0.68, 1.9, 2.42, 3.93], z: [0.32, 0.58], mat: bettwaesche}   # Oberkante Matratze 0,58 [INT S. 15/16]
+      - {rect: [0.06, 3.55, 0.58, 3.95], z: [0.3, 0.48], mat: eiche_derenko}   # Runde 4: Nachttisch links schwebend Eiche [INT S. 16]
+      - {rect: [0.45, 3.97, 0.53, 3.99], z: [1.18, 1.3], mat: schwarz}   # Gelenkleuchten C [INT S. 12, S. 16]
+      - {rect: [2.55, 3.97, 2.63, 3.99], z: [1.18, 1.3], mat: schwarz}
+      - {rect: [0.55, 3.8, 0.68, 3.88], z: [0.93, 1.03], mat: schwarz}
+      - {rect: [2.42, 3.8, 2.55, 3.88], z: [0.93, 1.03], mat: schwarz}
+      - {rect: [0.62, 3.96, 1.9, 3.985], z: [1.51, 2.47], mat: bild_abstrakt}   # Runde 4: Bild 1,28 x 0,96, links der Bettmitte [INT S. 16]
+      - {rect: [0.65, 1.33, 2.45, 1.71], z: [0, 0.46], mat: bank_streifen}   # Bank in Bettbreite, y 1,33 bis 1,71 [INT S. 3]
+      # Einbau-Garderobe [INT S. 3: 500 / 750 / 500, 585 tief; S. 13: Haengeteil, Nische mit Bank, offene Faecher]
+      - {rect: [4.445, 5.866, 5.03, 5.886], z: [0, 2.75], mat: eiche_derenko}   # Seitenwaende, Oberkante 2,75 (S. 13: 0,814 der Raumhoehe)
+      - {rect: [4.445, 5.286, 5.03, 5.306], z: [0, 2.75], mat: eiche_derenko}
+      - {rect: [4.445, 4.529, 5.03, 4.549], z: [0, 2.75], mat: eiche_derenko}
+      - {rect: [4.445, 4.038, 5.03, 4.058], z: [0, 2.75], mat: eiche_derenko}
+      - {rect: [4.445, 4.058, 5.03, 5.866], z: [2.64, 2.75], mat: eiche_derenko}   # Deckboden
+      - {rect: [4.5, 4.038, 5.03, 5.886], z: [0, 0.08], mat: schwarz}   # Sockel zurueckgesetzt
+      - {rect: [4.445, 5.306, 5.03, 5.866], z: [0.08, 0.12], mat: eiche_derenko}   # Haengeteil: Boden, Fach 2,07, Stange 1,92 [S. 13]
+      - {rect: [4.445, 5.306, 5.03, 5.866], z: [2.07, 2.1], mat: eiche_derenko}
+      - {rect: [4.445, 5.306, 5.03, 5.866], z: [2.05, 2.07], mat: led}
+      - {rect: [4.72, 5.306, 4.74, 5.866], z: [1.91, 1.93], mat: messing}
+      - {rect: [4.445, 4.549, 5.03, 5.286], z: [0, 0.4], mat: eiche_derenko}   # Nische mit Bank, Polster oliv, Faecher 2,04 und 2,33, Hakenleiste 1,78 [S. 13]
+      - {rect: [4.465, 4.569, 5.01, 5.266], z: [0.4, 0.48], mat: oliv_polster}
+      - {rect: [4.445, 4.549, 5.03, 5.286], z: [2.04, 2.07], mat: eiche_derenko}
+      - {rect: [4.445, 4.549, 5.03, 5.286], z: [2.02, 2.04], mat: led}
+      - {rect: [4.445, 4.549, 5.03, 5.286], z: [2.33, 2.36], mat: eiche_derenko}
+      - {rect: [5, 4.7, 5.03, 5.14], z: [1.76, 1.8], mat: messing}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [0.08, 0.12], mat: eiche_derenko}   # offene Faecher: Boeden 0,10 / 0,60 / 1,09 / 1,56 / 2,07 [S. 13, Verhaeltnis zur Raumhoehe]
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [0.58, 0.61], mat: eiche_derenko}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [0.565, 0.58], mat: led_schwach}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [1.07, 1.1], mat: eiche_derenko}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [1.055, 1.07], mat: led_schwach}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [1.54, 1.57], mat: eiche_derenko}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [1.525, 1.54], mat: led_schwach}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [2.05, 2.08], mat: eiche_derenko}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [2.035, 2.05], mat: led_schwach}
+      # Kuechenzeile Eiche [INT S. 3 Skizze Derenko, S. 13]: Hochschrank 600 + 3 x 600 + Wange 16 = 2,416 (Grundlage 2,116), 585 tief,
+      # Arbeitsplatte 0,90, Fliesenspiegel bis 1,53,
+      # drei offene Borde mit Licht (1,53 / 1,88 / 2,27), Hochschrank 600 bis 2,75 mit Mikrowelle 1,58 bis 1,93
+      - {rect: [4.445, 2.238, 5.03, 4.038], z: [0.1, 0.86], mat: eiche_derenko}
+      - {rect: [4.5, 2.238, 5.03, 4.038], z: [0, 0.1], mat: schwarz}
+      - {rect: [4.415, 2.238, 5.03, 4.038], z: [0.86, 0.9], mat: marmor}   # Runde 4: Oberkante Arbeitsplatte 0,90 (Standard, S. 13/16)
+      - {rect: [5.01, 2.238, 5.03, 4.038], z: [0.9, 1.53], mat: fliese_muster}   # Karofliese bis zum unteren Bord [INT S. 13]
+      - {rect: [4.78, 2.238, 5.03, 4.038], z: [1.53, 1.57], mat: eiche_derenko}
+      - {rect: [4.78, 2.238, 5.03, 4.038], z: [1.518, 1.53], mat: led}
+      - {rect: [4.78, 2.238, 5.03, 4.038], z: [1.88, 1.92], mat: eiche_derenko}
+      - {rect: [4.78, 2.238, 5.03, 4.038], z: [1.868, 1.88], mat: led}
+      - {rect: [4.78, 2.238, 5.03, 4.038], z: [2.27, 2.31], mat: eiche_derenko}
+      - {rect: [4.78, 2.238, 5.03, 4.038], z: [2.258, 2.27], mat: led}
+      - {rect: [4.445, 1.622, 5.03, 2.238], z: [0, 2.75], mat: eiche_derenko}   # Hochschrank 600 am Fensterende, mit Wange [INT S. 13 Stand 07.10.]
+      - {rect: [4.435, 1.682, 4.445, 2.178], z: [1.58, 1.93], mat: schwarz}   # Mikrowelle (S. 13: 0,467 bis 0,58 der Raumhoehe)
+      - {rect: [4.62, 2.318, 4.96, 2.758], z: [0.895, 0.905], mat: spiegel}   # Spuele im 600er neben dem Hochschrank, Armatur 0,30 vom Hochschrank [INT S. 13]
+      - {rect: [4.52, 3.588, 4.98, 3.888], z: [0.9, 0.906], mat: schwarz}   # Kochfeld ueber dem Schubladenelement neben der Garderobe [INT S. 3, S. 13]
+      # Essplatz [INT S. 13/14]: zwei Polsterstuehle olivgruen, Pendelkabel
+      - {rect: [3.02, 0.58, 3.48, 1.04], z: [0.4, 0.48], mat: oliv_polster}
+      - {rect: [2.98, 0.58, 3.06, 1.04], z: [0.48, 0.86], mat: oliv_polster}
+      - {rect: [4.16, 0.86, 4.4, 1.32], z: [0.4, 0.48], mat: oliv_polster}
+      - {rect: [4.36, 0.86, 4.42, 1.32], z: [0.48, 0.86], mat: oliv_polster}
+      - {rect: [3.975, 0.795, 3.985, 0.805], z: [1.88, 3.38], mat: schwarz}
+      - {rect: [3.695, 0.945, 3.705, 0.955], z: [2.11, 3.38], mat: schwarz}
+      - {rect: [3.845, 1.095, 3.855, 1.105], z: [2.26, 3.38], mat: schwarz}
+      # TV-Sideboard Nuss schwebend mit Bilderrahmen-TV [INT S. 14/15]
+      - {rect: [0.41, 0, 2.21, 0.485], z: [0.42, 0.94], mat: nuss}   # Runde 4: Unterkante 0,42, Oberkante 0,94 [INT S. 14/15]
+      - {rect: [0.59, 0, 2.06, 0.035], z: [1.36, 2.24], mat: tv_bild}   # Runde 4: 1,47 x 0,88 [INT S. 14]
+      # Vorhaenge Leinen mit bordeauxfarbenem Saum bis 0,46, bis unter die Voute [INT S. 14]
+      - {rect: [2.41, 0.04, 3.03, 0.16], z: [0.46, 3.24], mat: leinen}   # Runde 4: Breite 0,62 [S. 14]
+      - {rect: [2.4, 0.03, 3.04, 0.17], z: [0, 0.46], mat: bordeaux_stoff}
+      - {rect: [4.62, 0.04, 5.01, 0.16], z: [0.46, 3.24], mat: leinen}
+      - {rect: [4.61, 0.03, 5.02, 0.17], z: [0, 0.46], mat: bordeaux_stoff}
+      # Bad [INT S. 10, 15]: Feinsteinzeug beige, Decke und Band bordeaux (Palette), Waschtisch Holz gerillt, Messing
+      - {rect: [0, 4.136, 2.515, 5.936], z: [0.012, 0.018], mat: fliese_beige}
+      - {rect: [0, 4.136, 0.012, 5.936], z: [0, 1.2], mat: fliese_beige}
+      - {rect: [0, 5.924, 2.515, 5.936], z: [0, 1.2], mat: fliese_beige}
+      - {rect: [0, 4.136, 2.515, 4.148], z: [0, 1.2], mat: fliese_beige}
+      - {rect: [0, 4.136, 0.014, 5.036], z: [0, 2.32], mat: fliese_beige}   # Dusche 900 an der Westwand, Fliese bis 2,32 (S. 15: 0,687 der Raumhoehe)
+      - {rect: [0, 4.136, 0.85, 4.15], z: [0, 2.32], mat: fliese_beige}
+      - {rect: [0.85, 4.15, 0.86, 4.936], z: [0, 2.1], mat: glas}
+      - {rect: [0, 4.136, 2.515, 5.936], z: [3.37, 3.38], mat: bordeaux_decke}
+      - {rect: [0, 4.136, 0.016, 5.936], z: [2.75, 3.38], mat: bordeaux_decke}   # Runde 4: Wandband 0,63 (S. 15: 0,188 der Raumhoehe), kein Profil
+      - {rect: [0, 5.92, 2.515, 5.936], z: [2.75, 3.38], mat: bordeaux_decke}
+      - {rect: [0, 4.136, 2.515, 4.152], z: [2.75, 3.38], mat: bordeaux_decke}
+      - {rect: [2.499, 4.136, 2.515, 5.936], z: [2.75, 3.38], mat: bordeaux_decke}
+      - {rect: [0, 5.27, 0.55, 5.67], z: [0.38, 0.78], mat: keramik_weiss}   # WC 265 und 400 ab Gangwand [INT S. 3]
+      - {rect: [0, 5.35, 0.016, 5.59], z: [1, 1.15], mat: messing}
+      - {rect: [1.55, 5.45, 2.15, 5.936], z: [0.45, 0.85], mat: eiche_derenko}
+      - {rect: [1.53, 5.43, 2.17, 5.936], z: [0.85, 0.88], mat: fliese_beige}
+      - {rect: [1.83, 5.86, 1.87, 5.92], z: [0.88, 1.2], mat: messing}
+      - {rect: [1.58, 5.915, 2.12, 5.925], z: [1.25, 2.1], mat: spiegel}
+      - {rect: [0.38, 4.15, 0.44, 4.2], z: [0.9, 2.2], mat: messing}
+    leuchten:
+      - {pos: [3.98, 0.8, 1.59], w: 12}
+      - {pos: [3.7, 0.95, 1.82], w: 12}
+      - {pos: [3.85, 1.1, 1.97], w: 12}
+      - {pos: [0.62, 3.84, 0.95], w: 6}
+      - {pos: [2.48, 3.84, 0.95], w: 6}
+      - {pos: [1.60, 2.60, 3.25], w: 20}
+      - {pos: [3.70, 3.00, 3.25], w: 20}
+      - {pos: [3.80, 5.00, 3.25], w: 15}
+      - {pos: [4.75, 4.90, 1.85], w: 5}
+      - {pos: [1.20, 5.00, 3.20], w: 25}
+      - {pos: [0.45, 4.55, 3.20], w: 15}
+    material_ersatz: {innen_wand: creme_wand, decke: creme_decke}
+    objekt_ausblenden: [nb_hof, nb_shg]   # eigener Hoftrakt und Strassenhaus aus, Gartenstreifen (nb_garten) bleibt
+    light: spaetsommer
+    exposure: 1.4
+    kameras:
+      gesamt:  {pos: [4.15, 5.80], target: [3.2, 0.2], lens: 16, h: 1.45}             # Eingang, Blick zu Fenster und Essplatz, Kueche links, Trennwand und Bett rechts
+      bett:    {pos: [2.55, 0.30], target: [1.35, 4.0], lens: 18, h: 1.30}            # zwischen Sideboard und Vorhang, Bettwand
+      kueche:  {pos: [0.30, 0.65], target: [4.7, 3.2], lens: 18, h: 1.40}             # vor dem Sideboard, Kuechenzeile und Esstisch
+      bad:     {pos: [2.42, 4.25], target: [0.9, 5.9], lens: 16, h: 1.50, dz: 0.8}    # Badtuer, Waschtisch, WC, Dusche, Decke
+
+  # Gang der Apartments im EG [EIN S. 8: Gang Fliesen 50,02 m2, Deckenspiegel UK +2,92], Gestaltung [INT S. 11].
+  # Vereinfacht: 1,45 m breit, Tueren im Raster 5 m beidseitig, Glastuer am Ende [ANN]; Lage im Hofrahmen b = 6,64.
+  gang:
+    plan: manuell
+    titel: Gang Noma Apartments EG [EIN S. 8, INT S. 11]
+    floor_z: 0.0
+    height: 2.92
+    fenster_stil: modern
+    drehung_grad: -83.56
+    ursprung_lokal: [11.3196, -18.5462]   # Hofrahmen a = -3,0, b = 6,64
+    slab_rect: [-0.2, -0.2, 24.2, 1.65]
+    walls:
+      - rect: [-0.2, -0.2, 24.2, 0.0]
+        quelle: "EIN S. 8, S. 15 Gang Suedwand; ANN Tuerraster 5 m (vereinfacht)"
+        openings: [{span: [2.0, 2.9], z: [0, 2.1], type: tuer}, {span: [7.0, 7.9], z: [0, 2.1], type: tuer}, {span: [12.0, 12.9], z: [0, 2.1], type: tuer}, {span: [17.0, 17.9], z: [0, 2.1], type: tuer}]
+      - rect: [-0.2, 1.45, 24.2, 1.65]
+        quelle: "EIN S. 8, S. 15 Gang Nordwand; ANN Breite 1,45 und Tuerraster 5 m"
+        openings: [{span: [4.5, 5.4], z: [0, 2.1], type: tuer}, {span: [9.5, 10.4], z: [0, 2.1], type: tuer}, {span: [14.5, 15.4], z: [0, 2.1], type: tuer}, {span: [19.5, 20.4], z: [0, 2.1], type: tuer}]
+      - rect: [-0.2, 0.0, 0.0, 1.45]
+        quelle: "ANN Gangende West"
+      - rect: [24.0, 0.0, 24.2, 1.45]
+        quelle: "EIN S. 15 Gangausgang zum Hof Ost; ANN Lage der Glastuer"
+        openings: [{span: [0.25, 1.20], z: [0.0, 2.40], type: glastuer}]
+    einbauten:
+      - {rect: [0.0, 0.0, 24.0, 1.45], z: [0.004, 0.012], mat: terrazzo, quelle: "INT S. 11 Terrazzo; Kunde 16.11."}   # Gangboden Terrazzo
+      - {rect: [2.0, -0.14, 2.9, -0.10], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [7.0, -0.14, 7.9, -0.10], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [12.0, -0.14, 12.9, -0.10], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [17.0, -0.14, 17.9, -0.10], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [4.5, 1.55, 5.4, 1.59], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [9.5, 1.55, 10.4, 1.59], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [14.5, 1.55, 15.4, 1.59], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [19.5, 1.55, 20.4, 1.59], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [0.0, 0.0, 24.0, 0.012], z: [0.0, 1.05], mat: sockel_beige}
+      - {rect: [0.0, 1.438, 24.0, 1.45], z: [0.0, 1.05], mat: sockel_beige}
+      - {rect: [-0.2, -0.2, 24.2, 1.65], z: [2.91, 2.92], mat: bordeaux_decke}
+      - {rect: [4.0, 0.0, 5.0, 0.03], z: [1.35, 1.95], mat: bild_abstrakt}
+      - {rect: [9.0, 0.0, 10.0, 0.03], z: [1.35, 1.95], mat: bild_abstrakt}
+      - {rect: [14.0, 0.0, 15.0, 0.03], z: [1.35, 1.95], mat: bild_abstrakt}
+      - {rect: [7.0, 1.42, 8.0, 1.45], z: [1.35, 1.95], mat: bild_abstrakt}
+      - {rect: [12.0, 1.42, 13.0, 1.45], z: [1.35, 1.95], mat: bild_abstrakt}
+      - {rect: [26.0, -3.0, 27.0, 4.5], z: [0.0, 3.2], mat: hecke}
+    zylinder:
+      - {c: [2.5, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [5.0, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [7.5, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [10.0, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [12.5, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [15.0, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [17.5, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [20.0, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [22.5, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+    leuchten:
+      - {pos: [2.5, 0.72, 2.75], w: 25}
+      - {pos: [5.0, 0.72, 2.75], w: 25}
+      - {pos: [7.5, 0.72, 2.75], w: 25}
+      - {pos: [10.0, 0.72, 2.75], w: 25}
+      - {pos: [12.5, 0.72, 2.75], w: 25}
+      - {pos: [15.0, 0.72, 2.75], w: 25}
+      - {pos: [17.5, 0.72, 2.75], w: 25}
+      - {pos: [20.0, 0.72, 2.75], w: 25}
+      - {pos: [22.5, 0.72, 2.75], w: 25}
+    material_ersatz: {innen_wand: creme_wand, decke: bordeaux_decke, boden_parkett: terrazzo}
+    objekt_ausblenden: [nb_hof, nb_top3, nb_top4, nb_shg]
+    light: spaetsommer
+    exposure: 1.6
+    kameras:
+      blick: {pos: [0.30, 0.42], target: [24.0, 0.85], lens: 18, h: 1.45}        # vom Gangende zur Glastuer
+
+  # Variante 2 (Kunde 15.11.2026: zusaetzlich zu Runde 2): Derenko-Mappe Stand 28.10.2026 [INT2], Unterschiede in
+  # interior_v2.md. Grundriss, Moebel und Kameras wie apt01; geaendert: Bettwand bordeaux (Bordeaux Rot der Palette),
+  # Kuechenspiegel bordeauxrote Rillenfliese, Hochschrank neben der Garderobe [INT2 S. 13]. Zusatzkamera kueche_fliesen.
+  # Runde 4 (Kunde 15.11.: Kueche zu klein, kein Stuck, Rot falsch, Ecke Bett/Gang): siehe interior_v2.md Abschnitt 6.
+  apt01_v2:
+    plan: manuell
+    titel: Noma Apartment Top 1, Variante 2 nach Interior Derenko Stand 28.10.2026 [EIN S. 8, INT2]
+    floor_z: 0.30                         # Rechenhoehe: Gelaendemodell liegt hier ueber +-0,00 (sonst verdeckt es den Boden); relativ unveraendert
+    height: 3.38
+    fenster_stil: modern
+    drehung_grad: -83.56                  # Hofrahmen
+    ursprung_lokal: [4.2057, -11.6003]    # Hofrahmen a = -10,70, b = 0,35 (Innenecke Fensterwand/Strassenhausseite)
+    slab_rect: [-0.25, -0.35, 5.28, 6.19]
+    walls:
+      - rect: [-0.25, -0.35, 5.28, 0.0]                      # Fensterwand zum Gartenstreifen
+        openings: [{span: [3.03, 4.73], z: [0.90, 2.40], type: fenster}]   # Hoehe 1,50 laut EIN S. 8 (FPH 0,90), Breite 1,70 laut INT S. 3
+      - rect: [-0.25, 0.0, 0.0, 5.936]                       # Wand zum Strassenhaus
+      - rect: [5.03, 0.0, 5.28, 5.936]                       # Wand zu APT. 02
+      - rect: [-0.25, 5.936, 5.28, 6.186]                    # Gangwand mit Eingangstuer 90 x 200 [BAB-A 3.4]
+        openings: [{span: [3.33, 4.23], z: [0.0, 2.05], type: tuer}]
+      - rect: [0.0, 4.036, 2.99, 4.136]                      # Badwand, Richtung Eingang verlaengert bis Beginn der Rundung (Trennwand) [INT S. 3]
+      - rect: [3.17, 3.30, 3.27, 3.856]                      # Runde 4: Trennwand-Arm Richtung Fenster, 10 cm, raumhoch, Ende y 3,30 [INT S. 3, S. 16]
+      - rect: [2.515, 4.136, 2.615, 5.936]                   # Badwand Ost mit Badtuer 80 x 200
+        openings: [{span: [4.236, 5.036], z: [0.0, 2.0], type: tuer}]
+    boegen:
+      - {c: [2.99, 3.856], r: [0.18, 0.28], winkel: [0, 90], z: [0, 3.38], mat: innen_wand}   # Runde 4: Trennwand-Rundung als Viertelkreis, R innen 0,18 / aussen 0,28 [INT S. 3]
+      - {c: [2.99, 3.856], r: [0.134, 0.18], winkel: [0, 90], z: [0, 1.47], mat: eiche_derenko}   # Eichenverkleidung laeuft um die Rundung [INT S. 12: LED-Linie D]
+      - {c: [2.99, 3.856], r: [0.13, 0.18], winkel: [0, 90], z: [1.47, 1.49], mat: led}
+      - {c: [2.99, 3.856], r: [0.176, 0.18], winkel: [0, 90], z: [1.47, 3.379], mat: bordeaux_wand}   # V2: Bettwand-Farbe auch auf der Rundung [INT2 S. 16]
+    zylinder:
+      - {c: [4.96, 2.538], r: 0.015, z: [0.9, 1.2], mat: messing}   # Armatur Messing [INT S. 13]
+      - {c: [3.82, 0.916], r: 0.45, z: [0.72, 0.75], mat: hellblau}   # runder Tisch hellblau, Platte 0,75 [INT S. 13/14]
+      - {c: [3.82, 0.916], r: 0.17, z: [0, 0.72], mat: hellblau}
+      - {c: [3.98, 0.8], r: 0.165, z: [1.62, 1.68], mat: bordeaux_lack}   # Pendel bordeaux, Krempe 0,33, Unterkante 1.62 [INT S. 12 B, S. 13/14]
+      - {c: [3.98, 0.8], r: 0.055, z: [1.68, 1.88], mat: bordeaux_lack}
+      - {c: [3.7, 0.95], r: 0.165, z: [1.85, 1.91], mat: bordeaux_lack}
+      - {c: [3.7, 0.95], r: 0.055, z: [1.91, 2.11], mat: bordeaux_lack}
+      - {c: [3.85, 1.1], r: 0.165, z: [2, 2.06], mat: bordeaux_lack}
+      - {c: [3.85, 1.1], r: 0.055, z: [2.06, 2.26], mat: bordeaux_lack}
+      - {c: [1.85, 5.68], r: 0.2, z: [0.88, 1.02], mat: keramik_weiss}   # Aufsatzbecken
+      - {c: [2.72, 3.75], r: 0.18, z: [0, 0.45], mat: bordeaux_lack}   # Runde 4: Nachttisch-Hocker bordeaux rechts [INT S. 15/16]
+    einbauten:
+      - {rect: [0, 0, 5.03, 5.936], z: [0.004, 0.012], mat: boden_parkett}   # Bodenbelag ueber dem Gelaende (FOK +-0,00 = Gelaende)
+      # Tueren: Eingang Eiche gestemmt [INT S. 16], Badtuer bordeaux [INT S. 10]
+      - {rect: [3.38, 5.976, 4.18, 6.016], z: [0, 2.03], mat: tuer_eiche}
+      - {rect: [2.545, 4.28, 2.585, 4.99], z: [0, 1.98], mat: bordeaux_lack}
+      # Runde 4: kein Stuck (Kunde). Nur schlichte Vorhangvoute an der Fensterwand, glatte Blende 14 cm, LED zum Vorhang [INT S. 12 D, S. 14]
+      - {rect: [0, 0.18, 5.03, 0.2], z: [3.24, 3.379], mat: creme_decke}
+      - {rect: [0.02, 0.02, 5.01, 0.05], z: [3.34, 3.36], mat: led_schwach}
+      # Bettwand: Eichenverkleidung bis 1.47 mit Lichtleiste (S. 15/16), Polster oliv ueber die ganze Wand (S. 16), Leuchten C
+      - {rect: [0, 3.99, 2.99, 4.036], z: [0, 1.47], mat: eiche_derenko}   # Runde 4: Oberkante 1,47 statt 1,25 [INT S. 15/16]
+      - {rect: [0, 3.986, 2.99, 4], z: [1.47, 1.49], mat: led}
+      - {rect: [3.124, 3.3, 3.17, 3.856], z: [0, 1.47], mat: eiche_derenko}   # Verkleidung am Trennwand-Arm [INT S. 12]
+      - {rect: [3.12, 3.3, 3.134, 3.856], z: [1.47, 1.49], mat: led}
+      - {rect: [0, 1.67, 0.046, 3.99], z: [0, 1.47], mat: eiche_derenko}   # Seitenwand ab y 1,67 [INT S. 15]
+      - {rect: [0.036, 1.67, 0.05, 3.99], z: [1.47, 1.49], mat: led}
+      # V2: Bettwand ueber der Verkleidung bis zur Decke Bordeaux Rot (Palette S. 6), Seitenwand ab y 2,09 [INT2 S. 15/16]
+      - {rect: [0, 4.03, 2.99, 4.036], z: [1.47, 3.379], mat: bordeaux_wand}
+      - {rect: [3.164, 3.3, 3.17, 3.856], z: [1.47, 3.379], mat: bordeaux_wand}
+      - {rect: [0, 2.09, 0.006, 4.03], z: [1.47, 3.379], mat: bordeaux_wand}
+      - {rect: [0.05, 3.95, 2.95, 3.99], z: [0.45, 1.07], mat: oliv_polster}   # Runde 4: Polster ueber die Bettwand, Oberkante 1,07 [INT S. 16]
+      - {rect: [0.65, 1.88, 2.45, 3.95], z: [0, 0.32], mat: bett_stoff}   # Bett 1,80 x 2,07 [INT S. 3]
+      - {rect: [0.68, 1.9, 2.42, 3.93], z: [0.32, 0.58], mat: bettwaesche}   # Oberkante Matratze 0,58 [INT S. 15/16]
+      - {rect: [0.06, 3.55, 0.58, 3.95], z: [0.3, 0.48], mat: eiche_derenko}   # Runde 4: Nachttisch links schwebend Eiche [INT S. 16]
+      - {rect: [0.45, 3.97, 0.53, 3.99], z: [1.18, 1.3], mat: schwarz}   # Gelenkleuchten C [INT S. 12, S. 16]
+      - {rect: [2.55, 3.97, 2.63, 3.99], z: [1.18, 1.3], mat: schwarz}
+      - {rect: [0.55, 3.8, 0.68, 3.88], z: [0.93, 1.03], mat: schwarz}
+      - {rect: [2.42, 3.8, 2.55, 3.88], z: [0.93, 1.03], mat: schwarz}
+      - {rect: [0.62, 3.96, 1.9, 3.985], z: [1.51, 2.47], mat: bild_abstrakt}   # Runde 4: Bild 1,28 x 0,96, links der Bettmitte [INT S. 16]
+      - {rect: [0.65, 1.33, 2.45, 1.71], z: [0, 0.46], mat: bank_streifen}   # Bank in Bettbreite, y 1,33 bis 1,71 [INT S. 3]
+      # Einbau-Garderobe [INT S. 3: 500 / 750 / 500, 585 tief; S. 13: Haengeteil, Nische mit Bank, offene Faecher]
+      - {rect: [4.445, 5.866, 5.03, 5.886], z: [0, 2.75], mat: eiche_derenko}   # Seitenwaende, Oberkante 2,75 (S. 13: 0,814 der Raumhoehe)
+      - {rect: [4.445, 5.286, 5.03, 5.306], z: [0, 2.75], mat: eiche_derenko}
+      - {rect: [4.445, 4.529, 5.03, 4.549], z: [0, 2.75], mat: eiche_derenko}
+      - {rect: [4.445, 4.038, 5.03, 4.058], z: [0, 2.75], mat: eiche_derenko}
+      - {rect: [4.445, 4.058, 5.03, 5.866], z: [2.64, 2.75], mat: eiche_derenko}   # Deckboden
+      - {rect: [4.5, 4.038, 5.03, 5.886], z: [0, 0.08], mat: schwarz}   # Sockel zurueckgesetzt
+      - {rect: [4.445, 5.306, 5.03, 5.866], z: [0.08, 0.12], mat: eiche_derenko}   # Haengeteil: Boden, Fach 2,07, Stange 1,92 [S. 13]
+      - {rect: [4.445, 5.306, 5.03, 5.866], z: [2.07, 2.1], mat: eiche_derenko}
+      - {rect: [4.445, 5.306, 5.03, 5.866], z: [2.05, 2.07], mat: led}
+      - {rect: [4.72, 5.306, 4.74, 5.866], z: [1.91, 1.93], mat: messing}
+      - {rect: [4.445, 4.549, 5.03, 5.286], z: [0, 0.4], mat: eiche_derenko}   # Nische mit Bank, Polster oliv, Faecher 2,04 und 2,33, Hakenleiste 1,78 [S. 13]
+      - {rect: [4.465, 4.569, 5.01, 5.266], z: [0.4, 0.48], mat: oliv_polster}
+      - {rect: [4.445, 4.549, 5.03, 5.286], z: [2.04, 2.07], mat: eiche_derenko}
+      - {rect: [4.445, 4.549, 5.03, 5.286], z: [2.02, 2.04], mat: led}
+      - {rect: [4.445, 4.549, 5.03, 5.286], z: [2.33, 2.36], mat: eiche_derenko}
+      - {rect: [5, 4.7, 5.03, 5.14], z: [1.76, 1.8], mat: messing}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [0.08, 0.12], mat: eiche_derenko}   # offene Faecher: Boeden 0,10 / 0,60 / 1,09 / 1,56 / 2,07 [S. 13, Verhaeltnis zur Raumhoehe]
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [0.58, 0.61], mat: eiche_derenko}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [0.565, 0.58], mat: led_schwach}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [1.07, 1.1], mat: eiche_derenko}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [1.055, 1.07], mat: led_schwach}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [1.54, 1.57], mat: eiche_derenko}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [1.525, 1.54], mat: led_schwach}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [2.05, 2.08], mat: eiche_derenko}
+      - {rect: [4.445, 4.058, 5.03, 4.529], z: [2.035, 2.05], mat: led_schwach}
+      # Kuechenzeile Eiche [INT S. 3 Skizze Derenko, S. 13]: Hochschrank 600 + 3 x 600 + Wange 16 = 2,416 (Grundlage 2,116), 585 tief,
+      # Arbeitsplatte 0,90, Fliesenspiegel bis 1,53,
+      # drei offene Borde mit Licht (1,53 / 1,88 / 2,27), Hochschrank 600 bis 2,75 mit Mikrowelle 1,58 bis 1,93
+      - {rect: [4.445, 1.622, 5.03, 3.438], z: [0.1, 0.86], mat: eiche_derenko}
+      - {rect: [4.5, 1.622, 5.03, 3.438], z: [0, 0.1], mat: schwarz}
+      - {rect: [4.415, 1.622, 5.03, 3.438], z: [0.86, 0.9], mat: marmor}   # Runde 4: Oberkante Arbeitsplatte 0,90 (Standard, S. 13/16)
+      - {rect: [5.01, 1.622, 5.03, 3.438], z: [0.9, 1.53], mat: fliese_bordeaux}   # V2: Rillenfliese bordeaux bis zum unteren Bord [INT2 S. 13]
+      - {rect: [4.78, 1.622, 5.03, 3.453], z: [1.53, 1.57], mat: eiche_derenko}
+      - {rect: [4.78, 1.622, 5.03, 3.438], z: [1.518, 1.53], mat: led}
+      - {rect: [4.78, 1.622, 5.03, 3.453], z: [1.88, 1.92], mat: eiche_derenko}
+      - {rect: [4.78, 1.622, 5.03, 3.438], z: [1.868, 1.88], mat: led}
+      - {rect: [4.78, 1.622, 5.03, 3.453], z: [2.27, 2.31], mat: eiche_derenko}
+      - {rect: [4.78, 1.622, 5.03, 3.438], z: [2.258, 2.27], mat: led}
+      - {rect: [4.445, 3.438, 5.03, 4.038], z: [0, 2.75], mat: eiche_derenko}   # Hochschrank 600 neben der Garderobe [INT2 S. 13]
+      - {rect: [4.435, 3.498, 4.445, 3.978], z: [1.58, 1.93], mat: schwarz}   # Mikrowelle (S. 13: 0,467 bis 0,58 der Raumhoehe)
+      - {rect: [4.62, 2.318, 4.96, 2.758], z: [0.895, 0.905], mat: spiegel}   # Spuele im mittleren 600er, Mitte 0,90 vom Hochschrank [INT2 S. 13]
+      - {rect: [4.52, 1.788, 4.98, 2.088], z: [0.9, 0.906], mat: schwarz}   # Kochfeld im 600er am Fensterende (Annahme, S. 13 zeigt keins)
+      # Essplatz [INT S. 13/14]: zwei Polsterstuehle olivgruen, Pendelkabel
+      - {rect: [3.02, 0.58, 3.48, 1.04], z: [0.4, 0.48], mat: oliv_polster}
+      - {rect: [2.98, 0.58, 3.06, 1.04], z: [0.48, 0.86], mat: oliv_polster}
+      - {rect: [4.16, 0.86, 4.4, 1.32], z: [0.4, 0.48], mat: oliv_polster}
+      - {rect: [4.36, 0.86, 4.42, 1.32], z: [0.48, 0.86], mat: oliv_polster}
+      - {rect: [3.975, 0.795, 3.985, 0.805], z: [1.88, 3.38], mat: schwarz}
+      - {rect: [3.695, 0.945, 3.705, 0.955], z: [2.11, 3.38], mat: schwarz}
+      - {rect: [3.845, 1.095, 3.855, 1.105], z: [2.26, 3.38], mat: schwarz}
+      # TV-Sideboard Nuss schwebend mit Bilderrahmen-TV [INT S. 14/15]
+      - {rect: [0.41, 0, 2.21, 0.485], z: [0.42, 0.94], mat: nuss}   # Runde 4: Unterkante 0,42, Oberkante 0,94 [INT S. 14/15]
+      - {rect: [0.59, 0, 2.06, 0.035], z: [1.36, 2.24], mat: tv_bild}   # Runde 4: 1,47 x 0,88 [INT S. 14]
+      # Vorhaenge Leinen mit bordeauxfarbenem Saum bis 0,46, bis unter die Voute [INT S. 14]
+      - {rect: [2.41, 0.04, 3.03, 0.16], z: [0.46, 3.24], mat: leinen}   # Runde 4: Breite 0,62 [S. 14]
+      - {rect: [2.4, 0.03, 3.04, 0.17], z: [0, 0.46], mat: bordeaux_stoff}
+      - {rect: [4.62, 0.04, 5.01, 0.16], z: [0.46, 3.24], mat: leinen}
+      - {rect: [4.61, 0.03, 5.02, 0.17], z: [0, 0.46], mat: bordeaux_stoff}
+      # Bad [INT S. 10, 15]: Feinsteinzeug beige, Decke und Band bordeaux (Palette), Waschtisch Holz gerillt, Messing
+      - {rect: [0, 4.136, 2.515, 5.936], z: [0.012, 0.018], mat: fliese_beige}
+      - {rect: [0, 4.136, 0.012, 5.936], z: [0, 1.2], mat: fliese_beige}
+      - {rect: [0, 5.924, 2.515, 5.936], z: [0, 1.2], mat: fliese_beige}
+      - {rect: [0, 4.136, 2.515, 4.148], z: [0, 1.2], mat: fliese_beige}
+      - {rect: [0, 4.136, 0.014, 5.036], z: [0, 2.32], mat: fliese_beige}   # Dusche 900 an der Westwand, Fliese bis 2,32 (S. 15: 0,687 der Raumhoehe)
+      - {rect: [0, 4.136, 0.85, 4.15], z: [0, 2.32], mat: fliese_beige}
+      - {rect: [0.85, 4.15, 0.86, 4.936], z: [0, 2.1], mat: glas}
+      - {rect: [0, 4.136, 2.515, 5.936], z: [3.37, 3.38], mat: bordeaux_decke}
+      - {rect: [0, 4.136, 0.016, 5.936], z: [2.75, 3.38], mat: bordeaux_decke}   # Runde 4: Wandband 0,63 (S. 15: 0,188 der Raumhoehe), kein Profil
+      - {rect: [0, 5.92, 2.515, 5.936], z: [2.75, 3.38], mat: bordeaux_decke}
+      - {rect: [0, 4.136, 2.515, 4.152], z: [2.75, 3.38], mat: bordeaux_decke}
+      - {rect: [2.499, 4.136, 2.515, 5.936], z: [2.75, 3.38], mat: bordeaux_decke}
+      - {rect: [0, 5.27, 0.55, 5.67], z: [0.38, 0.78], mat: keramik_weiss}   # WC 265 und 400 ab Gangwand [INT S. 3]
+      - {rect: [0, 5.35, 0.016, 5.59], z: [1, 1.15], mat: messing}
+      - {rect: [1.55, 5.45, 2.15, 5.936], z: [0.45, 0.85], mat: eiche_derenko}
+      - {rect: [1.53, 5.43, 2.17, 5.936], z: [0.85, 0.88], mat: fliese_beige}
+      - {rect: [1.83, 5.86, 1.87, 5.92], z: [0.88, 1.2], mat: messing}
+      - {rect: [1.58, 5.915, 2.12, 5.925], z: [1.25, 2.1], mat: spiegel}
+      - {rect: [0.38, 4.15, 0.44, 4.2], z: [0.9, 2.2], mat: messing}
+    leuchten:
+      - {pos: [3.98, 0.8, 1.59], w: 12}
+      - {pos: [3.7, 0.95, 1.82], w: 12}
+      - {pos: [3.85, 1.1, 1.97], w: 12}
+      - {pos: [0.62, 3.84, 0.95], w: 6}
+      - {pos: [2.48, 3.84, 0.95], w: 6}
+      - {pos: [1.60, 2.60, 3.25], w: 20}
+      - {pos: [3.70, 3.00, 3.25], w: 20}
+      - {pos: [3.80, 5.00, 3.25], w: 15}
+      - {pos: [4.75, 4.90, 1.85], w: 5}
+      - {pos: [1.20, 5.00, 3.20], w: 25}
+      - {pos: [0.45, 4.55, 3.20], w: 15}
+    material_ersatz: {innen_wand: creme_wand, decke: creme_decke}
+    objekt_ausblenden: [nb_hof, nb_shg]   # eigener Hoftrakt und Strassenhaus aus, Gartenstreifen (nb_garten) bleibt
+    light: spaetsommer
+    exposure: 1.4
+    kameras:
+      gesamt:  {pos: [4.15, 5.80], target: [3.2, 0.2], lens: 16, h: 1.45}             # Eingang, Blick zu Fenster und Essplatz, Kueche links, Trennwand und Bett rechts
+      bett:    {pos: [2.55, 0.30], target: [1.35, 4.0], lens: 18, h: 1.30}            # zwischen Sideboard und Vorhang, Bettwand
+      kueche:  {pos: [0.30, 0.65], target: [4.7, 3.2], lens: 18, h: 1.40}             # vor dem Sideboard, Kuechenzeile und Esstisch
+      bad:     {pos: [2.42, 4.25], target: [0.9, 5.9], lens: 16, h: 1.50, dz: 0.8}    # Badtuer, Waschtisch, WC, Dusche, Decke
+      kueche_fliesen: {pos: [2.70, 2.25], target: [5.03, 3.55], lens: 18, h: 1.40}   # V2: Kuechenzeile mit Fliesenspiegel, Garderobe hinten, Hochschrank rechts angeschnitten
+
+  # Gang Variante 2: Gestaltung [INT2 S. 11] unveraendert gegenueber 07.10.; Boden als Variante nach dem Titelbild [INT2 S. 1]
+  gang_v2:
+    plan: manuell
+    titel: Gang Noma Apartments EG, Variante 2, Terrazzo wie Variante 1 (Kunde 16.11.) [EIN S. 8, INT2 S. 11]
+    floor_z: 0.0
+    height: 2.92
+    fenster_stil: modern
+    drehung_grad: -83.56
+    ursprung_lokal: [11.3196, -18.5462]   # Hofrahmen a = -3,0, b = 6,64
+    slab_rect: [-0.2, -0.2, 24.2, 1.65]
+    walls:
+      - rect: [-0.2, -0.2, 24.2, 0.0]
+        quelle: "EIN S. 8, S. 15 Gang Suedwand; ANN Tuerraster 5 m (vereinfacht)"
+        openings: [{span: [2.0, 2.9], z: [0, 2.1], type: tuer}, {span: [7.0, 7.9], z: [0, 2.1], type: tuer}, {span: [12.0, 12.9], z: [0, 2.1], type: tuer}, {span: [17.0, 17.9], z: [0, 2.1], type: tuer}]
+      - rect: [-0.2, 1.45, 24.2, 1.65]
+        quelle: "EIN S. 8, S. 15 Gang Nordwand; ANN Breite 1,45 und Tuerraster 5 m"
+        openings: [{span: [4.5, 5.4], z: [0, 2.1], type: tuer}, {span: [9.5, 10.4], z: [0, 2.1], type: tuer}, {span: [14.5, 15.4], z: [0, 2.1], type: tuer}, {span: [19.5, 20.4], z: [0, 2.1], type: tuer}]
+      - rect: [-0.2, 0.0, 0.0, 1.45]
+        quelle: "ANN Gangende West"
+      - rect: [24.0, 0.0, 24.2, 1.45]
+        quelle: "EIN S. 15 Gangausgang zum Hof Ost; ANN Lage der Glastuer"
+        openings: [{span: [0.25, 1.20], z: [0.0, 2.40], type: glastuer}]
+    einbauten:
+      - {rect: [0.0, 0.0, 24.0, 1.45], z: [0.004, 0.012], mat: terrazzo, quelle: "INT2 S. 11 Terrazzo; Kunde 16.11. Gang Terrazzo in beiden Varianten"}   # Runde 6: Terrazzo statt Musterfliese (vorher zementfliese nach Titelbild S. 1)
+      - {rect: [2.0, -0.14, 2.9, -0.10], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [7.0, -0.14, 7.9, -0.10], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [12.0, -0.14, 12.9, -0.10], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [17.0, -0.14, 17.9, -0.10], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [4.5, 1.55, 5.4, 1.59], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [9.5, 1.55, 10.4, 1.59], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [14.5, 1.55, 15.4, 1.59], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [19.5, 1.55, 20.4, 1.59], z: [0, 2.08], mat: tuer_eiche}
+      - {rect: [0.0, 0.0, 24.0, 0.012], z: [0.0, 1.05], mat: sockel_beige}
+      - {rect: [0.0, 1.438, 24.0, 1.45], z: [0.0, 1.05], mat: sockel_beige}
+      - {rect: [-0.2, -0.2, 24.2, 1.65], z: [2.91, 2.92], mat: bordeaux_decke}
+      - {rect: [4.0, 0.0, 5.0, 0.03], z: [1.35, 1.95], mat: bild_abstrakt}
+      - {rect: [9.0, 0.0, 10.0, 0.03], z: [1.35, 1.95], mat: bild_abstrakt}
+      - {rect: [14.0, 0.0, 15.0, 0.03], z: [1.35, 1.95], mat: bild_abstrakt}
+      - {rect: [7.0, 1.42, 8.0, 1.45], z: [1.35, 1.95], mat: bild_abstrakt}
+      - {rect: [12.0, 1.42, 13.0, 1.45], z: [1.35, 1.95], mat: bild_abstrakt}
+      - {rect: [26.0, -3.0, 27.0, 4.5], z: [0.0, 3.2], mat: hecke}
+    zylinder:
+      - {c: [2.5, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [5.0, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [7.5, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [10.0, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [12.5, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [15.0, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [17.5, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [20.0, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+      - {c: [22.5, 0.72], r: 0.05, z: [2.82, 2.91], mat: schwarz}
+    leuchten:
+      - {pos: [2.5, 0.72, 2.75], w: 25}
+      - {pos: [5.0, 0.72, 2.75], w: 25}
+      - {pos: [7.5, 0.72, 2.75], w: 25}
+      - {pos: [10.0, 0.72, 2.75], w: 25}
+      - {pos: [12.5, 0.72, 2.75], w: 25}
+      - {pos: [15.0, 0.72, 2.75], w: 25}
+      - {pos: [17.5, 0.72, 2.75], w: 25}
+      - {pos: [20.0, 0.72, 2.75], w: 25}
+      - {pos: [22.5, 0.72, 2.75], w: 25}
+    material_ersatz: {innen_wand: creme_wand, decke: bordeaux_decke, boden_parkett: terrazzo}   # Runde 6: auch Laibungen der Wohnungstueren Terrazzo
+    objekt_ausblenden: [nb_hof, nb_top3, nb_top4, nb_shg]
+    light: spaetsommer
+    exposure: 1.6
+    kameras:
+      blick: {pos: [0.30, 0.42], target: [24.0, 0.85], lens: 18, h: 1.45}        # vom Gangende zur Glastuer
+
+  # Runde 6 (Kunde, Abstimmungsseite 16.11.2026): Muster-Apartment unter dem Pavillon Top 3 statt APT. 01 am Strassenhaus.
+  # APT. 06 [EIN S. 15]: Suedreihe, 28,91 m2 (Typ wie APT. 01 / Derenko Top 1), Hofrahmen a 5,49 bis 10,98 ganz unter Top 3
+  # (a 0 bis 11,95), Koten im Zimmer "ROK 3,34 RUK 3,14", Deckenspruenge 3,14/2,92 an den Trennwaenden zu APT. 05 und 07,
+  # Schnitt [EIN S. 23]: Apartment unter dem Pavillon RDUK +3,14. Grundriss spiegelbildlich zu APT. 01 (Bad im Osten), daher
+  # Derenko-Top-1 gespiegelt (x_neu = 5,03 - x_Derenko). Fenster zum Gartenstreifen, Breite 1,60 (Kunde), Lage nach INT S. 3.
+  # Hoehen der Einbauten absolut (Kunde): Anteil in den Ansichten x 3,22; Hochschrank und Garderobe 2,62. Kochfeld ohne Laden.
+  # apt01 / apt01_v2 bleiben als Referenz. Erzeugt mit scratchpad/noma/r6/apt/gen_apt06.py, Details interior_v2.md Abschnitt 7.
+  apt06_v1:
+    plan: manuell
+    titel: "Noma Apartment APT. 06 (Typ Derenko Top 1 gespiegelt), Variante 1 nach Mappe 07.10.2026 [EIN S. 15, S. 23, INT]"
+    quelle: "EIN S. 15 APT. 06 28,91 m2, ROK 3,34 RUK 3,14; EIN S. 23 RDUK +3,14 unter dem Pavillon; INT S. 3"
+    floor_z: 0.30                         # Rechenhoehe wie apt01 (Gelaendemodell ueber +-0,00)
+    height: 3.14                         # RDUK +3,14 unter Pavillon Top 3 [EIN S. 15, S. 23], keine abgehaengte Decke [BAB-A 3.10]
+    fenster_stil: modern
+    drehung_grad: -83.56                  # Hofrahmen
+    ursprung_lokal: [6.0479, -27.9216]    # Hofrahmen a = 5,725, b = 0,35: Innenecke Fensterwand / Wand zu APT. 05 [EIN S. 15]
+    slab_rect: [-0.25, -0.35, 5.28, 6.19]
+    walls:
+      - rect: [-0.25, -0.35, 5.28, 0]   # Fensterwand zum Gartenstreifen
+        quelle: "EIN S. 15 Aussenwand 0,35; INT S. 3"
+        openings: [{span: [0.3, 1.9], z: [0.9, 2.4], type: fenster, quelle: "Kunde 16.11. Breite 1,60 wie EIN S. 15 (160/150, FPH 0,90); Lage INT S. 3 (300 zur Kuechenwand)"}]
+      - rect: [5.03, 0, 5.28, 5.936]   # Wand zu APT. 07 (Badseite)
+        quelle: EIN S. 15 Wohnungstrennwand APT. 06/07
+      - rect: [-0.25, 0, 0, 5.936]   # Wand zu APT. 05 (Kuechenseite)
+        quelle: EIN S. 15 Wohnungstrennwand APT. 05/06
+      - rect: [-0.25, 5.936, 5.28, 6.186]   # Gangwand mit Eingangstuer
+        quelle: "EIN S. 15 Gangwand, Tuer 06 (90/200)"
+        openings: [{span: [0.8, 1.7], z: [0, 2.05], type: tuer, quelle: EIN S. 15 Tuer 06 90/200; INT S. 3}]
+      - rect: [2.04, 4.036, 5.03, 4.136]   # Badwand Richtung Eingang verlaengert
+        quelle: INT S. 3 Badwand bis zur Rundung; EIN S. 15 IW04a
+      - rect: [1.76, 3.3, 1.86, 3.856]   # Trennwand-Arm raumhoch
+        quelle: "INT S. 3, S. 16 Trennwand-Arm"
+      - rect: [2.415, 4.136, 2.515, 5.936]   # Badwand mit Badtuer
+        quelle: "INT S. 3 Bad 2,515; EIN S. 15 Bad 2,54"
+        openings: [{span: [4.236, 5.036], z: [0, 2], type: tuer, quelle: INT S. 3 Badtuer 800; EIN S. 15 80/200}]
+    boegen:
+      - {c: [2.04, 3.856], r: [0.18, 0.28], winkel: [90, 180], z: [0, 3.14], mat: innen_wand, quelle: "INT S. 3, S. 16 Trennwand-Rundung R 0,18 / 0,28"}
+      - {c: [2.04, 3.856], r: [0.134, 0.18], winkel: [90, 180], z: [0, 1.4], mat: eiche_derenko, quelle: INT S. 12 Verkleidung um die Rundung}
+      - {c: [2.04, 3.856], r: [0.13, 0.18], winkel: [90, 180], z: [1.4, 1.42], mat: led, quelle: INT S. 12 Leuchte D}
+    zylinder:
+      - {c: [0.07, 2.538], r: 0.015, z: [0.9, 1.2], mat: messing, quelle: INT S. 13 Armatur Messing}
+      - {c: [1.21, 0.916], r: 0.45, z: [0.72, 0.75], mat: hellblau, quelle: "INT S. 3 Tisch Ø 0,90; INT S. 13/14 hellblau"}
+      - {c: [1.21, 0.916], r: 0.17, z: [0, 0.72], mat: hellblau, quelle: INT S. 13/14}
+      - {c: [1.05, 0.8], r: 0.165, z: [1.54, 1.6], mat: bordeaux_lack, quelle: "INT S. 12 B Pendel, UK Anteil x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {c: [1.05, 0.8], r: 0.055, z: [1.6, 1.8], mat: bordeaux_lack, quelle: INT S. 12 B}
+      - {c: [1.33, 0.95], r: 0.165, z: [1.76, 1.82], mat: bordeaux_lack, quelle: "INT S. 12 B Pendel, UK Anteil x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {c: [1.33, 0.95], r: 0.055, z: [1.82, 2.02], mat: bordeaux_lack, quelle: INT S. 12 B}
+      - {c: [1.18, 1.1], r: 0.165, z: [1.91, 1.97], mat: bordeaux_lack, quelle: "INT S. 12 B Pendel, UK Anteil x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {c: [1.18, 1.1], r: 0.055, z: [1.97, 2.17], mat: bordeaux_lack, quelle: INT S. 12 B}
+      - {c: [3.18, 5.68], r: 0.2, z: [0.88, 1.02], mat: keramik_weiss, quelle: INT S. 10 Aufsatzbecken}
+      - {c: [2.31, 3.75], r: 0.18, z: [0, 0.45], mat: bordeaux_lack, quelle: INT S. 15/16 Hocker bordeaux}
+    einbauten:
+      - {rect: [0, 0, 5.03, 5.936], z: [0.004, 0.012], mat: boden_parkett, quelle: "INT S. 13, S. 15 Eiche Fischgraet; EIN S. 15 Zimmer und VR Parkett"}   # Zimmer und Vorraum: Eiche Fischgraet (Bad liegt darueber)
+      - {rect: [0.8, 5.936, 1.7, 5.996], z: [0.004, 0.012], mat: boden_parkett, quelle: EIN S. 15 VR Parkett; ANN Belagswechsel unter dem Tuerblatt}   # Eingangstuer: Parkett bis unter das Tuerblatt
+      - {rect: [0.8, 5.996, 1.7, 6.186], z: [0.004, 0.012], mat: terrazzo, quelle: INT S. 11 Gang Terrazzo; Kunde 16.11.; EIN S. 15 Gang Fliesen}   # Gangseite der Laibung: Terrazzo wie der Gang
+      - {rect: [2.465, 4.236, 2.515, 5.036], z: [0.012, 0.018], mat: fliese_beige, quelle: "INT S. 10, S. 15; ANN Belagswechsel unter dem Tuerblatt"}   # Badtuer: Fliese bis unter das Tuerblatt, danach Parkett
+      - {rect: [0.85, 5.976, 1.65, 6.016], z: [0, 2.03], mat: tuer_eiche, quelle: INT S. 16; BAB-A 3.4 Tuer 90 x 200}   # Eingangstuer Eiche gestemmt
+      - {rect: [2.445, 4.28, 2.485, 4.99], z: [0, 1.98], mat: bordeaux_lack, quelle: "INT S. 10, S. 15 Badtuer bordeaux; INT S. 3 Tuer 80"}
+      - {rect: [0, 0.18, 5.03, 0.2], z: [3, 3.139], mat: creme_decke, quelle: "INT S. 12 Leuchte D, S. 14; Kunde 15.11. kein Stuck"}   # Vorhangvoute glatt, 14 cm, ohne Profil
+      - {rect: [0.02, 0.02, 5.01, 0.05], z: [3.1, 3.12], mat: led_schwach, quelle: INT S. 12 Leuchte D}
+      - {rect: [2.04, 3.99, 5.03, 4.036], z: [0, 1.4], mat: eiche_derenko, quelle: "INT S. 15/16 Verkleidung Anteil 0,435 x 3,22; Kunde 16.11. Hoehen absolut"}   # Bettwandverkleidung Eiche bis 1,40
+      - {rect: [2.04, 3.986, 5.03, 4], z: [1.4, 1.42], mat: led, quelle: "INT S. 12 Leuchte D, S. 15"}
+      - {rect: [1.86, 3.3, 1.906, 3.856], z: [0, 1.4], mat: eiche_derenko, quelle: "INT S. 12, S. 16 Verkleidung am Trennwand-Arm"}
+      - {rect: [1.896, 3.3, 1.91, 3.856], z: [1.4, 1.42], mat: led, quelle: INT S. 12 Leuchte D}
+      - {rect: [4.984, 1.67, 5.03, 3.99], z: [0, 1.4], mat: eiche_derenko, quelle: "INT S. 15 Verkleidung Seitenwand ab y 1,67"}
+      - {rect: [4.98, 1.67, 4.994, 3.99], z: [1.4, 1.42], mat: led, quelle: INT S. 15}
+      - {rect: [2.08, 3.95, 4.98, 3.99], z: [0.45, 1.02], mat: oliv_polster, quelle: "INT S. 16 Polster Anteil 0,318 x 3,22; Kunde 16.11. Hoehen absolut"}   # Polster oliv ueber die ganze Bettwand
+      - {rect: [2.58, 1.88, 4.38, 3.95], z: [0, 0.32], mat: bett_stoff, quelle: "INT S. 3 Bett 1,80 x 2,07"}   # Bett 1,80 x 2,07
+      - {rect: [2.61, 1.9, 4.35, 3.93], z: [0.32, 0.58], mat: bettwaesche, quelle: "INT S. 15/16 Matratze OK 0,58 absolut"}
+      - {rect: [4.45, 3.55, 4.97, 3.95], z: [0.3, 0.48], mat: eiche_derenko, quelle: INT S. 16 Nachttisch schwebend}
+      - {rect: [4.5, 3.97, 4.58, 3.99], z: [1.12, 1.24], mat: schwarz, quelle: "INT S. 12 Leuchte C, S. 16"}
+      - {rect: [2.4, 3.97, 2.48, 3.99], z: [1.12, 1.24], mat: schwarz, quelle: "INT S. 12 Leuchte C, S. 16"}
+      - {rect: [4.35, 3.8, 4.48, 3.88], z: [0.93, 1.03], mat: schwarz, quelle: INT S. 12 Leuchte C}
+      - {rect: [2.48, 3.8, 2.61, 3.88], z: [0.93, 1.03], mat: schwarz, quelle: INT S. 12 Leuchte C}
+      - {rect: [3.13, 3.96, 4.41, 3.985], z: [1.44, 2.35], mat: bild_abstrakt, quelle: "INT S. 16 Bild Anteil x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {rect: [2.58, 1.33, 4.38, 1.71], z: [0, 0.46], mat: bank_streifen, quelle: INT S. 3 Bank in Bettbreite}
+      - {rect: [0, 5.866, 0.585, 5.886], z: [0, 2.62], mat: eiche_derenko, quelle: "INT S. 3, S. 13 Garderobe; Kunde 16.11. Hoehen absolut 2,62"}   # Garderobe Seitenwand, OK 2,62
+      - {rect: [0, 5.286, 0.585, 5.306], z: [0, 2.62], mat: eiche_derenko, quelle: "INT S. 3, S. 13 Garderobe; Kunde 16.11. Hoehen absolut 2,62"}   # Garderobe Seitenwand, OK 2,62
+      - {rect: [0, 4.529, 0.585, 4.549], z: [0, 2.62], mat: eiche_derenko, quelle: "INT S. 3, S. 13 Garderobe; Kunde 16.11. Hoehen absolut 2,62"}   # Garderobe Seitenwand, OK 2,62
+      - {rect: [0, 4.038, 0.585, 4.058], z: [0, 2.62], mat: eiche_derenko, quelle: "INT S. 3, S. 13 Garderobe; Kunde 16.11. Hoehen absolut 2,62"}   # Garderobe Seitenwand, OK 2,62
+      - {rect: [0, 4.058, 0.585, 5.866], z: [2.52, 2.62], mat: eiche_derenko, quelle: "INT S. 3, S. 13 Garderobe; Kunde 16.11. Hoehen absolut 2,62"}   # Garderobe Deckboden (Anteil 0,782 x 3,22)
+      - {rect: [0, 4.038, 0.53, 5.886], z: [0, 0.08], mat: schwarz, quelle: INT S. 13 Sockel zurueckgesetzt}
+      - {rect: [0, 5.306, 0.585, 5.866], z: [0.08, 0.12], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe Haengeteil Boden
+      - {rect: [0, 5.306, 0.585, 5.866], z: [1.97, 2], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe Haengeteil Fach
+      - {rect: [0, 5.306, 0.585, 5.866], z: [1.955, 1.97], mat: led, quelle: INT S. 12 Leuchte D}
+      - {rect: [0.29, 5.306, 0.31, 5.866], z: [1.82, 1.84], mat: messing, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {rect: [0, 4.549, 0.585, 5.286], z: [0, 0.4], mat: eiche_derenko, quelle: INT S. 13 Garderobe Nische mit Bank}
+      - {rect: [0.02, 4.569, 0.565, 5.266], z: [0.4, 0.48], mat: oliv_polster, quelle: "INT S. 13 Sitzpolster oliv; ANN Sitzhoehe 0,48"}
+      - {rect: [0, 4.549, 0.585, 5.286], z: [1.94, 1.97], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe Nische Fach
+      - {rect: [0, 4.549, 0.585, 5.286], z: [1.925, 1.94], mat: led, quelle: INT S. 12 Leuchte D}
+      - {rect: [0, 4.549, 0.585, 5.286], z: [2.22, 2.25], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe Nische Fach
+      - {rect: [0, 4.7, 0.03, 5.14], z: [1.68, 1.72], mat: messing, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {rect: [0, 4.058, 0.585, 4.529], z: [0.08, 0.12], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe offene Faecher
+      - {rect: [0, 4.058, 0.585, 4.529], z: [0.55, 0.58], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe offenes Fach
+      - {rect: [0, 4.058, 0.585, 4.529], z: [0.535, 0.55], mat: led_schwach, quelle: INT S. 12 Leuchte D}
+      - {rect: [0, 4.058, 0.585, 4.529], z: [1.02, 1.05], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe offenes Fach
+      - {rect: [0, 4.058, 0.585, 4.529], z: [1.005, 1.02], mat: led_schwach, quelle: INT S. 12 Leuchte D}
+      - {rect: [0, 4.058, 0.585, 4.529], z: [1.47, 1.5], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe offenes Fach
+      - {rect: [0, 4.058, 0.585, 4.529], z: [1.455, 1.47], mat: led_schwach, quelle: INT S. 12 Leuchte D}
+      - {rect: [0, 4.058, 0.585, 4.529], z: [1.95, 1.98], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe offenes Fach
+      - {rect: [0, 4.058, 0.585, 4.529], z: [1.935, 1.95], mat: led_schwach, quelle: INT S. 12 Leuchte D}
+      - {rect: [0, 2.238, 0.585, 4.038], z: [0.1, 0.86], mat: eiche_derenko, quelle: "INT S. 13 Kuechenzeile; INT S. 3 Skizze 2,42; Kunde 16.11."}   # Kuechenzeile Unterschraenke 3 x 600
+      - {rect: [0, 2.238, 0.53, 4.038], z: [0, 0.1], mat: schwarz, quelle: INT S. 13 Sockel mit LED}
+      - {rect: [0, 2.238, 0.615, 4.038], z: [0.86, 0.9], mat: marmor, quelle: "INT S. 13 Arbeitsplatte, OK 0,90 [INT S. 16]"}
+      - {rect: [0, 2.238, 0.02, 4.038], z: [0.9, 1.45], mat: fliese_muster, quelle: INT S. 13 Karofliese bis zum unteren Bord; Kunde 16.11. Hoehen absolut}   # Fliesenspiegel Karo bis 1,45
+      - {rect: [0, 1.622, 0.585, 2.238], z: [0, 2.62], mat: eiche_derenko, quelle: "INT S. 13 Hochschrank am Fensterende; Kunde 16.11. Hoehen absolut 2,62"}   # Hochschrank 600, OK 2,62
+      - {rect: [0.585, 1.682, 0.595, 2.178], z: [1.5, 1.84], mat: schwarz, quelle: "INT S. 13 Mikrowelle Anteil 0,467 bis 0,58 x 3,22"}
+      - {rect: [0.07, 2.318, 0.41, 2.758], z: [0.895, 0.905], mat: spiegel, quelle: "INT S. 13 Spuele 0,30 neben dem Hochschrank"}
+      - {rect: [0.05, 3.588, 0.51, 3.888], z: [0.9, 0.906], mat: schwarz, quelle: INT S. 13 und S. 3 Kochfeld neben der Garderobe; Kunde 16.11. darunter Drehtuer statt Laden}   # Kochfeld 2 Zonen im 600er neben der Garderobe, darunter glatte Drehtuer (keine Laden)
+      - {rect: [0.585, 2.836, 0.589, 2.84], z: [0.1, 0.86], mat: schwarz, quelle: INT S. 13 Frontteilung 600}
+      - {rect: [0.585, 3.436, 0.589, 3.44], z: [0.1, 0.86], mat: schwarz, quelle: INT S. 13 Frontteilung 600}
+      - {rect: [0.585, 2.238, 0.589, 2.242], z: [0, 2.62], mat: schwarz, quelle: INT S. 13 Fuge Hochschrank}
+      - {rect: [0.585, 1.622, 0.589, 2.238], z: [0.86, 0.864], mat: schwarz, quelle: INT S. 13 Fuge Hochschrank}
+      - {rect: [0.585, 1.622, 0.59, 4.038], z: [0.8, 0.812], mat: hellblau, quelle: INT S. 13 Detail Kueche Griffleiste hellblau}   # Griffleiste hellblau ueber alle Fronten
+      - {rect: [0, 2.238, 0.25, 4.038], z: [1.45, 1.49], mat: eiche_derenko, quelle: "INT S. 13 Bord Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # offenes Bord
+      - {rect: [0, 2.238, 0.25, 4.038], z: [1.438, 1.45], mat: led, quelle: INT S. 12 Leuchte D}
+      - {rect: [0, 2.238, 0.25, 4.038], z: [1.79, 1.83], mat: eiche_derenko, quelle: "INT S. 13 Bord Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # offenes Bord
+      - {rect: [0, 2.238, 0.25, 4.038], z: [1.778, 1.79], mat: led, quelle: INT S. 12 Leuchte D}
+      - {rect: [0, 2.238, 0.25, 4.038], z: [2.16, 2.2], mat: eiche_derenko, quelle: "INT S. 13 Bord Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # offenes Bord
+      - {rect: [0, 2.238, 0.25, 4.038], z: [2.148, 2.16], mat: led, quelle: INT S. 12 Leuchte D}
+      - {rect: [1.55, 0.58, 2.01, 1.04], z: [0.4, 0.48], mat: oliv_polster, quelle: INT S. 13/14 Stuhl oliv}
+      - {rect: [1.97, 0.58, 2.05, 1.04], z: [0.48, 0.86], mat: oliv_polster, quelle: INT S. 13/14 Stuhl oliv}
+      - {rect: [0.63, 0.86, 0.87, 1.32], z: [0.4, 0.48], mat: oliv_polster, quelle: INT S. 13/14 Stuhl oliv}
+      - {rect: [0.61, 0.86, 0.67, 1.32], z: [0.48, 0.86], mat: oliv_polster, quelle: INT S. 13/14 Stuhl oliv}
+      - {rect: [1.045, 0.795, 1.055, 0.805], z: [1.8, 3.14], mat: schwarz, quelle: INT S. 12 B Pendelkabel}
+      - {rect: [1.325, 0.945, 1.335, 0.955], z: [2.02, 3.14], mat: schwarz, quelle: INT S. 12 B Pendelkabel}
+      - {rect: [1.175, 1.095, 1.185, 1.105], z: [2.17, 3.14], mat: schwarz, quelle: INT S. 12 B Pendelkabel}
+      - {rect: [2.82, 0, 4.62, 0.485], z: [0.42, 0.94], mat: nuss, quelle: "INT S. 3 Sideboard 1800 x 485; INT S. 14/15 absolut 0,42 bis 0,94"}   # TV-Sideboard Nuss schwebend
+      - {rect: [2.97, 0, 4.44, 0.035], z: [1.3, 2.13], mat: tv_bild, quelle: "INT S. 14 TV-Rahmen Anteil x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {rect: [1.9, 0.04, 2.52, 0.16], z: [0.46, 3], mat: leinen, quelle: "INT S. 14 Vorhang 0,62 neben dem Fenster"}
+      - {rect: [1.89, 0.03, 2.53, 0.17], z: [0, 0.46], mat: bordeaux_stoff, quelle: INT S. 14 Saum bordeaux}
+      - {rect: [0.02, 0.04, 0.41, 0.16], z: [0.46, 3], mat: leinen, quelle: INT S. 14 Vorhang}
+      - {rect: [0.01, 0.03, 0.42, 0.17], z: [0, 0.46], mat: bordeaux_stoff, quelle: INT S. 14 Saum bordeaux}
+      - {rect: [2.515, 4.136, 5.03, 5.936], z: [0.012, 0.018], mat: fliese_beige, quelle: "INT S. 10, S. 15 Feinsteinzeug beige"}   # Badboden Fliese
+      - {rect: [5.018, 4.136, 5.03, 5.936], z: [0, 1.2], mat: fliese_beige, quelle: "INT S. 10, S. 15 Feinsteinzeug beige"}
+      - {rect: [2.515, 5.924, 5.03, 5.936], z: [0, 1.2], mat: fliese_beige, quelle: "INT S. 10, S. 15 Feinsteinzeug beige"}
+      - {rect: [2.515, 4.136, 5.03, 4.148], z: [0, 1.2], mat: fliese_beige, quelle: "INT S. 10, S. 15 Feinsteinzeug beige"}
+      - {rect: [5.016, 4.136, 5.03, 5.036], z: [0, 2.21], mat: fliese_beige, quelle: "INT S. 15 Duschfliese Anteil 0,687 x 3,22; INT S. 3 Dusche 900"}
+      - {rect: [4.18, 4.136, 5.03, 4.15], z: [0, 2.21], mat: fliese_beige, quelle: INT S. 15}
+      - {rect: [4.17, 4.15, 4.18, 4.936], z: [0, 2.1], mat: glas, quelle: "INT S. 3 Duschtrennwand; ANN Hoehe 2,10"}
+      - {rect: [2.515, 4.136, 5.03, 5.936], z: [3.13, 3.14], mat: bordeaux_decke, quelle: "INT S. 15 Baddecke bordeaux; INT S. 6 Palette #5C1727"}
+      - {rect: [5.014, 4.136, 5.03, 5.936], z: [2.61, 3.14], mat: bordeaux_decke, quelle: "INT S. 15 Band Anteil 0,188, Unterkante 0,812 x 3,22; Kunde 16.11. Hoehen absolut"}   # Badband bordeaux ab 2,61
+      - {rect: [2.515, 5.92, 5.03, 5.936], z: [2.61, 3.14], mat: bordeaux_decke, quelle: "INT S. 15 Band Anteil 0,188, Unterkante 0,812 x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {rect: [2.515, 4.136, 5.03, 4.152], z: [2.61, 3.14], mat: bordeaux_decke, quelle: "INT S. 15 Band Anteil 0,188, Unterkante 0,812 x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {rect: [2.515, 4.136, 2.531, 5.936], z: [2.61, 3.14], mat: bordeaux_decke, quelle: "INT S. 15 Band Anteil 0,188, Unterkante 0,812 x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {rect: [4.48, 5.27, 5.03, 5.67], z: [0.38, 0.78], mat: keramik_weiss, quelle: INT S. 3 WC 265 und 400 ab Gangwand}
+      - {rect: [5.014, 5.35, 5.03, 5.59], z: [1, 1.15], mat: messing, quelle: INT S. 10 Druecker Messing}
+      - {rect: [2.88, 5.45, 3.48, 5.936], z: [0.45, 0.85], mat: eiche_derenko, quelle: INT S. 3 Waschtisch 600 x 485; INT S. 10 Holz gerillt}
+      - {rect: [2.86, 5.43, 3.5, 5.936], z: [0.85, 0.88], mat: fliese_beige, quelle: INT S. 10}
+      - {rect: [3.16, 5.86, 3.2, 5.92], z: [0.88, 1.2], mat: messing, quelle: INT S. 10 Armatur Messing}
+      - {rect: [2.91, 5.915, 3.45, 5.925], z: [1.25, 2.1], mat: spiegel, quelle: INT S. 10 Spiegel}
+      - {rect: [4.59, 4.15, 4.65, 4.2], z: [0.9, 2.2], mat: messing, quelle: INT S. 10 Brausestange Messing}
+    leuchten:
+      - {pos: [1.05, 0.8, 1.51], w: 12, quelle: INT S. 12 B Pendel}
+      - {pos: [1.33, 0.95, 1.73], w: 12, quelle: INT S. 12 B Pendel}
+      - {pos: [1.18, 1.1, 1.88], w: 12, quelle: INT S. 12 B Pendel}
+      - {pos: [4.41, 3.84, 0.95], w: 6, quelle: INT S. 12 C}
+      - {pos: [2.55, 3.84, 0.95], w: 6, quelle: INT S. 12 C}
+      - {pos: [3.43, 2.6, 3.01], w: 20, quelle: INT S. 12 A Deckenspot}
+      - {pos: [1.33, 3, 3.01], w: 20, quelle: INT S. 12 A Deckenspot}
+      - {pos: [1.23, 5, 3.01], w: 15, quelle: INT S. 12 A Deckenspot}
+      - {pos: [0.28, 4.9, 1.8], w: 5, quelle: INT S. 12 E Garderobenspot}
+      - {pos: [3.83, 5, 2.96], w: 25, quelle: INT S. 12 A Bad}
+      - {pos: [4.58, 4.55, 2.96], w: 15, quelle: INT S. 12 A Dusche}
+    material_ersatz: {innen_wand: creme_wand, decke: creme_decke}
+    objekt_ausblenden: [nb_hof, nb_shg, nb_top3]   # Hoftrakt, Strassenhaus und Pavillon Top 3 aus (Pavillon-Unterkante +3,38 ragt sonst in die Decke der Rechenhoehe), Gartenstreifen (nb_garten) bleibt
+    light: spaetsommer
+    exposure: 1.4
+    kameras:
+      gesamt: {pos: [0.88, 5.8], target: [1.83, 0.2], lens: 16, h: 1.45, moebelplan: "right side along the wall: built-in oak wardrobe up to 2.62 m (open shelves with LED, niche with olive-green seat cushion and coat hooks, hanging section with rail), then oak kitchen run along the wall, from the entrance towards the window: wardrobe, base unit with a small 2-zone induction hob and a plain hinged door below it (no drawers under the hob), base unit with door, base unit with sink and brass tap, oak tall cabinet 2.62 m with built-in microwave at the window end; splashback of square cream, light-blue and terracotta tiles up to the lowest shelf, three open oak shelves with LED strips, thin light-blue handle groove along the fronts. Back centre: window wall with the window right of centre, linen curtains, round light-blue pedestal table with two olive-green chairs and three bordeaux pendant lamps. Left: partition wall with rounded corner, behind it the double bed 1.80 m against the bed wall with oak wall panelling up to 1.40 m, LED line on top and an olive upholstered headboard band; seen from the foot of the bed a floating oak night shelf on the right and a round bordeaux stool on the left, striped bench at the foot end, abstract painting above the bed; wall above the panelling warm cream. Left foreground: bordeaux bathroom door. Floor in the room: oak herringbone parquet."}   # Eingang, Blick zu Fenster und Essplatz, Kueche rechts, Trennwand und Bett links
+      bett: {pos: [2.67, 0.3], target: [3.68, 4], lens: 18, h: 1.3, moebelplan: "centre: double bed 1.80 m against the bed wall with oak wall panelling up to 1.40 m, LED line on top and an olive upholstered headboard band; seen from the foot of the bed a floating oak night shelf on the right and a round bordeaux stool on the left, striped bench at the foot end, abstract painting above the bed; wall above the panelling warm cream. Left: partition wall with rounded corner and oak panelling, wardrobe behind it. Right: side wall with oak panelling. Camera stands at the TV sideboard by the window. Floor in the room: oak herringbone parquet."}   # zwischen Sideboard und Vorhang, Bettwand
+      kueche: {pos: [4.73, 0.65], target: [0.33, 3.2], lens: 18, h: 1.4, moebelplan: "view from the TV sideboard across the room: back wall oak kitchen run along the wall, from the entrance towards the window: wardrobe, base unit with a small 2-zone induction hob and a plain hinged door below it (no drawers under the hob), base unit with door, base unit with sink and brass tap, oak tall cabinet 2.62 m with built-in microwave at the window end; splashback of square cream, light-blue and terracotta tiles up to the lowest shelf, three open oak shelves with LED strips, thin light-blue handle groove along the fronts; back right the built-in oak wardrobe up to 2.62 m (open shelves with LED, niche with olive-green seat cushion and coat hooks, hanging section with rail). Front left the round light-blue table with two olive-green chairs and three bordeaux pendants, window with linen curtain on the left. Right: partition wall with rounded corner. Floor in the room: oak herringbone parquet."}   # vor dem Sideboard, Kuechenzeile und Esstisch
+      bad: {pos: [2.61, 4.25], target: [4.13, 5.9], lens: 16, h: 1.5, dz: 0.8, moebelplan: "bathroom: grooved oak vanity with round countertop basin and brass tap on the back wall, mirror above; WC on the right wall; walk-in shower with glass screen and beige tiles up to 2.21 m in the right foreground; ceiling and upper wall band matte bordeaux #5C1727. Floor: beige porcelain tiles (no wood, no herringbone in the bathroom)"}   # Badtuer, Waschtisch, WC, Dusche, Decke
+      # Runde 10 (Nutzer 22.11.2026: "den Plan des Apartments praezise umsetzen, verschiedene Winkel und Stimmung"):
+      fenster_gegenlicht: {pos: [4.55, 3.40], target: [0.60, 0.35], lens: 18, h: 1.35}          # aus der Bettecke diagonal zum Fenster mit Essplatz, Gegenlicht
+      eingang_tiefe: {pos: [1.25, 5.70], target: [1.10, 0.00], lens: 20, h: 1.50}              # von der Wohnungstuer durch den ganzen Raum zum Fenster
+      essplatz: {pos: [2.30, 2.00], target: [0.70, 0.55], lens: 26, h: 1.25}                   # runder Tisch, Pendel, Vorhang
+      bett_diagonal: {pos: [1.55, 1.70], target: [4.40, 3.70], lens: 22, h: 1.20}              # von der Kuechenseite auf Bett und Paneel
+      gesamt_morgen: {pos: [0.88, 5.80], target: [1.83, 0.20], lens: 16, h: 1.45, light: morgen, exposure: 1.2}
+      gesamt_abend: {pos: [0.88, 5.80], target: [1.83, 0.20], lens: 16, h: 1.45, light: blaue_stunde, exposure: 2.4}
+      bett_abend: {pos: [2.67, 0.30], target: [3.68, 4.00], lens: 18, h: 1.30, light: blaue_stunde, exposure: 2.4}
+
+  apt06_v2:
+    plan: manuell
+    titel: "Noma Apartment APT. 06 (Typ Derenko Top 1 gespiegelt), Variante 2 nach Mappe 28.10.2026 [EIN S. 15, S. 23, INT2]"
+    quelle: "EIN S. 15 APT. 06 28,91 m2, ROK 3,34 RUK 3,14; EIN S. 23 RDUK +3,14 unter dem Pavillon; INT S. 3"
+    floor_z: 0.30                         # Rechenhoehe wie apt01 (Gelaendemodell ueber +-0,00)
+    height: 3.14                         # RDUK +3,14 unter Pavillon Top 3 [EIN S. 15, S. 23], keine abgehaengte Decke [BAB-A 3.10]
+    fenster_stil: modern
+    drehung_grad: -83.56                  # Hofrahmen
+    ursprung_lokal: [6.0479, -27.9216]    # Hofrahmen a = 5,725, b = 0,35: Innenecke Fensterwand / Wand zu APT. 05 [EIN S. 15]
+    slab_rect: [-0.25, -0.35, 5.28, 6.19]
+    walls:
+      - rect: [-0.25, -0.35, 5.28, 0]   # Fensterwand zum Gartenstreifen
+        quelle: "EIN S. 15 Aussenwand 0,35; INT S. 3"
+        openings: [{span: [0.3, 1.9], z: [0.9, 2.4], type: fenster, quelle: "Kunde 16.11. Breite 1,60 wie EIN S. 15 (160/150, FPH 0,90); Lage INT S. 3 (300 zur Kuechenwand)"}]
+      - rect: [5.03, 0, 5.28, 5.936]   # Wand zu APT. 07 (Badseite)
+        quelle: EIN S. 15 Wohnungstrennwand APT. 06/07
+      - rect: [-0.25, 0, 0, 5.936]   # Wand zu APT. 05 (Kuechenseite)
+        quelle: EIN S. 15 Wohnungstrennwand APT. 05/06
+      - rect: [-0.25, 5.936, 5.28, 6.186]   # Gangwand mit Eingangstuer
+        quelle: "EIN S. 15 Gangwand, Tuer 06 (90/200)"
+        openings: [{span: [0.8, 1.7], z: [0, 2.05], type: tuer, quelle: EIN S. 15 Tuer 06 90/200; INT S. 3}]
+      - rect: [2.04, 4.036, 5.03, 4.136]   # Badwand Richtung Eingang verlaengert
+        quelle: INT S. 3 Badwand bis zur Rundung; EIN S. 15 IW04a
+      - rect: [1.76, 3.3, 1.86, 3.856]   # Trennwand-Arm raumhoch
+        quelle: "INT S. 3, S. 16 Trennwand-Arm"
+      - rect: [2.415, 4.136, 2.515, 5.936]   # Badwand mit Badtuer
+        quelle: "INT S. 3 Bad 2,515; EIN S. 15 Bad 2,54"
+        openings: [{span: [4.236, 5.036], z: [0, 2], type: tuer, quelle: INT S. 3 Badtuer 800; EIN S. 15 80/200}]
+    boegen:
+      - {c: [2.04, 3.856], r: [0.18, 0.28], winkel: [90, 180], z: [0, 3.14], mat: innen_wand, quelle: "INT S. 3, S. 16 Trennwand-Rundung R 0,18 / 0,28"}
+      - {c: [2.04, 3.856], r: [0.134, 0.18], winkel: [90, 180], z: [0, 1.4], mat: eiche_derenko, quelle: INT S. 12 Verkleidung um die Rundung}
+      - {c: [2.04, 3.856], r: [0.13, 0.18], winkel: [90, 180], z: [1.4, 1.42], mat: led, quelle: INT S. 12 Leuchte D}
+      - {c: [2.04, 3.856], r: [0.176, 0.18], winkel: [90, 180], z: [1.42, 3.139], mat: bordeaux_wand, quelle: INT2 S. 16}
+    zylinder:
+      - {c: [0.07, 2.538], r: 0.015, z: [0.9, 1.2], mat: messing, quelle: INT S. 13 Armatur Messing}
+      - {c: [1.21, 0.916], r: 0.45, z: [0.72, 0.75], mat: hellblau, quelle: "INT S. 3 Tisch Ø 0,90; INT S. 13/14 hellblau"}
+      - {c: [1.21, 0.916], r: 0.17, z: [0, 0.72], mat: hellblau, quelle: INT S. 13/14}
+      - {c: [1.05, 0.8], r: 0.165, z: [1.54, 1.6], mat: bordeaux_lack, quelle: "INT S. 12 B Pendel, UK Anteil x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {c: [1.05, 0.8], r: 0.055, z: [1.6, 1.8], mat: bordeaux_lack, quelle: INT S. 12 B}
+      - {c: [1.33, 0.95], r: 0.165, z: [1.76, 1.82], mat: bordeaux_lack, quelle: "INT S. 12 B Pendel, UK Anteil x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {c: [1.33, 0.95], r: 0.055, z: [1.82, 2.02], mat: bordeaux_lack, quelle: INT S. 12 B}
+      - {c: [1.18, 1.1], r: 0.165, z: [1.91, 1.97], mat: bordeaux_lack, quelle: "INT S. 12 B Pendel, UK Anteil x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {c: [1.18, 1.1], r: 0.055, z: [1.97, 2.17], mat: bordeaux_lack, quelle: INT S. 12 B}
+      - {c: [3.18, 5.68], r: 0.2, z: [0.88, 1.02], mat: keramik_weiss, quelle: INT S. 10 Aufsatzbecken}
+      - {c: [2.31, 3.75], r: 0.18, z: [0, 0.45], mat: bordeaux_lack, quelle: INT S. 15/16 Hocker bordeaux}
+    einbauten:
+      - {rect: [0, 0, 5.03, 5.936], z: [0.004, 0.012], mat: boden_parkett, quelle: "INT2 S. 13, S. 15 Eiche Fischgraet; EIN S. 15 Zimmer und VR Parkett"}   # Zimmer und Vorraum: Eiche Fischgraet (Bad liegt darueber)
+      - {rect: [0.8, 5.936, 1.7, 5.996], z: [0.004, 0.012], mat: boden_parkett, quelle: EIN S. 15 VR Parkett; ANN Belagswechsel unter dem Tuerblatt}   # Eingangstuer: Parkett bis unter das Tuerblatt
+      - {rect: [0.8, 5.996, 1.7, 6.186], z: [0.004, 0.012], mat: terrazzo, quelle: INT S. 11 Gang Terrazzo; Kunde 16.11.; EIN S. 15 Gang Fliesen}   # Gangseite der Laibung: Terrazzo wie der Gang
+      - {rect: [2.465, 4.236, 2.515, 5.036], z: [0.012, 0.018], mat: fliese_beige, quelle: "INT S. 10, S. 15; ANN Belagswechsel unter dem Tuerblatt"}   # Badtuer: Fliese bis unter das Tuerblatt, danach Parkett
+      - {rect: [0.85, 5.976, 1.65, 6.016], z: [0, 2.03], mat: tuer_eiche, quelle: INT S. 16; BAB-A 3.4 Tuer 90 x 200}   # Eingangstuer Eiche gestemmt
+      - {rect: [2.445, 4.28, 2.485, 4.99], z: [0, 1.98], mat: bordeaux_lack, quelle: "INT S. 10, S. 15 Badtuer bordeaux; INT S. 3 Tuer 80"}
+      - {rect: [0, 0.18, 5.03, 0.2], z: [3, 3.139], mat: creme_decke, quelle: "INT S. 12 Leuchte D, S. 14; Kunde 15.11. kein Stuck"}   # Vorhangvoute glatt, 14 cm, ohne Profil
+      - {rect: [0.02, 0.02, 5.01, 0.05], z: [3.1, 3.12], mat: led_schwach, quelle: INT S. 12 Leuchte D}
+      - {rect: [2.04, 3.99, 5.03, 4.036], z: [0, 1.4], mat: eiche_derenko, quelle: "INT S. 15/16 Verkleidung Anteil 0,435 x 3,22; Kunde 16.11. Hoehen absolut"}   # Bettwandverkleidung Eiche bis 1,40
+      - {rect: [2.04, 3.986, 5.03, 4], z: [1.4, 1.42], mat: led, quelle: "INT S. 12 Leuchte D, S. 15"}
+      - {rect: [1.86, 3.3, 1.906, 3.856], z: [0, 1.4], mat: eiche_derenko, quelle: "INT S. 12, S. 16 Verkleidung am Trennwand-Arm"}
+      - {rect: [1.896, 3.3, 1.91, 3.856], z: [1.4, 1.42], mat: led, quelle: INT S. 12 Leuchte D}
+      - {rect: [4.984, 1.67, 5.03, 3.99], z: [0, 1.4], mat: eiche_derenko, quelle: "INT S. 15 Verkleidung Seitenwand ab y 1,67"}
+      - {rect: [4.98, 1.67, 4.994, 3.99], z: [1.4, 1.42], mat: led, quelle: INT S. 15}
+      - {rect: [2.04, 4.03, 5.03, 4.036], z: [1.42, 3.139], mat: bordeaux_wand, quelle: "INT2 S. 15/16 Bettwand bordeaux; INT2 S. 6 Palette #5C1727"}   # V2 Bettwand ueber der Verkleidung bis zur Decke
+      - {rect: [1.86, 3.3, 1.866, 3.856], z: [1.42, 3.139], mat: bordeaux_wand, quelle: INT2 S. 16}
+      - {rect: [5.024, 2.09, 5.03, 4.03], z: [1.42, 3.139], mat: bordeaux_wand, quelle: "INT2 S. 15 Seitenwand ab rund 2,10 von der Fensterwand"}
+      - {rect: [2.08, 3.95, 4.98, 3.99], z: [0.45, 1.02], mat: oliv_polster, quelle: "INT S. 16 Polster Anteil 0,318 x 3,22; Kunde 16.11. Hoehen absolut"}   # Polster oliv ueber die ganze Bettwand
+      - {rect: [2.58, 1.88, 4.38, 3.95], z: [0, 0.32], mat: bett_stoff, quelle: "INT S. 3 Bett 1,80 x 2,07"}   # Bett 1,80 x 2,07
+      - {rect: [2.61, 1.9, 4.35, 3.93], z: [0.32, 0.58], mat: bettwaesche, quelle: "INT S. 15/16 Matratze OK 0,58 absolut"}
+      - {rect: [4.45, 3.55, 4.97, 3.95], z: [0.3, 0.48], mat: eiche_derenko, quelle: INT S. 16 Nachttisch schwebend}
+      - {rect: [4.5, 3.97, 4.58, 3.99], z: [1.12, 1.24], mat: schwarz, quelle: "INT S. 12 Leuchte C, S. 16"}
+      - {rect: [2.4, 3.97, 2.48, 3.99], z: [1.12, 1.24], mat: schwarz, quelle: "INT S. 12 Leuchte C, S. 16"}
+      - {rect: [4.35, 3.8, 4.48, 3.88], z: [0.93, 1.03], mat: schwarz, quelle: INT S. 12 Leuchte C}
+      - {rect: [2.48, 3.8, 2.61, 3.88], z: [0.93, 1.03], mat: schwarz, quelle: INT S. 12 Leuchte C}
+      - {rect: [3.13, 3.96, 4.41, 3.985], z: [1.44, 2.35], mat: bild_abstrakt, quelle: "INT S. 16 Bild Anteil x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {rect: [2.58, 1.33, 4.38, 1.71], z: [0, 0.46], mat: bank_streifen, quelle: INT S. 3 Bank in Bettbreite}
+      - {rect: [0, 5.866, 0.585, 5.886], z: [0, 2.62], mat: eiche_derenko, quelle: "INT S. 3, S. 13 Garderobe; Kunde 16.11. Hoehen absolut 2,62"}   # Garderobe Seitenwand, OK 2,62
+      - {rect: [0, 5.286, 0.585, 5.306], z: [0, 2.62], mat: eiche_derenko, quelle: "INT S. 3, S. 13 Garderobe; Kunde 16.11. Hoehen absolut 2,62"}   # Garderobe Seitenwand, OK 2,62
+      - {rect: [0, 4.529, 0.585, 4.549], z: [0, 2.62], mat: eiche_derenko, quelle: "INT S. 3, S. 13 Garderobe; Kunde 16.11. Hoehen absolut 2,62"}   # Garderobe Seitenwand, OK 2,62
+      - {rect: [0, 4.038, 0.585, 4.058], z: [0, 2.62], mat: eiche_derenko, quelle: "INT S. 3, S. 13 Garderobe; Kunde 16.11. Hoehen absolut 2,62"}   # Garderobe Seitenwand, OK 2,62
+      - {rect: [0, 4.058, 0.585, 5.866], z: [2.52, 2.62], mat: eiche_derenko, quelle: "INT S. 3, S. 13 Garderobe; Kunde 16.11. Hoehen absolut 2,62"}   # Garderobe Deckboden (Anteil 0,782 x 3,22)
+      - {rect: [0, 4.038, 0.53, 5.886], z: [0, 0.08], mat: schwarz, quelle: INT S. 13 Sockel zurueckgesetzt}
+      - {rect: [0, 5.306, 0.585, 5.866], z: [0.08, 0.12], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe Haengeteil Boden
+      - {rect: [0, 5.306, 0.585, 5.866], z: [1.97, 2], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe Haengeteil Fach
+      - {rect: [0, 5.306, 0.585, 5.866], z: [1.955, 1.97], mat: led, quelle: INT S. 12 Leuchte D}
+      - {rect: [0.29, 5.306, 0.31, 5.866], z: [1.82, 1.84], mat: messing, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {rect: [0, 4.549, 0.585, 5.286], z: [0, 0.4], mat: eiche_derenko, quelle: INT S. 13 Garderobe Nische mit Bank}
+      - {rect: [0.02, 4.569, 0.565, 5.266], z: [0.4, 0.48], mat: oliv_polster, quelle: "INT S. 13 Sitzpolster oliv; ANN Sitzhoehe 0,48"}
+      - {rect: [0, 4.549, 0.585, 5.286], z: [1.94, 1.97], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe Nische Fach
+      - {rect: [0, 4.549, 0.585, 5.286], z: [1.925, 1.94], mat: led, quelle: INT S. 12 Leuchte D}
+      - {rect: [0, 4.549, 0.585, 5.286], z: [2.22, 2.25], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe Nische Fach
+      - {rect: [0, 4.7, 0.03, 5.14], z: [1.68, 1.72], mat: messing, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {rect: [0, 4.058, 0.585, 4.529], z: [0.08, 0.12], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe offene Faecher
+      - {rect: [0, 4.058, 0.585, 4.529], z: [0.55, 0.58], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe offenes Fach
+      - {rect: [0, 4.058, 0.585, 4.529], z: [0.535, 0.55], mat: led_schwach, quelle: INT S. 12 Leuchte D}
+      - {rect: [0, 4.058, 0.585, 4.529], z: [1.02, 1.05], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe offenes Fach
+      - {rect: [0, 4.058, 0.585, 4.529], z: [1.005, 1.02], mat: led_schwach, quelle: INT S. 12 Leuchte D}
+      - {rect: [0, 4.058, 0.585, 4.529], z: [1.47, 1.5], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe offenes Fach
+      - {rect: [0, 4.058, 0.585, 4.529], z: [1.455, 1.47], mat: led_schwach, quelle: INT S. 12 Leuchte D}
+      - {rect: [0, 4.058, 0.585, 4.529], z: [1.95, 1.98], mat: eiche_derenko, quelle: "INT S. 13 Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # Garderobe offenes Fach
+      - {rect: [0, 4.058, 0.585, 4.529], z: [1.935, 1.95], mat: led_schwach, quelle: INT S. 12 Leuchte D}
+      - {rect: [0, 1.622, 0.585, 3.438], z: [0.1, 0.86], mat: eiche_derenko, quelle: "INT2 S. 13 Kuechenzeile; INT S. 3 Skizze 2,42; Kunde 16.11."}   # Kuechenzeile Unterschraenke 3 x 600
+      - {rect: [0, 1.622, 0.53, 4.038], z: [0, 0.1], mat: schwarz, quelle: INT2 S. 13 Sockel mit LED}
+      - {rect: [0, 1.622, 0.615, 4.038], z: [0.86, 0.9], mat: marmor, quelle: "INT2 S. 13 Arbeitsplatte laeuft unter dem Hochschrank durch, OK 0,90"}
+      - {rect: [0, 1.622, 0.02, 3.438], z: [0.9, 1.45], mat: fliese_bordeaux, quelle: INT2 S. 13 Rillenfliese bordeaux bis zum unteren Bord; Kunde 16.11. Hoehen absolut}   # Fliesenspiegel Rillenfliese bis 1,45
+      - {rect: [0, 3.438, 0.585, 4.038], z: [0.1, 0.86], mat: eiche_derenko, quelle: INT2 S. 13 Ladenblock unter dem Hochschrank}   # Hochschrank unten: Ladenblock 600 (3 Laden)
+      - {rect: [0, 3.438, 0.585, 4.038], z: [0.9, 2.62], mat: eiche_derenko, quelle: "INT2 S. 13 Hochschrank neben der Garderobe; Kunde 16.11. Hoehen absolut 2,62"}   # Hochschrank 600 ueber der Arbeitsplatte, OK 2,62
+      - {rect: [0.585, 3.498, 0.595, 3.978], z: [1.5, 1.84], mat: schwarz, quelle: "INT2 S. 13 Mikrowelle Anteil 0,467 bis 0,58 x 3,22"}
+      - {rect: [0.07, 2.318, 0.41, 2.758], z: [0.895, 0.905], mat: spiegel, quelle: INT2 S. 13 Spuele im mittleren 600er}
+      - {rect: [0.05, 2.988, 0.51, 3.288], z: [0.9, 0.906], mat: schwarz, quelle: "INT2 S. 3 Kochfeld neben der Garderobe, dort steht laut S. 13 der Hochschrank: erstes Element danach; Kunde 16.11. darunter Drehtuer"}   # Kochfeld 2 Zonen im 600er neben dem Hochschrank, darunter glatte Drehtuer (keine Laden)
+      - {rect: [0.585, 2.236, 0.589, 2.24], z: [0.1, 0.86], mat: schwarz, quelle: INT2 S. 13 Frontteilung 600}
+      - {rect: [0.585, 2.836, 0.589, 2.84], z: [0.1, 0.86], mat: schwarz, quelle: INT2 S. 13 Frontteilung 600}
+      - {rect: [0.585, 3.436, 0.589, 3.44], z: [0.1, 2.62], mat: schwarz, quelle: INT2 S. 13 Fuge Hochschrank}
+      - {rect: [0.585, 3.438, 0.589, 4.038], z: [0.398, 0.402], mat: schwarz, quelle: INT2 S. 13 Ladenfronten unter dem Hochschrank}
+      - {rect: [0.585, 3.438, 0.589, 4.038], z: [0.638, 0.642], mat: schwarz, quelle: INT2 S. 13 Ladenfronten unter dem Hochschrank}
+      - {rect: [0.585, 1.622, 0.59, 4.038], z: [0.8, 0.812], mat: hellblau, quelle: INT2 S. 13 Detail Kueche Griffleiste hellblau}   # Griffleiste hellblau ueber alle Fronten
+      - {rect: [0, 1.622, 0.25, 3.453], z: [1.45, 1.49], mat: eiche_derenko, quelle: "INT2 S. 13 Bord Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # offenes Bord
+      - {rect: [0, 1.622, 0.25, 3.438], z: [1.438, 1.45], mat: led, quelle: INT S. 12 Leuchte D}
+      - {rect: [0, 1.622, 0.25, 3.453], z: [1.79, 1.83], mat: eiche_derenko, quelle: "INT2 S. 13 Bord Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # offenes Bord
+      - {rect: [0, 1.622, 0.25, 3.438], z: [1.778, 1.79], mat: led, quelle: INT S. 12 Leuchte D}
+      - {rect: [0, 1.622, 0.25, 3.453], z: [2.16, 2.2], mat: eiche_derenko, quelle: "INT2 S. 13 Bord Anteil x 3,22; Kunde 16.11. Hoehen absolut"}   # offenes Bord
+      - {rect: [0, 1.622, 0.25, 3.438], z: [2.148, 2.16], mat: led, quelle: INT S. 12 Leuchte D}
+      - {rect: [1.55, 0.58, 2.01, 1.04], z: [0.4, 0.48], mat: oliv_polster, quelle: INT S. 13/14 Stuhl oliv}
+      - {rect: [1.97, 0.58, 2.05, 1.04], z: [0.48, 0.86], mat: oliv_polster, quelle: INT S. 13/14 Stuhl oliv}
+      - {rect: [0.63, 0.86, 0.87, 1.32], z: [0.4, 0.48], mat: oliv_polster, quelle: INT S. 13/14 Stuhl oliv}
+      - {rect: [0.61, 0.86, 0.67, 1.32], z: [0.48, 0.86], mat: oliv_polster, quelle: INT S. 13/14 Stuhl oliv}
+      - {rect: [1.045, 0.795, 1.055, 0.805], z: [1.8, 3.14], mat: schwarz, quelle: INT S. 12 B Pendelkabel}
+      - {rect: [1.325, 0.945, 1.335, 0.955], z: [2.02, 3.14], mat: schwarz, quelle: INT S. 12 B Pendelkabel}
+      - {rect: [1.175, 1.095, 1.185, 1.105], z: [2.17, 3.14], mat: schwarz, quelle: INT S. 12 B Pendelkabel}
+      - {rect: [2.82, 0, 4.62, 0.485], z: [0.42, 0.94], mat: nuss, quelle: "INT S. 3 Sideboard 1800 x 485; INT S. 14/15 absolut 0,42 bis 0,94"}   # TV-Sideboard Nuss schwebend
+      - {rect: [2.97, 0, 4.44, 0.035], z: [1.3, 2.13], mat: tv_bild, quelle: "INT S. 14 TV-Rahmen Anteil x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {rect: [1.9, 0.04, 2.52, 0.16], z: [0.46, 3], mat: leinen, quelle: "INT S. 14 Vorhang 0,62 neben dem Fenster"}
+      - {rect: [1.89, 0.03, 2.53, 0.17], z: [0, 0.46], mat: bordeaux_stoff, quelle: INT S. 14 Saum bordeaux}
+      - {rect: [0.02, 0.04, 0.41, 0.16], z: [0.46, 3], mat: leinen, quelle: INT S. 14 Vorhang}
+      - {rect: [0.01, 0.03, 0.42, 0.17], z: [0, 0.46], mat: bordeaux_stoff, quelle: INT S. 14 Saum bordeaux}
+      - {rect: [2.515, 4.136, 5.03, 5.936], z: [0.012, 0.018], mat: fliese_beige, quelle: "INT S. 10, S. 15 Feinsteinzeug beige"}   # Badboden Fliese
+      - {rect: [5.018, 4.136, 5.03, 5.936], z: [0, 1.2], mat: fliese_beige, quelle: "INT S. 10, S. 15 Feinsteinzeug beige"}
+      - {rect: [2.515, 5.924, 5.03, 5.936], z: [0, 1.2], mat: fliese_beige, quelle: "INT S. 10, S. 15 Feinsteinzeug beige"}
+      - {rect: [2.515, 4.136, 5.03, 4.148], z: [0, 1.2], mat: fliese_beige, quelle: "INT S. 10, S. 15 Feinsteinzeug beige"}
+      - {rect: [5.016, 4.136, 5.03, 5.036], z: [0, 2.21], mat: fliese_beige, quelle: "INT S. 15 Duschfliese Anteil 0,687 x 3,22; INT S. 3 Dusche 900"}
+      - {rect: [4.18, 4.136, 5.03, 4.15], z: [0, 2.21], mat: fliese_beige, quelle: INT S. 15}
+      - {rect: [4.17, 4.15, 4.18, 4.936], z: [0, 2.1], mat: glas, quelle: "INT S. 3 Duschtrennwand; ANN Hoehe 2,10"}
+      - {rect: [2.515, 4.136, 5.03, 5.936], z: [3.13, 3.14], mat: bordeaux_decke, quelle: "INT S. 15 Baddecke bordeaux; INT S. 6 Palette #5C1727"}
+      - {rect: [5.014, 4.136, 5.03, 5.936], z: [2.61, 3.14], mat: bordeaux_decke, quelle: "INT S. 15 Band Anteil 0,188, Unterkante 0,812 x 3,22; Kunde 16.11. Hoehen absolut"}   # Badband bordeaux ab 2,61
+      - {rect: [2.515, 5.92, 5.03, 5.936], z: [2.61, 3.14], mat: bordeaux_decke, quelle: "INT S. 15 Band Anteil 0,188, Unterkante 0,812 x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {rect: [2.515, 4.136, 5.03, 4.152], z: [2.61, 3.14], mat: bordeaux_decke, quelle: "INT S. 15 Band Anteil 0,188, Unterkante 0,812 x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {rect: [2.515, 4.136, 2.531, 5.936], z: [2.61, 3.14], mat: bordeaux_decke, quelle: "INT S. 15 Band Anteil 0,188, Unterkante 0,812 x 3,22; Kunde 16.11. Hoehen absolut"}
+      - {rect: [4.48, 5.27, 5.03, 5.67], z: [0.38, 0.78], mat: keramik_weiss, quelle: INT S. 3 WC 265 und 400 ab Gangwand}
+      - {rect: [5.014, 5.35, 5.03, 5.59], z: [1, 1.15], mat: messing, quelle: INT S. 10 Druecker Messing}
+      - {rect: [2.88, 5.45, 3.48, 5.936], z: [0.45, 0.85], mat: eiche_derenko, quelle: INT S. 3 Waschtisch 600 x 485; INT S. 10 Holz gerillt}
+      - {rect: [2.86, 5.43, 3.5, 5.936], z: [0.85, 0.88], mat: fliese_beige, quelle: INT S. 10}
+      - {rect: [3.16, 5.86, 3.2, 5.92], z: [0.88, 1.2], mat: messing, quelle: INT S. 10 Armatur Messing}
+      - {rect: [2.91, 5.915, 3.45, 5.925], z: [1.25, 2.1], mat: spiegel, quelle: INT S. 10 Spiegel}
+      - {rect: [4.59, 4.15, 4.65, 4.2], z: [0.9, 2.2], mat: messing, quelle: INT S. 10 Brausestange Messing}
+    leuchten:
+      - {pos: [1.05, 0.8, 1.51], w: 12, quelle: INT S. 12 B Pendel}
+      - {pos: [1.33, 0.95, 1.73], w: 12, quelle: INT S. 12 B Pendel}
+      - {pos: [1.18, 1.1, 1.88], w: 12, quelle: INT S. 12 B Pendel}
+      - {pos: [4.41, 3.84, 0.95], w: 6, quelle: INT S. 12 C}
+      - {pos: [2.55, 3.84, 0.95], w: 6, quelle: INT S. 12 C}
+      - {pos: [3.43, 2.6, 3.01], w: 20, quelle: INT S. 12 A Deckenspot}
+      - {pos: [1.33, 3, 3.01], w: 20, quelle: INT S. 12 A Deckenspot}
+      - {pos: [1.23, 5, 3.01], w: 15, quelle: INT S. 12 A Deckenspot}
+      - {pos: [0.28, 4.9, 1.8], w: 5, quelle: INT S. 12 E Garderobenspot}
+      - {pos: [3.83, 5, 2.96], w: 25, quelle: INT S. 12 A Bad}
+      - {pos: [4.58, 4.55, 2.96], w: 15, quelle: INT S. 12 A Dusche}
+    material_ersatz: {innen_wand: creme_wand, decke: creme_decke}
+    objekt_ausblenden: [nb_hof, nb_shg, nb_top3]   # Hoftrakt, Strassenhaus und Pavillon Top 3 aus (Pavillon-Unterkante +3,38 ragt sonst in die Decke der Rechenhoehe), Gartenstreifen (nb_garten) bleibt
+    light: spaetsommer
+    exposure: 1.4
+    kameras:
+      gesamt: {pos: [0.88, 5.8], target: [1.83, 0.2], lens: 16, h: 1.45, moebelplan: "right side along the wall: built-in oak wardrobe up to 2.62 m (open shelves with LED, niche with olive-green seat cushion and coat hooks, hanging section with rail), then oak kitchen run along the wall, from the entrance towards the window: wardrobe, oak tall cabinet 2.62 m with built-in microwave and three drawers below the worktop, base unit with a small 2-zone induction hob and a plain hinged door below it (no drawers under the hob), base unit with sink and brass tap, base unit with door; splashback of glossy bordeaux vertical fluted tiles up to the lowest shelf, three open oak shelves with LED strips, thin light-blue handle groove along the fronts. Back centre: window wall with the window right of centre, linen curtains, round light-blue pedestal table with two olive-green chairs and three bordeaux pendant lamps. Left: partition wall with rounded corner, behind it the double bed 1.80 m against the bed wall with oak wall panelling up to 1.40 m, LED line on top and an olive upholstered headboard band; seen from the foot of the bed a floating oak night shelf on the right and a round bordeaux stool on the left, striped bench at the foot end, abstract painting above the bed; wall above the panelling painted matte bordeaux #5C1727 up to the ceiling. Left foreground: bordeaux bathroom door. Floor in the room: oak herringbone parquet."}   # Eingang, Blick zu Fenster und Essplatz, Kueche rechts, Trennwand und Bett links
+      bett: {pos: [2.67, 0.3], target: [3.68, 4], lens: 18, h: 1.3, moebelplan: "centre: double bed 1.80 m against the bed wall with oak wall panelling up to 1.40 m, LED line on top and an olive upholstered headboard band; seen from the foot of the bed a floating oak night shelf on the right and a round bordeaux stool on the left, striped bench at the foot end, abstract painting above the bed; wall above the panelling painted matte bordeaux #5C1727 up to the ceiling. Left: partition wall with rounded corner and oak panelling, wardrobe behind it. Right: side wall with oak panelling. Camera stands at the TV sideboard by the window. Floor in the room: oak herringbone parquet."}   # zwischen Sideboard und Vorhang, Bettwand
+      kueche: {pos: [4.73, 0.65], target: [0.33, 3.2], lens: 18, h: 1.4, moebelplan: "view from the TV sideboard across the room: back wall oak kitchen run along the wall, from the entrance towards the window: wardrobe, oak tall cabinet 2.62 m with built-in microwave and three drawers below the worktop, base unit with a small 2-zone induction hob and a plain hinged door below it (no drawers under the hob), base unit with sink and brass tap, base unit with door; splashback of glossy bordeaux vertical fluted tiles up to the lowest shelf, three open oak shelves with LED strips, thin light-blue handle groove along the fronts; back right the built-in oak wardrobe up to 2.62 m (open shelves with LED, niche with olive-green seat cushion and coat hooks, hanging section with rail). Front left the round light-blue table with two olive-green chairs and three bordeaux pendants, window with linen curtain on the left. Right: partition wall with rounded corner. Floor in the room: oak herringbone parquet."}   # vor dem Sideboard, Kuechenzeile und Esstisch
+      bad: {pos: [2.61, 4.25], target: [4.13, 5.9], lens: 16, h: 1.5, dz: 0.8, moebelplan: "bathroom: grooved oak vanity with round countertop basin and brass tap on the back wall, mirror above; WC on the right wall; walk-in shower with glass screen and beige tiles up to 2.21 m in the right foreground; ceiling and upper wall band matte bordeaux #5C1727. Floor: beige porcelain tiles (no wood, no herringbone in the bathroom)"}   # Badtuer, Waschtisch, WC, Dusche, Decke
+      # Runde 10 (Nutzer 22.11.2026: "den Plan des Apartments praezise umsetzen, verschiedene Winkel und Stimmung"):
+      fenster_gegenlicht: {pos: [4.55, 3.40], target: [0.60, 0.35], lens: 18, h: 1.35}          # aus der Bettecke diagonal zum Fenster mit Essplatz, Gegenlicht
+      eingang_tiefe: {pos: [1.25, 5.70], target: [1.10, 0.00], lens: 20, h: 1.50}              # von der Wohnungstuer durch den ganzen Raum zum Fenster
+      essplatz: {pos: [2.30, 2.00], target: [0.70, 0.55], lens: 26, h: 1.25}                   # runder Tisch, Pendel, Vorhang
+      bett_diagonal: {pos: [1.55, 1.70], target: [4.40, 3.70], lens: 22, h: 1.20}              # von der Kuechenseite auf Bett und Paneel
+      gesamt_morgen: {pos: [0.88, 5.80], target: [1.83, 0.20], lens: 16, h: 1.45, light: morgen, exposure: 1.2}
+      gesamt_abend: {pos: [0.88, 5.80], target: [1.83, 0.20], lens: 16, h: 1.45, light: blaue_stunde, exposure: 2.4}
+      bett_abend: {pos: [2.67, 0.30], target: [3.68, 4.00], lens: 18, h: 1.30, light: blaue_stunde, exposure: 2.4}
+      kueche_fliesen: {pos: [2.33, 2.25], target: [0, 3.55], lens: 18, h: 1.4, moebelplan: "frontal view of the kitchen: oak kitchen run along the wall, from the entrance towards the window: wardrobe, oak tall cabinet 2.62 m with built-in microwave and three drawers below the worktop, base unit with a small 2-zone induction hob and a plain hinged door below it (no drawers under the hob), base unit with sink and brass tap, base unit with door; splashback of glossy bordeaux vertical fluted tiles up to the lowest shelf, three open oak shelves with LED strips, thin light-blue handle groove along the fronts; wardrobe at the back right; dining table cut off on the left. Floor in the room: oak herringbone parquet."}   # Kuechenzeile mit Fliesenspiegel, Garderobe hinten
+
+# Materialien der Apartments (Farbwerte aus der Farbpalette [INT S. 6] und den Ansichten [INT S. 13 bis 16], Naeherung)
+materialien:
+  glas_entspiegelt: {farbe: "#E4ECEA", art: glas, ior: 1.12, quelle: "Runde 10: HST-Glas mit schwacher Spiegelung, damit der Raum bei Tag lesbar ist (mac-neu 22.11.); ANN entspiegeltes Glas"}
+  creme_wand: {farbe: "#E6DAC4", art: putz, quelle: "INT S. 6 Palette Warmes Creme"}           # Warmes Creme
+  creme_decke: {farbe: "#EEE6D6", art: putz, quelle: "INT S. 6 Palette Warmes Creme, heller"}
+  eiche_derenko: {farbe: "#A8743F", art: eiche, quelle: "INT S. 13 Materialtafel Eiche furniert; INT S. 6 Cognac Braun"}       # Eiche furniert, Cognac Braun
+  tuer_eiche: {farbe: "#8F5F34", art: eiche, quelle: "INT S. 16 Eingangstuer Eiche"}
+  nuss: {farbe: "#6A4329", art: eiche, quelle: "INT S. 14 Sideboard Nuss"}
+  oliv_polster: {farbe: "#6C7347", rauh: 0.95, quelle: "INT S. 6 Palette Olivgruen; INT S. 13 Stoffmuster"}        # Olivgruen
+  bordeaux_lack: {farbe: "#5C1727", rauh: 0.3, quelle: "INT S. 6 Palette Bordeaux Rot #5C1727 Vektor"}       # Bordeaux Rot, Palette S. 6 (Vektorfarbe RGB 0,361 / 0,090 / 0,153), Lack: Pendel, Badtuer, Hocker
+  bordeaux_decke: {farbe: "#5C1727", rauh: 0.9, quelle: "INT S. 6 Palette Bordeaux Rot #5C1727 Vektor"}      # Runde 4: Bordeaux Rot der Palette S. 6, matt (Bad Decke und Band, Gangdecke); vorher #6B3426 aus beleuchteter Ansicht
+  bordeaux_stoff: {farbe: "#5A1A20", rauh: 0.9, quelle: "INT S. 14 Vorhangsaum bordeaux; ANN Farbwert nahe Palette"}
+  hellblau: {farbe: "#B4C3CB", rauh: 0.4, quelle: "INT S. 6 Palette Himmelblau"}             # Himmelblau
+  marmor: {farbe: "#ECE8E2", rauh: 0.2, quelle: "INT S. 13 Materialtafel Arbeitsplatte"}
+  fliese_muster: {farbe: "#D3C8B8", rauh: 0.3, quelle: "INT S. 13 Karofliese (Mischton); ANN Farbwert"}
+  fliese_beige: {farbe: "#CBBDA6", rauh: 0.45, quelle: "INT S. 10, S. 15 Feinsteinzeug beige; ANN Farbwert"}
+  leinen: {farbe: "#E6DECF", rauh: 0.95, quelle: "INT S. 14 Leinen; ANN Farbwert"}
+  bett_stoff: {farbe: "#CDC2AF", rauh: 0.9, quelle: "INT S. 15/16; ANN Farbwert"}
+  bettwaesche: {farbe: "#F0ECE5", rauh: 0.9, quelle: "INT S. 15/16; ANN Farbwert"}
+  bank_streifen: {farbe: "#AFBEC5", rauh: 0.9, quelle: "INT S. 15 Bank gestreift; ANN Farbwert"}
+  schwarz: {farbe: "#1C1C1C", rauh: 0.4, quelle: "INT S. 12 Leuchten schwarz"}
+  messing: {farbe: "#B8913F", rauh: 0.3, metall: 1.0, quelle: "INT S. 10, S. 13 Messing"}
+  keramik_weiss: {farbe: "#F3F2EE", rauh: 0.15, quelle: "INT S. 10 Keramik weiss"}
+  spiegel: {farbe: "#DADADA", rauh: 0.03, metall: 1.0, quelle: "INT S. 10 Spiegel"}
+  tv_bild: {farbe: "#8A3B2A", rauh: 0.6, quelle: "INT S. 14 Bilderrahmen-TV; ANN Motiv"}
+  bild_abstrakt: {farbe: "#A9876A", rauh: 0.7, quelle: "INT S. 13, S. 16 Bild; ANN Motiv"}
+  led: {farbe: "#FFD09A", leuchten: 6, quelle: "INT S. 12 Leuchte D LED warmweiss"}
+  led_schwach: {farbe: "#FFD09A", leuchten: 2.5, quelle: "INT S. 12 Leuchte D"}
+  terrazzo: {farbe: "#D9CEC0", rauh: 0.35, quelle: "INT S. 11 Gang Terrazzo; Kunde 16.11.; ANN Farbwert"}
+  sockel_beige: {farbe: "#C9B79C", art: putz, quelle: "INT S. 11 Sockelzone beige; ANN Farbwert"}
+  hecke: {farbe: "#3C5A28", rauh: 0.9, quelle: "ANN Hecke vor der Glastuer"}
+  bordeaux_wand: {farbe: "#5C1727", rauh: 0.9, quelle: "INT2 S. 6 Palette Bordeaux Rot #5C1727 Vektor"}       # Runde 4: V2 Bettwand, Bordeaux Rot der Palette S. 6, matt; vorher #7A463B aus beleuchteter Ansicht
+  fliese_bordeaux: {farbe: "#5D1F1B", rauh: 0.12, quelle: "INT2 S. 13 Materialtafel Rillenfliese, Produktfarbe #5D1F1B"}    # V2 Rillenfliese bordeaux glasiert [INT2 S. 13]
+  t34_nuss: {farbe: "#5B3A26", art: eiche, quelle: "ANN Staging-Farbwert (Look Vorlagen 3Z HOF / Loft), Runde 7"}
+  t34_nuss_hell: {farbe: "#7A5232", art: eiche, quelle: "ANN Staging-Farbwert (Look Vorlagen 3Z HOF / Loft), Runde 7"}
+  t34_eiche: {farbe: "#B48A5C", art: eiche, quelle: "ANN Staging-Farbwert (Look Vorlagen 3Z HOF / Loft), Runde 7"}
+  t34_terrazzo: {farbe: "#DCD4C8", rauh: 0.35, quelle: "ANN Staging-Farbwert (Look Vorlagen 3Z HOF / Loft), Runde 7"}
+  t34_marmor: {farbe: "#8F9A8C", rauh: 0.25, quelle: "ANN Staging-Farbwert (Look Vorlagen 3Z HOF / Loft), Runde 7"}
+  t34_sofa_rose: {farbe: "#D6BCAE", rauh: 0.95, quelle: "ANN Staging-Farbwert (Look Vorlagen 3Z HOF / Loft), Runde 7"}
+  t34_sofa_creme: {farbe: "#E2D9C7", rauh: 0.95, quelle: "ANN Staging-Farbwert (Look Vorlagen 3Z HOF / Loft), Runde 7"}
+  zementfliese: {farbe: "#C7A395", rauh: 0.45, quelle: "INT2 S. 1 Titelbild; seit Runde 6 nicht mehr verwendet"}       # V2 Gang: Musterfliese rot-creme-blaugrau, Mischton [INT2 S. 1]

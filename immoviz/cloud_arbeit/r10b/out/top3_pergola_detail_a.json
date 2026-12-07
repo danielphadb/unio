@@ -1,0 +1,149 @@
+{
+ "render": "immoviz/projects/noma-shg13/renders/r10_terrassen/noma-shg13_top3_pergola_detail_spaetsommer_final.jpg",
+ "ki": "/tmp/claude-0/r10b/ki/top3_pergola_detail_a.png",
+ "ebenen": "immoviz/projects/noma-shg13/renders/r10_terrassen/top3_pergola_detail_spaetsommer_ebenen",
+ "schutz_klassen": [
+  "gebaeude_objekt",
+  "fenster_glas",
+  "fenster_rahmen",
+  "gelaender",
+  "leuchten",
+  "strassenmoebel",
+  "autos",
+  "nachbarn",
+  "innenraum",
+  "ausstattung",
+  "boden"
+ ],
+ "anteil_geschuetzt_prozent": 0.0,
+ "ausrichtung": {
+  "modell": "homographie",
+  "massstab_ki_zu_render": 1.0002,
+  "schiebung_prozent": 0.02,
+  "ecc_korrelation": 0.6065,
+  "kantenabstand_median_px": 1.0,
+  "kantenabstand_mittel_px": 2.26,
+  "hinweis": "Abstand der Render-Kanten zur naechsten KI-Kante im Schutzbereich, Analysebreite 1600 px",
+  "fein": {
+   "verfahren": "DIS-Fluss, kantengewichtet geglaettet",
+   "sigma_px": 6.0,
+   "verschiebung_4k_px": {
+    "median": 2.65,
+    "p90": 9.96,
+    "max": 15.66
+   },
+   "angewendet": false
+  }
+ },
+ "schutzbereich": {
+  "farbabweichung_dE_vorher": 18.71,
+  "farbabweichung_dE_nachher": 18.71,
+  "kanten_vorher": {
+   "f1": 0.6794,
+   "vollstaendig": 0.8259,
+   "praezision": 0.5771
+  },
+  "kanten_nachher": {
+   "f1": 0.6794,
+   "vollstaendig": 0.8259,
+   "praezision": 0.5771
+  },
+  "kantenabstand_mittel_px_vorher": 1.27,
+  "kantenabstand_mittel_px_nachher": 1.27,
+  "gradienten_korrelation_vorher": 0.5617,
+  "gradienten_korrelation_nachher": 0.5617,
+  "hinweis": "kanten: praezision = Anteil starker Kanten des Bildes nahe einer Render-Kante (nichts Neues), vollstaendig = Anteil starker Render-Kanten im Bild (nichts fehlt), Toleranz 1 px. Nachher nahe 1 = Geometrie aus dem Render. dE nachher ist die gewollte Farbangleichung"
+ },
+ "klassen": {
+  "gelaender": {
+   "anteil_prozent": 1.82,
+   "kanten_vorher": {
+    "f1": 0.7516,
+    "vollstaendig": 0.6952,
+    "praezision": 0.818
+   },
+   "kanten_nachher": {
+    "f1": 0.7516,
+    "vollstaendig": 0.6952,
+    "praezision": 0.818
+   }
+  },
+  "leuchten": {
+   "anteil_prozent": 0.02,
+   "kanten_vorher": {
+    "f1": 0.897,
+    "vollstaendig": 0.8761,
+    "praezision": 0.9189
+   },
+   "kanten_nachher": {
+    "f1": 0.897,
+    "vollstaendig": 0.8761,
+    "praezision": 0.9189
+   }
+  },
+  "gebaeude_objekt": {
+   "anteil_prozent": 23.8,
+   "kanten_vorher": {
+    "f1": 0.6599,
+    "vollstaendig": 0.7472,
+    "praezision": 0.5909
+   },
+   "kanten_nachher": {
+    "f1": 0.6599,
+    "vollstaendig": 0.7472,
+    "praezision": 0.5909
+   }
+  }
+ },
+ "hintergrund": {
+  "verwendet": true,
+  "anteil_prozent": 0.47,
+  "hinweis": "Pixel hinter Platzhaltern (und ungeschuetzten Autos) aus dem zweiten Durchgang"
+ },
+ "laub": {
+  "pixel": 0,
+  "parameter": {
+   "saum_anteil": 0.012,
+   "seed_dE": 25.0,
+   "min_dE": 10.0,
+   "maha": 3.0,
+   "struktur": 2.5,
+   "krone_anteil": 0.008
+  },
+  "hinweis": "KI-Laub vor der Fassade (Blender-Baum plus Saum), bleibt KI; Rest dort Render"
+ },
+ "vordergrund": {
+  "aktiv": false,
+  "anteil_prozent": 0.0,
+  "flecken": [],
+  "verworfen": [],
+  "parameter": {
+   "schwelle": 14.0,
+   "schwelle_glas": 26.0,
+   "oeffnen_px": 4,
+   "boden_min_px": 60,
+   "max_hoehe_m": 2.4,
+   "vor_fassade_m": 0.4,
+   "statistik_ausreisser": 20.0,
+   "platzhalter_rand": [
+    1.0,
+    0.25,
+    0.08
+   ],
+   "platzhalter_min_px": 20
+  },
+  "hinweis": "KI-Pixel vor der geschuetzten Flaeche, die als Person/Auto am Boden gelten und nicht zurueckgesetzt werden (gruen im Pruefbild)"
+ },
+ "modus": "ki_verzogen",
+ "ergebnis_raster": "KI-Bild 3504 x 2336 (Pixel unveraendert ausser Glas/Innenraum)",
+ "ergebnis": "/tmp/claude-0/r10b/out/top3_pergola_detail_a.jpg",
+ "pruefbild": "/tmp/claude-0/r10b/out/top3_pergola_detail_a_pruefung.jpg",
+ "pruefbild_kanten": "/tmp/claude-0/r10b/out/top3_pergola_detail_a_kanten.jpg",
+ "abweichung": {
+  "grenze_4k_px": 6.0,
+  "anteil_architekturkanten_prozent": 5.5,
+  "p90_4k_px": 5.0,
+  "hinweis": "Render-Kanten an der Architektur (Gebaeude, Rahmen, Gelaender, Nachbarn, Glas): Anteil ohne KI-Kante innerhalb der Grenze (4k-Pixel)"
+ },
+ "pruefbild_abweichung": "/tmp/claude-0/r10b/out/top3_pergola_detail_a_abweichung.jpg"
+}

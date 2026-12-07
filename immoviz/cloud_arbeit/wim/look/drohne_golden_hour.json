@@ -1,0 +1,57 @@
+{
+ "vorher": {
+  "mittel_lab": [
+   58.74,
+   5.2,
+   7.17
+  ],
+  "streuung_lab": [
+   24.95,
+   6.24,
+   12.51
+  ]
+ },
+ "nachher": {
+  "mittel_lab": [
+   55.08,
+   4.02,
+   7.45
+  ],
+  "streuung_lab": [
+   23.28,
+   4.82,
+   9.65
+  ]
+ },
+ "leitbild": {
+  "mittel_lab": [
+   56.34,
+   3.72,
+   7.84
+  ],
+  "streuung_lab": [
+   24.02,
+   4.47,
+   8.95
+  ],
+  "anzahl": 1
+ },
+ "parameter": {
+  "staerke": 0.7,
+  "histogramm": 0.5,
+  "vignette": 0.12,
+  "glow": 0.08,
+  "korn": 0.008,
+  "maske": false
+ },
+ "abstand_mittel_zum_leitbild": {
+  "vorher": 2.9,
+  "nachher": 1.35
+ },
+ "bild": "immoviz/projects/wimmergasse-20/renders/higgsfield/drohne_golden_hour_r10_final.jpg",
+ "ergebnis": "/tmp/claude-0/wim/look/drohne_golden_hour.jpg",
+ "leitbilder": [
+  "drohne_golden_hour_r7_final.jpg"
+ ],
+ "pruefbild": "/tmp/claude-0/wim/look/drohne_golden_hour_pruefung.jpg"
+}

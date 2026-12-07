@@ -1,0 +1,174 @@
+{
+ "render": "immoviz/projects/noma-shg13/renders/r10_terrassen/top03_terrasse_hst_final.jpg",
+ "ki": "/tmp/claude-0/r10/ki/top03_terrasse_hst.png",
+ "ebenen": "immoviz/projects/noma-shg13/renders/r10_terrassen/top03_terrasse_hst_spaetsommer_ebenen",
+ "schutz_klassen": [
+  "gebaeude_objekt",
+  "fenster_glas",
+  "fenster_rahmen",
+  "gelaender",
+  "leuchten",
+  "strassenmoebel",
+  "autos",
+  "nachbarn",
+  "innenraum",
+  "ausstattung",
+  "boden"
+ ],
+ "anteil_geschuetzt_prozent": 14.3,
+ "ausrichtung": {
+  "modell": "homographie",
+  "massstab_ki_zu_render": 0.9964,
+  "schiebung_prozent": 0.16,
+  "ecc_korrelation": 0.6609,
+  "kantenabstand_median_px": 1.0,
+  "kantenabstand_mittel_px": 1.48,
+  "hinweis": "Abstand der Render-Kanten zur naechsten KI-Kante im Schutzbereich, Analysebreite 1600 px",
+  "fein": {
+   "verfahren": "DIS-Fluss, kantengewichtet geglaettet",
+   "sigma_px": 6.0,
+   "verschiebung_4k_px": {
+    "median": 0.0,
+    "p90": 9.3,
+    "max": 15.75
+   },
+   "angewendet": false
+  }
+ },
+ "schutzbereich": {
+  "farbabweichung_dE_vorher": 14.58,
+  "farbabweichung_dE_nachher": 13.61,
+  "kanten_vorher": {
+   "f1": 0.582,
+   "vollstaendig": 0.8158,
+   "praezision": 0.4523
+  },
+  "kanten_nachher": {
+   "f1": 0.6146,
+   "vollstaendig": 0.8416,
+   "praezision": 0.4841
+  },
+  "kantenabstand_mittel_px_vorher": 1.76,
+  "kantenabstand_mittel_px_nachher": 1.56,
+  "gradienten_korrelation_vorher": 0.5387,
+  "gradienten_korrelation_nachher": 0.5788,
+  "hinweis": "kanten: praezision = Anteil starker Kanten des Bildes nahe einer Render-Kante (nichts Neues), vollstaendig = Anteil starker Render-Kanten im Bild (nichts fehlt), Toleranz 1 px. Nachher nahe 1 = Geometrie aus dem Render. dE nachher ist die gewollte Farbangleichung"
+ },
+ "klassen": {
+  "fenster_glas": {
+   "anteil_prozent": 14.3,
+   "kanten_vorher": {
+    "f1": 0.7574,
+    "vollstaendig": 0.861,
+    "praezision": 0.676
+   },
+   "kanten_nachher": {
+    "f1": 0.976,
+    "vollstaendig": 0.9798,
+    "praezision": 0.9724
+   }
+  },
+  "fenster_rahmen": {
+   "anteil_prozent": 3.57,
+   "kanten_vorher": {
+    "f1": 0.7215,
+    "vollstaendig": 0.7546,
+    "praezision": 0.6912
+   },
+   "kanten_nachher": {
+    "f1": 0.7434,
+    "vollstaendig": 0.7826,
+    "praezision": 0.708
+   }
+  },
+  "gelaender": {
+   "anteil_prozent": 2.59,
+   "kanten_vorher": {
+    "f1": 0.813,
+    "vollstaendig": 0.8358,
+    "praezision": 0.7915
+   },
+   "kanten_nachher": {
+    "f1": 0.8127,
+    "vollstaendig": 0.835,
+    "praezision": 0.7916
+   }
+  },
+  "leuchten": {
+   "anteil_prozent": 0.02,
+   "kanten_vorher": {
+    "f1": 0.8889,
+    "vollstaendig": 0.8,
+    "praezision": 1.0
+   },
+   "kanten_nachher": {
+    "f1": 0.8889,
+    "vollstaendig": 0.8,
+    "praezision": 1.0
+   }
+  },
+  "gebaeude_objekt": {
+   "anteil_prozent": 38.11,
+   "kanten_vorher": {
+    "f1": 0.4424,
+    "vollstaendig": 0.822,
+    "praezision": 0.3027
+   },
+   "kanten_nachher": {
+    "f1": 0.4425,
+    "vollstaendig": 0.8205,
+    "praezision": 0.3029
+   }
+  }
+ },
+ "hintergrund": {
+  "verwendet": false,
+  "anteil_prozent": 0.0,
+  "hinweis": "Pixel hinter Platzhaltern (und ungeschuetzten Autos) aus dem zweiten Durchgang"
+ },
+ "laub": {
+  "pixel": 0,
+  "parameter": {
+   "saum_anteil": 0.012,
+   "seed_dE": 25.0,
+   "min_dE": 10.0,
+   "maha": 3.0,
+   "struktur": 2.5,
+   "krone_anteil": 0.008
+  },
+  "hinweis": "KI-Laub vor der Fassade (Blender-Baum plus Saum), bleibt KI; Rest dort Render"
+ },
+ "vordergrund": {
+  "aktiv": false,
+  "anteil_prozent": 0.0,
+  "flecken": [],
+  "verworfen": [],
+  "parameter": {
+   "schwelle": 14.0,
+   "schwelle_glas": 26.0,
+   "oeffnen_px": 4,
+   "boden_min_px": 60,
+   "max_hoehe_m": 2.4,
+   "vor_fassade_m": 0.4,
+   "statistik_ausreisser": 20.0,
+   "platzhalter_rand": [
+    1.0,
+    0.25,
+    0.08
+   ],
+   "platzhalter_min_px": 20
+  },
+  "hinweis": "KI-Pixel vor der geschuetzten Flaeche, die als Person/Auto am Boden gelten und nicht zurueckgesetzt werden (gruen im Pruefbild)"
+ },
+ "modus": "ki_verzogen",
+ "ergebnis_raster": "KI-Bild 3504 x 2336 (Pixel unveraendert ausser Glas/Innenraum)",
+ "ergebnis": "/tmp/claude-0/r10/out/top03_terrasse_hst_r10_final.jpg",
+ "pruefbild": "/tmp/claude-0/r10/out/top03_terrasse_hst_r10_final_pruefung.jpg",
+ "pruefbild_kanten": "/tmp/claude-0/r10/out/top03_terrasse_hst_r10_final_kanten.jpg",
+ "abweichung": {
+  "grenze_4k_px": 6.0,
+  "anteil_schutz_prozent": 19.49,
+  "p90_4k_px": 9.3
+ },
+ "pruefbild_abweichung": "/tmp/claude-0/r10/out/top03_terrasse_hst_r10_final_abweichung.jpg"
+}
